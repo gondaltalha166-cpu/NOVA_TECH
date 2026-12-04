@@ -107,25 +107,40 @@ const FALLBACK_PRODUCTS = [
     }
 ];
 
-const API_BASE = window.location.port === "5000" ? "" : "http://localhost:5000";
+const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE = window.location.port === "5000" ? "" : (IS_LOCAL_HOST ? "http://localhost:5000" : null);
+const ASSET_PREFIX = window.location.pathname.includes("/frontend/") ? "../" : "/";
+
+function resolveAsset(assetPath) {
+    if (!assetPath) return "";
+    if (assetPath.startsWith("http") || assetPath.startsWith("data:") || assetPath.startsWith("../")) return assetPath;
+    return ASSET_PREFIX + assetPath.replace(/^\/+/, "");
+}
+
 let cachedProducts = null;
 
 async function loadProducts() {
     if (cachedProducts) return cachedProducts;
-    for (const url of [`${API_BASE}/api/products`, "/data/products.json"]) {
+    const sources = [
+        API_BASE !== null ? `${API_BASE}/api/products` : null,
+        "../data/products.json",
+        "/data/products.json"
+    ].filter(Boolean);
+
+    for (const url of sources) {
         try {
             const res = await fetch(url);
             if (!res.ok) continue;
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
-                cachedProducts = data;
+                cachedProducts = data.map((p) => ({ ...p, image: resolveAsset(p.image) }));
                 return cachedProducts;
             }
         } catch {
             // Try next source
         }
     }
-    cachedProducts = FALLBACK_PRODUCTS;
+    cachedProducts = FALLBACK_PRODUCTS.map((p) => ({ ...p, image: resolveAsset(p.image) }));
     return cachedProducts;
 }
 
@@ -1097,7 +1112,7 @@ function initCartSystem(products) {
 
         cart.forEach((item, idx) => {
             const prodData = productByName.get(item.name.toLowerCase());
-            const imgSrc = item.image || prodData?.image || "/images/laptop.jpg";
+            const imgSrc = resolveAsset(item.image || prodData?.image || "/images/laptop.jpg");
 
             const row = document.createElement("div");
             Object.assign(row.style, {
@@ -1460,31 +1475,33 @@ function initCartSystem(products) {
             confirmBtn.textContent = "Placing Order...";
 
             let order = null;
-            try {
-                const res = await fetch(`${API_BASE}/api/orders`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        fullName,
-                        phone,
-                        email,
-                        address,
-                        payment,
-                        promoCode: appliedPromo,
-                        items: cart
-                    })
-                });
-                const data = await res.json().catch(() => ({}));
-                if (res.ok && data.orderId) {
-                    order = data;
-                } else if (res.status >= 400 && res.status < 500) {
-                    showToast(data.error || "Invalid order details.", true);
-                    confirmBtn.disabled = false;
-                    confirmBtn.textContent = "Confirm Order ✓";
-                    return;
+            if (API_BASE !== null) {
+                try {
+                    const res = await fetch(`${API_BASE}/api/orders`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            fullName,
+                            phone,
+                            email,
+                            address,
+                            payment,
+                            promoCode: appliedPromo,
+                            items: cart
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.orderId) {
+                        order = data;
+                    } else if (res.status >= 400 && res.status < 500) {
+                        showToast(data.error || "Invalid order details.", true);
+                        confirmBtn.disabled = false;
+                        confirmBtn.textContent = "Confirm Order ✓";
+                        return;
+                    }
+                } catch {
+                    // Backend offline: fall back to local order creation
                 }
-            } catch {
-                // Backend offline: fall back to local order creation
             }
 
             if (!order) {
@@ -1615,18 +1632,20 @@ function isValidEmail(email) {
 
 function initForms() {
     async function subscribeEmail(email) {
-        try {
-            const res = await fetch(`${API_BASE}/api/subscribe`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok) {
-                return data.message || "Subscribed to NOVATECH newsletter!";
+        if (API_BASE !== null) {
+            try {
+                const res = await fetch(`${API_BASE}/api/subscribe`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    return data.message || "Subscribed to NOVATECH newsletter!";
+                }
+            } catch {
+                // Fallback when static
             }
-        } catch {
-            // Fallback when static
         }
         return "Subscribed to NOVATECH newsletter!";
     }
@@ -1684,14 +1703,16 @@ function initForms() {
                 return;
             }
 
-            try {
-                await fetch(`${API_BASE}/api/contact`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name, email, subject, message })
-                });
-            } catch {
-                // Fallback when static
+            if (API_BASE !== null) {
+                try {
+                    await fetch(`${API_BASE}/api/contact`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, email, subject, message })
+                    });
+                } catch {
+                    // Fallback when static
+                }
             }
 
             showToast(`Thank you, ${name}! Your message has been sent.`);
@@ -2325,7 +2346,7 @@ function initWishlistSystem(products) {
 
         list.forEach((item, idx) => {
             const prod = productByName.get(item.name.toLowerCase());
-            const imgSrc = item.image || prod?.image || "/images/laptop.jpg";
+            const imgSrc = resolveAsset(item.image || prod?.image || "/images/laptop.jpg");
 
             const row = document.createElement("div");
             Object.assign(row.style, {
@@ -2598,18 +2619,22 @@ function initReviewsEnhancements() {
         reviewsSection.appendChild(box);
     };
 
-    fetch(`${API_BASE}/api/reviews`)
-        .then((res) => (res.ok ? res.json() : []))
-        .then((remoteReviews) => {
-            if (Array.isArray(remoteReviews) && remoteReviews.length > 0) {
-                remoteReviews.forEach(appendReviewCard);
-            } else {
+    if (API_BASE !== null) {
+        fetch(`${API_BASE}/api/reviews`)
+            .then((res) => (res.ok ? res.json() : []))
+            .then((remoteReviews) => {
+                if (Array.isArray(remoteReviews) && remoteReviews.length > 0) {
+                    remoteReviews.forEach(appendReviewCard);
+                } else {
+                    getSavedReviews().forEach(appendReviewCard);
+                }
+            })
+            .catch(() => {
                 getSavedReviews().forEach(appendReviewCard);
-            }
-        })
-        .catch(() => {
-            getSavedReviews().forEach(appendReviewCard);
-        });
+            });
+    } else {
+        getSavedReviews().forEach(appendReviewCard);
+    }
 
     const wrapper = document.createElement("div");
     Object.assign(wrapper.style, {
@@ -2715,13 +2740,19 @@ function initReviewsEnhancements() {
             showToast("Please complete all review fields.", true);
             return;
         }
-        try {
-            await fetch(`${API_BASE}/api/reviews`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(rev)
-            });
-        } catch {
+        if (API_BASE !== null) {
+            try {
+                await fetch(`${API_BASE}/api/reviews`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(rev)
+                });
+            } catch {
+                const saved = getSavedReviews();
+                saved.push(rev);
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(saved));
+            }
+        } else {
             const saved = getSavedReviews();
             saved.push(rev);
             localStorage.setItem(REVIEWS_KEY, JSON.stringify(saved));
@@ -2920,16 +2951,18 @@ function initOrdersModal() {
 
     const renderOrders = async () => {
         let orders = getOrders();
-        try {
-            const res = await fetch(`${API_BASE}/api/orders`);
-            if (res.ok) {
-                const remote = await res.json();
-                if (Array.isArray(remote) && remote.length > 0) {
-                    orders = remote;
+        if (API_BASE !== null) {
+            try {
+                const res = await fetch(`${API_BASE}/api/orders`);
+                if (res.ok) {
+                    const remote = await res.json();
+                    if (Array.isArray(remote) && remote.length > 0) {
+                        orders = remote;
+                    }
                 }
+            } catch {
+                // Fallback to localStorage
             }
-        } catch {
-            // Fallback to localStorage
         }
         orders = orders.slice().reverse();
         box.innerHTML = "";

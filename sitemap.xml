@@ -1,31 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://example.com/index.html</loc>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://example.com/shop.html</loc>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/frontend/index.html</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/frontend/shop.html</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://example.com/about.html</loc>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/frontend/about.html</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://example.com/CustumerReviews.html</loc>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/frontend/CustumerReviews.html</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://example.com/contact.html</loc>
+        <loc>https://gondaltalha166-cpu.github.io/NOVA_TECH/frontend/contact.html</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
