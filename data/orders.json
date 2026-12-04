@@ -1,0 +1,26 @@
+[
+    {
+        "orderId": "NT-6454",
+        "fullName": "juhkhu",
+        "phone": "654678987654",
+        "email": "rehmantanzeel916@gmail.com",
+        "address": "Sector 11 I نارتھ کراچی",
+        "payment": "Cash on Delivery (COD)",
+        "promoCode": "",
+        "subtotal": 185000,
+        "discount": 0,
+        "delivery": 0,
+        "total": 185000,
+        "status": "Confirmed",
+        "items": [
+            {
+                "id": "nt-101",
+                "name": "RTX Gaming Laptop",
+                "price": 185000,
+                "qty": 1,
+                "image": "/images/f-img 1.jpg"
+            }
+        ],
+        "date": "2026-12-04T18:20:34.862Z"
+    }
+]

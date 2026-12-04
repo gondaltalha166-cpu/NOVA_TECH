@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="NOVATECH Admin Dashboard - Manage products, orders, customer messages, and subscribers.">
+    <title>NOVATECH - Admin Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D18' stroke='%2300D9FF' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300D9FF' font-family='Arial,sans-serif' font-weight='bold' font-size='36'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="nav-logo">
+            <h1>NOVA <span>TECH</span></h1>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="CustumerReviews.html">Custumer Reviews</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </div>
+
+    <main class="admin-wrap">
+        <div class="admin-head">
+            <div>
+                <h2>ADMIN DASHBOARD</h2>
+                <h3>Store Management</h3>
+            </div>
+            <div id="admin-auth-bar" class="admin-auth-bar">
+                <input id="admin-key-input" type="password" placeholder="Admin Key (default: novatech123)">
+                <button id="admin-login-btn" type="button">Unlock Admin</button>
+            </div>
+        </div>
+
+        <div id="admin-locked-msg" class="admin-card" style="text-align:center;">
+            <p style="color:#CBD5E1;">Enter Admin Key (default: <strong style="color:#00D9FF;">novatech123</strong>) to manage products, orders, messages, and subscribers.</p>
+        </div>
+
+        <div id="admin-content" style="display:none;">
+            <div class="admin-stats" id="admin-stats"></div>
+
+            <section class="admin-card">
+                <div class="admin-section-head">
+                    <h3>Add New Product</h3>
+                </div>
+                <form id="admin-add-product" class="admin-form">
+                    <input id="ap-name" type="text" placeholder="Product Name" required>
+                    <input id="ap-price" type="number" placeholder="Price (Rs.)" min="1" required>
+                    <select id="ap-category">
+                        <option value="laptop">Laptop</option>
+                        <option value="computers">Computers</option>
+                        <option value="headphones">Headphones</option>
+                        <option value="keyboards">Keyboards</option>
+                        <option value="mouse">Mouse</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                    <select id="ap-brand">
+                        <option value="asus">ASUS</option>
+                        <option value="hp">HP</option>
+                        <option value="dell">Dell</option>
+                        <option value="lenovo">Lenovo</option>
+                    </select>
+                    <input id="ap-image" type="text" placeholder="Image path (e.g. /images/laptop.jpg)" value="/images/laptop.jpg">
+                    <input id="ap-desc" type="text" placeholder="Short description">
+                    <button type="submit">+ Add Product</button>
+                </form>
+            </section>
+
+            <section class="admin-card">
+                <div class="admin-section-head">
+                    <h3>Orders</h3>
+                </div>
+                <div id="admin-orders-list" class="admin-table-wrap"></div>
+            </section>
+
+            <section class="admin-card">
+                <div class="admin-section-head">
+                    <h3>Products</h3>
+                </div>
+                <div id="admin-products-list" class="admin-table-wrap"></div>
+            </section>
+
+            <div class="admin-two-col">
+                <section class="admin-card">
+                    <h3>Contact Messages</h3>
+                    <div id="admin-messages-list"></div>
+                </section>
+                <section class="admin-card">
+                    <h3>Newsletter Subscribers</h3>
+                    <div id="admin-subs-list"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/script.js"></script>
+    <script>
+        (function () {
+            const keyInput = document.getElementById("admin-key-input");
+            const loginBtn = document.getElementById("admin-login-btn");
+            const lockedMsg = document.getElementById("admin-locked-msg");
+            const content = document.getElementById("admin-content");
+            let adminKey = sessionStorage.getItem("novatech_admin_key") || "";
+
+            async function api(url, options = {}) {
+                const res = await fetch(url, {
+                    ...options,
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-admin-key": adminKey,
+                        ...(options.headers || {})
+                    }
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                return data;
+            }
+
+            async function loadDashboard() {
+                try {
+                    const [summary, orders, products, messages, subs] = await Promise.all([
+                        api("/api/admin/summary"),
+                        api("/api/orders"),
+                        api("/api/products"),
+                        api("/api/contact"),
+                        api("/api/subscribers")
+                    ]);
+
+                    lockedMsg.style.display = "none";
+                    content.style.display = "block";
+                    sessionStorage.setItem("novatech_admin_key", adminKey);
+
+                    document.getElementById("admin-stats").innerHTML = [
+                        { label: "Total Revenue", val: `Rs. ${summary.revenue.toLocaleString()}` },
+                        { label: "Orders", val: summary.ordersCount },
+                        { label: "Products", val: summary.productsCount },
+                        { label: "Messages", val: summary.messagesCount },
+                        { label: "Subscribers", val: summary.subscribersCount }
+                    ].map((s) => `<div class="admin-stat"><span>${s.label}</span><strong>${s.val}</strong></div>`).join("");
+
+                    renderOrders(orders.slice().reverse());
+                    renderProducts(products);
+                    renderMessages(messages.slice().reverse());
+                    renderSubs(subs.slice().reverse());
+                } catch (err) {
+                    lockedMsg.style.display = "block";
+                    content.style.display = "none";
+                    if (adminKey) alert(err.message);
+                }
+            }
+
+            function renderOrders(orders) {
+                const wrap = document.getElementById("admin-orders-list");
+                if (!orders.length) {
+                    wrap.innerHTML = `<p style="color:#94A3B8;">No orders yet.</p>`;
+                    return;
+                }
+                const table = document.createElement("table");
+                table.className = "compare-table";
+                table.innerHTML = `<tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>`;
+                orders.forEach((o) => {
+                    const tr = document.createElement("tr");
+                    const itemsStr = (o.items || []).map((i) => `${i.qty}× ${i.name}`).join(", ");
+                    tr.innerHTML = `
+                        <td><strong style="color:#00D9FF;">${o.orderId}</strong></td>
+                        <td>${o.fullName}<br><small style="color:#94A3B8;">${o.phone} · ${o.address}</small></td>
+                        <td>${itemsStr}</td>
+                        <td>Rs. ${Number(o.total).toLocaleString()}</td>
+                        <td></td>
+                    `;
+                    const sel = document.createElement("select");
+                    ["Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"].forEach((st) => {
+                        const opt = document.createElement("option");
+                        opt.value = st;
+                        opt.textContent = st;
+                        if (st === o.status) opt.selected = true;
+                        sel.appendChild(opt);
+                    });
+                    sel.addEventListener("change", async () => {
+                        await api(`/api/orders/${o.orderId}`, { method: "PATCH", body: JSON.stringify({ status: sel.value }) });
+                        loadDashboard();
+                    });
+                    tr.lastElementChild.appendChild(sel);
+                    table.appendChild(tr);
+                });
+                wrap.innerHTML = "";
+                wrap.appendChild(table);
+            }
+
+            function renderProducts(products) {
+                const wrap = document.getElementById("admin-products-list");
+                const table = document.createElement("table");
+                table.className = "compare-table";
+                table.innerHTML = `<tr><th>Name</th><th>Category</th><th>Brand</th><th>Price</th><th>Stock</th><th>Actions</th></tr>`;
+                products.forEach((p) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${p.name}</td>
+                        <td>${p.category}</td>
+                        <td>${p.brand}</td>
+                        <td>Rs. ${Number(p.price).toLocaleString()}</td>
+                        <td>${p.inStock ? "In Stock" : "Out of Stock"}</td>
+                        <td></td>
+                    `;
+                    const toggleBtn = document.createElement("button");
+                    toggleBtn.textContent = p.inStock ? "Mark Out" : "Mark In";
+                    toggleBtn.className = "admin-mini-btn";
+                    toggleBtn.addEventListener("click", async () => {
+                        await api(`/api/products/${p.id}`, { method: "PATCH", body: JSON.stringify({ inStock: !p.inStock }) });
+                        loadDashboard();
+                    });
+
+                    const delBtn = document.createElement("button");
+                    delBtn.textContent = "Delete";
+                    delBtn.className = "admin-mini-btn danger";
+                    delBtn.addEventListener("click", async () => {
+                        if (!confirm(`Delete ${p.name}?`)) return;
+                        await api(`/api/products/${p.id}`, { method: "DELETE" });
+                        loadDashboard();
+                    });
+
+                    tr.lastElementChild.append(toggleBtn, delBtn);
+                    table.appendChild(tr);
+                });
+                wrap.innerHTML = "";
+                wrap.appendChild(table);
+            }
+
+            function renderMessages(msgs) {
+                const wrap = document.getElementById("admin-messages-list");
+                if (!msgs.length) {
+                    wrap.innerHTML = `<p style="color:#94A3B8;margin-top:8px;">No messages yet.</p>`;
+                    return;
+                }
+                wrap.innerHTML = msgs.map((m) => `
+                    <div class="admin-item">
+                        <strong>${m.name}</strong> <small style="color:#00D9FF;">(${m.email})</small>
+                        <div style="color:#E2E8F0;margin-top:4px;"><em>${m.subject}</em>: ${m.message}</div>
+                    </div>
+                `).join("");
+            }
+
+            function renderSubs(subs) {
+                const wrap = document.getElementById("admin-subs-list");
+                if (!subs.length) {
+                    wrap.innerHTML = `<p style="color:#94A3B8;margin-top:8px;">No subscribers yet.</p>`;
+                    return;
+                }
+                wrap.innerHTML = subs.map((s) => `<div class="admin-item">${s.email}</div>`).join("");
+            }
+
+            document.getElementById("admin-add-product").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                try {
+                    await api("/api/products", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            name: document.getElementById("ap-name").value,
+                            price: Number(document.getElementById("ap-price").value),
+                            category: document.getElementById("ap-category").value,
+                            brand: document.getElementById("ap-brand").value,
+                            image: document.getElementById("ap-image").value,
+                            description: document.getElementById("ap-desc").value
+                        })
+                    });
+                    e.target.reset();
+                    document.getElementById("ap-image").value = "/images/laptop.jpg";
+                    loadDashboard();
+                } catch (err) {
+                    alert(err.message);
+                }
+            });
+
+            loginBtn.addEventListener("click", () => {
+                adminKey = keyInput.value.trim();
+                loadDashboard();
+            });
+            keyInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    adminKey = keyInput.value.trim();
+                    loadDashboard();
+                }
+            });
+
+            if (adminKey) {
+                keyInput.value = adminKey;
+                loadDashboard();
+            }
+        })();
+    </script>
+</body>
+
+</html>

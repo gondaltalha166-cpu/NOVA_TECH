@@ -1,0 +1,376 @@
+    [
+        {
+            "id": "nt-101",
+            "name": "RTX Gaming Laptop",
+            "price": 185000,
+            "category": "laptop",
+            "brand": "asus",
+            "inStock": true,
+            "featured": true,
+            "image": "/images/f-img 1.jpg",
+            "description": "High-performance gaming and creator laptop engineered with dedicated RTX graphics, ultra-fast NVMe storage, and dual-fan thermal cooling.",
+            "uses": [
+                "AAA Gaming & High-FPS Esports",
+                "4K Video Editing & Motion Graphics",
+                "3D Modeling, Blender & CAD Work",
+                "Heavy Multitasking & Programming"
+            ],
+            "specs": [
+                "16GB DDR5 RAM",
+                "1TB NVMe SSD",
+                "144Hz FHD Display"
+            ]
+        },
+        {
+            "id": "nt-102",
+            "name": "Pro Business Laptop",
+            "price": 142000,
+            "category": "laptop",
+            "brand": "hp",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/laptop.jpg",
+            "description": "Sleek, lightweight business laptop built for all-day battery backup, crisp conference calls, and smooth office workflows.",
+            "uses": [
+                "Office Productivity & Spreadsheets",
+                "Online Classes & Remote Work",
+                "Web Development & Coding",
+                "Daily Travel & Presentations"
+            ],
+            "specs": [
+                "16GB RAM",
+                "512GB SSD",
+                "10-Hour Battery"
+            ]
+        },
+        {
+            "id": "nt-103",
+            "name": "UltraBook Creator Laptop",
+            "price": 165000,
+            "category": "laptop",
+            "brand": "dell",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/hero-image.jpg",
+            "description": "Slim aluminum ultrabook featuring a color-accurate display, rapid USB-C charging, and quiet fan performance.",
+            "uses": [
+                "Graphic Design & UI/UX",
+                "Photo Editing & Content Creation",
+                "University & Research Work",
+                "4K Media Streaming"
+            ],
+            "specs": [
+                "16GB RAM",
+                "512GB NVMe",
+                "100% sRGB Screen"
+            ]
+        },
+        {
+            "id": "nt-104",
+            "name": "Pro Gaming Desktop PC",
+            "price": 215000,
+            "category": "computers",
+            "brand": "asus",
+            "inStock": true,
+            "featured": true,
+            "image": "/images/f-img 1.jpg",
+            "description": "Custom-tuned desktop computer built for maximum cooling airflow, easy future upgrades, and lag-free gaming performance.",
+            "uses": [
+                "Competitive Gaming & Live Streaming",
+                "Game Development (Unity / Unreal)",
+                "Video Rendering & Color Grading",
+                "Multi-Monitor Productivity Setup"
+            ],
+            "specs": [
+                "32GB RAM",
+                "1TB NVMe + 1TB HDD",
+                "650W 80+ Bronze"
+            ]
+        },
+        {
+            "id": "nt-105",
+            "name": "Creator Workstation PC",
+            "price": 195000,
+            "category": "computers",
+            "brand": "lenovo",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/monitor.jpg",
+            "description": "Reliable desktop computer system designed for architecture, data analysis, studio editing, and long-hour professional workloads.",
+            "uses": [
+                "AutoCAD, Revit & 3D Architecture",
+                "Software Engineering & Virtual Machines",
+                "Business Accounting & Data Processing",
+                "Home Office & Studio Setup"
+            ],
+            "specs": [
+                "32GB DDR4 RAM",
+                "1TB Gen4 SSD",
+                "Silent Airflow Case"
+            ]
+        },
+        {
+            "id": "nt-106",
+            "name": "Wireless Headphones",
+            "price": 12500,
+            "category": "headphones",
+            "brand": "lenovo",
+            "inStock": true,
+            "featured": true,
+            "image": "/images/f-img-2.jpg",
+            "description": "Premium wireless over-ear headphones delivering punchy bass, balanced vocals, and comfortable memory-foam earcups.",
+            "uses": [
+                "Music Listening & Movies",
+                "Zoom / Teams Calls & Podcasts",
+                "Gaming & Voice Chat",
+                "Focus Work in Noisy Rooms"
+            ],
+            "specs": [
+                "Bluetooth 5.3",
+                "30h Battery",
+                "Built-in Mic"
+            ]
+        },
+        {
+            "id": "nt-107",
+            "name": "Studio Pro Headset",
+            "price": 15800,
+            "category": "headphones",
+            "brand": "asus",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/Headphone c.jpg",
+            "description": "Low-latency studio headset with crisp spatial audio and noise-canceling boom microphone for clear team communication.",
+            "uses": [
+                "Esports & Footstep Tracking",
+                "Voiceovers & Streaming",
+                "Audio Mixing & Video Editing",
+                "Long Gaming Marathons"
+            ],
+            "specs": [
+                "50mm Drivers",
+                "Noise-Cancel Mic",
+                "USB + 3.5mm"
+            ]
+        },
+        {
+            "id": "nt-108",
+            "name": "RGB Mechanical Keyboard",
+            "price": 8500,
+            "category": "keyboards",
+            "brand": "hp",
+            "inStock": true,
+            "featured": true,
+            "image": "/images/f-img-3.jpg",
+            "description": "Tactile RGB backlit keyboard built with durable keycaps, anti-ghosting keys, and vibrant customizable lighting modes.",
+            "uses": [
+                "Fast Coding & Daily Typing",
+                "Competitive Gaming",
+                "Nighttime Desk Work with Backlight",
+                "Custom RGB Desk Setups"
+            ],
+            "specs": [
+                "Anti-Ghosting",
+                "12 RGB Modes",
+                "Braided USB Cable"
+            ]
+        },
+        {
+            "id": "nt-109",
+            "name": "Compact Wireless Keyboard",
+            "price": 7200,
+            "category": "keyboards",
+            "brand": "lenovo",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/Keyboard-c.jpg",
+            "description": "Minimalist wireless keyboard with quiet low-profile keys and multi-device pairing for clean, clutter-free desks.",
+            "uses": [
+                "Clean Minimalist Office Setup",
+                "Laptop, Tablet & Smart TV Typing",
+                "Quiet Late-Night Writing",
+                "Portable Travel Workspace"
+            ],
+            "specs": [
+                "2.4GHz + Bluetooth",
+                "Rechargeable",
+                "Ultra-Slim"
+            ]
+        },
+        {
+            "id": "nt-110",
+            "name": "Mechanical Pro Keyboard",
+            "price": 11200,
+            "category": "keyboards",
+            "brand": "dell",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/f-keyboard.jpg",
+            "description": "Heavy-duty mechanical keyboard featuring hot-swappable switches, aluminum top plate, and crisp key feedback.",
+            "uses": [
+                "Full-Time Software Development",
+                "Esports & Fast Key Combos",
+                "Content Writing & Data Entry",
+                "Long-Term Heavy Typing"
+            ],
+            "specs": [
+                "Hot-Swap Switches",
+                "Aluminum Frame",
+                "Detachable USB-C"
+            ]
+        },
+        {
+            "id": "nt-111",
+            "name": "RGB Gaming Mouse",
+            "price": 4500,
+            "category": "mouse",
+            "brand": "asus",
+            "inStock": true,
+            "featured": true,
+            "image": "/images/f-img-4.jpg",
+            "description": "Ergonomic high-precision RGB gaming mouse with instant DPI switching and textured side grips for total control.",
+            "uses": [
+                "FPS & MOBA Gaming",
+                "Precision Photo & Vector Editing",
+                "Fast Multi-Screen Navigation",
+                "RGB Gaming Desk Setups"
+            ],
+            "specs": [
+                "12,000 DPI Sensor",
+                "7 Programmable Buttons",
+                "RGB Strip"
+            ]
+        },
+        {
+            "id": "nt-112",
+            "name": "Pro Esports Mouse",
+            "price": 5600,
+            "category": "mouse",
+            "brand": "hp",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/mouse-c.jpg",
+            "description": "Ultra-lightweight esports mouse engineered for zero-lag flick shots and effortless wrist comfort.",
+            "uses": [
+                "Competitive Shooter Games",
+                "Graphic Design & CAD Control",
+                "High-Speed Cursor Precision",
+                "Daily Gaming & Work"
+            ],
+            "specs": [
+                "68g Lightweight",
+                "PTFE Skates",
+                "1000Hz Polling"
+            ]
+        },
+        {
+            "id": "nt-113",
+            "name": "Wireless Ergonomic Mouse",
+            "price": 3800,
+            "category": "mouse",
+            "brand": "lenovo",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/f-mouse.jpg",
+            "description": "Sculpted wireless mouse with whisper-quiet clicks and long battery life for comfortable everyday productivity.",
+            "uses": [
+                "All-Day Office & Study Work",
+                "Laptop Travel & Meetings",
+                "Quiet Library or Shared Spaces",
+                "Browsing & Document Editing"
+            ],
+            "specs": [
+                "Silent Clicks",
+                "2.4GHz Wireless",
+                "12-Month Battery"
+            ]
+        },
+        {
+            "id": "nt-114",
+            "name": "4K HDR Gaming Monitor",
+            "price": 64000,
+            "category": "accessories",
+            "brand": "dell",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/f-img-5.jpg",
+            "description": "Ultra-sharp 4K HDR gaming monitor with vivid contrast, ultra-thin bezels, and smooth motion clarity.",
+            "uses": [
+                "4K Console & PC Gaming",
+                "Color-Accurate Video Editing",
+                "Split-Screen Coding & Design",
+                "4K HDR Movies & Entertainment"
+            ],
+            "specs": [
+                "27-inch 4K IPS",
+                "144Hz Refresh",
+                "HDMI 2.1 + DP"
+            ]
+        },
+        {
+            "id": "nt-115",
+            "name": "Full HD Office Monitor",
+            "price": 29900,
+            "category": "accessories",
+            "brand": "hp",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/monitor.jpg",
+            "description": "Crisp 24-inch Full HD IPS monitor with low-blue-light eye protection for comfortable multi-hour work.",
+            "uses": [
+                "Programming & Dual-Window Coding",
+                "Office Spreadsheets & Dashboards",
+                "Online Learning & Trading",
+                "Everyday Home Computer Display"
+            ],
+            "specs": [
+                "24-inch FHD IPS",
+                "75Hz Anti-Glare",
+                "Eye-Care Mode"
+            ]
+        },
+        {
+            "id": "nt-116",
+            "name": "F Speaker Stereo",
+            "price": 9500,
+            "category": "accessories",
+            "brand": "dell",
+            "inStock": true,
+            "featured": false,
+            "image": "/images/f-speaker.jpg",
+            "description": "Compact 2.0 stereo desktop speaker delivering rich room-filling audio with convenient front volume control.",
+            "uses": [
+                "Desktop Movies & Music",
+                "Casual Gaming Without Headsets",
+                "Online Video Lectures",
+                "Clean Studio Desk Audio"
+            ],
+            "specs": [
+                "Dual 10W Drivers",
+                "USB Powered",
+                "3.5mm Aux"
+            ]
+        },
+        {
+            "id": "nt-117",
+            "name": "Fast NVMe SSD 1TB",
+            "price": 14500,
+            "category": "accessories",
+            "brand": "hp",
+            "inStock": false,
+            "featured": false,
+            "image": "/images/ssd.jpg",
+            "description": "High-speed PCIe NVMe solid state drive for instant OS boot times, faster game loading, and rapid file transfers.",
+            "uses": [
+                "Upgrading Slow Laptops & PCs",
+                "Fast Windows & App Booting",
+                "4K Video Project Scratch Disk",
+                "Large Game Library Storage"
+            ],
+            "specs": [
+                "1TB Capacity",
+                "3500 MB/s Read",
+                "M.2 2280 NVMe"
+            ]
+        }
+    ]
