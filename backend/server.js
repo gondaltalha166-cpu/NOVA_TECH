@@ -1,7 +1,23 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 const { readJson, writeJson } = require("./store");
+
+// Load .env variables locally if not already defined
+const ENV_PATH = path.join(__dirname, "..", ".env");
+if (fs.existsSync(ENV_PATH)) {
+    const rawEnv = fs.readFileSync(ENV_PATH, "utf8");
+    rawEnv.split(/\r?\n/).forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) return;
+        const eq = trimmed.indexOf("=");
+        if (eq <= 0) return;
+        const k = trimmed.slice(0, eq).trim();
+        const v = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+        if (k && !(k in process.env)) process.env[k] = v;
+    });
+}
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -328,6 +344,116 @@ app.get("/api/admin/summary", requireAdmin, (req, res) => {
         messagesCount: contacts.length,
         subscribersCount: subscribers.length
     });
+});
+
+// ------------------------------------------
+// Chatbot AI Proxy (Uses .env GEMINI_API_KEY / OPENAI_API_KEY)
+// ------------------------------------------
+const GEMINI_MODELS = [
+    "gemini-3-flash-preview",
+    "gemini-flash-lite-latest",
+    "gemini-flash-latest",
+    "gemini-2.5-flash-lite"
+];
+
+app.post("/api/chat", async (req, res) => {
+    const message = String(req.body?.message || "").trim();
+    const history = Array.isArray(req.body?.history) ? req.body.history.slice(-8) : [];
+    if (!message) {
+        return res.status(400).json({ error: "Message is required." });
+    }
+
+    const geminiKey = process.env.GEMINI_API_KEY;
+    const openaiKey = process.env.OPENAI_API_KEY;
+    if (!geminiKey && !openaiKey) {
+        return res.json({ ok: false, fallback: true });
+    }
+
+    const products = readJson("products.json", []);
+    const catalogSummary = products
+        .map((p) => `- [${p.id}] ${p.name} (${p.brand.toUpperCase()} ${p.category}, Rs. ${p.price}, ${p.inStock === false ? "Out of stock" : "In stock"}): ${(p.specs || []).join(", ")}`)
+        .join("\n");
+
+    const systemPrompt = [
+        "You are NOVA Assistant, the helpful, friendly AI assistant on the NOVATECH website (Pakistani tech hardware store in Karachi; phone +92339847237; email hasnainaqadir629@gmail.com; promo code NOVA10 for 10% off; free delivery Rs. 20,000+ else Rs. 250; COD, Easypaisa/JazzCash, Bank Transfer).",
+        "Answer ANY question the user asks — store products, buying advice, coding, math, science, general knowledge, or everyday questions — concisely (usually 2 to 6 clear sentences, no messy markdown tables). Match English or Roman Urdu based on how the user writes.",
+        "When recommending store items, use the exact product names from the catalog below:\n" + catalogSummary
+    ].join("\n\n");
+
+    const findMentionedProducts = (replyText) => {
+        const low = replyText.toLowerCase();
+        return products.filter((p) => low.includes(p.id.toLowerCase()) || low.includes(p.name.toLowerCase())).slice(0, 3);
+    };
+
+    try {
+        if (geminiKey) {
+            const contents = [];
+            history.forEach((h) => {
+                if (!h || !h.text) return;
+                const role = h.role === "user" ? "user" : "model";
+                if (contents.length === 0 && role !== "user") return;
+                if (contents.length > 0 && contents[contents.length - 1].role === role) return;
+                contents.push({ role, parts: [{ text: String(h.text).slice(0, 800) }] });
+            });
+            if (contents.length > 0 && contents[contents.length - 1].role === "user") {
+                contents.pop();
+            }
+            contents.push({ role: "user", parts: [{ text: message }] });
+
+            for (const model of GEMINI_MODELS) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+                    const apiRes = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            contents,
+                            generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+                        }),
+                        signal: AbortSignal.timeout(12000)
+                    });
+                    if (!apiRes.ok) continue;
+                    const data = await apiRes.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (text) {
+                        const cleanText = text.replace(/\*\*/g, "");
+                        return res.json({ ok: true, model, reply: cleanText, products: findMentionedProducts(cleanText) });
+                    }
+                } catch {
+                    // Try next model
+                }
+            }
+        } else if (openaiKey) {
+            const messages = [{ role: "system", content: systemPrompt }];
+            history.forEach((h) => {
+                if (h && h.text) messages.push({ role: h.role === "user" ? "user" : "assistant", content: String(h.text).slice(0, 800) });
+            });
+            messages.push({ role: "user", content: message });
+
+            const apiRes = await fetch("https://api.openai.com/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${openaiKey}`
+                },
+                body: JSON.stringify({ model: "gpt-4o-mini", messages, max_tokens: 450 }),
+                signal: AbortSignal.timeout(12000)
+            });
+            if (apiRes.ok) {
+                const data = await apiRes.json();
+                const text = data?.choices?.[0]?.message?.content?.trim();
+                if (text) {
+                    const cleanText = text.replace(/\*\*(.*?)\*\*/g, "$1");
+                    return res.json({ ok: true, reply: cleanText, products: findMentionedProducts(cleanText) });
+                }
+            }
+        }
+    } catch {
+        // Fall through to client knowledge engine
+    }
+
+    res.json({ ok: false, fallback: true });
 });
 
 // Unknown API routes -> 404 JSON

@@ -107,7 +107,7 @@ const FALLBACK_PRODUCTS = [
     }
 ];
 
-const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname) || window.location.protocol === "file:";
 const API_BASE = window.location.port === "5000" ? "" : (IS_LOCAL_HOST ? "http://localhost:5000" : null);
 const ASSET_PREFIX = window.location.pathname.includes("/frontend/") ? "../" : "/";
 
@@ -161,6 +161,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initWishlistSystem(products);
     initCompareSystem(products);
     initQuickView(products);
+    initChatbot(products);
     initAboutStats();
     initReviewsEnhancements();
     initForms();
@@ -299,6 +300,29 @@ function initNavbar() {
                 link.classList.add("active");
             }
         });
+
+        // Smooth gliding desktop pill indicator
+        const indicator = document.createElement("span");
+        indicator.className = "nav-pill-indicator";
+        navLinks.prepend(indicator);
+
+        const positionPill = (el) => {
+            if (!el || window.innerWidth <= 768) {
+                indicator.style.opacity = "0";
+                return;
+            }
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.transform = `translateX(${el.offsetLeft}px)`;
+            indicator.style.opacity = "1";
+        };
+
+        const activeLink = navLinks.querySelector("a.active");
+        requestAnimationFrame(() => positionPill(activeLink));
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("mouseenter", () => positionPill(link));
+        });
+        navLinks.addEventListener("mouseleave", () => positionPill(activeLink));
+        window.addEventListener("resize", () => positionPill(activeLink), { passive: true });
     }
 }
 
@@ -500,12 +524,114 @@ function initHeroTyping() {
     tick();
 }
 
+function createProductRichExtras(product) {
+    const badges = document.createElement("div");
+    badges.className = "pcard-top-badges";
+
+    const stockBadge = document.createElement("span");
+    const inStock = product.inStock !== false;
+    stockBadge.className = `pcard-badge ${inStock ? "stock-in" : "stock-out"}`;
+    stockBadge.textContent = inStock ? "● In Stock" : "Out of Stock";
+    badges.appendChild(stockBadge);
+
+    if (product.featured) {
+        const hotBadge = document.createElement("span");
+        hotBadge.className = "pcard-badge hot";
+        hotBadge.textContent = "⚡ Featured";
+        badges.appendChild(hotBadge);
+    } else if (Number(product.price) <= 10000) {
+        const valBadge = document.createElement("span");
+        valBadge.className = "pcard-badge hot";
+        valBadge.textContent = "★ Best Value";
+        badges.appendChild(valBadge);
+    }
+
+    // Deterministic product rating derived from catalog ID
+    const seed = String(product.id || product.name).split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const starsVal = (4.6 + (seed % 4) * 0.1).toFixed(1);
+    const reviewsCount = 14 + (seed % 31);
+    const ratingRow = document.createElement("div");
+    ratingRow.className = "pcard-rating";
+    ratingRow.innerHTML = `★★★★★ <span>${starsVal} (${reviewsCount} reviews)</span>`;
+
+    const specsRow = document.createElement("div");
+    specsRow.className = "pcard-specs-row";
+    (product.specs || []).slice(0, 3).forEach((spec) => {
+        const chip = document.createElement("span");
+        chip.className = "pcard-spec-chip";
+        chip.textContent = spec;
+        specsRow.appendChild(chip);
+    });
+
+    return { badges, ratingRow, specsRow };
+}
+
 function initHomeInteractions(products) {
+    const heroArea = document.querySelector(".hero-area");
+    if (heroArea && !heroArea.querySelector(".hero-grid-bg")) {
+        const gridBg = document.createElement("div");
+        gridBg.className = "hero-grid-bg";
+        heroArea.prepend(gridBg);
+    }
+
+    const heroText = document.querySelector(".hero-text");
     const heroBtn = document.querySelector(".hero-text .btn1");
     if (heroBtn) {
         heroBtn.addEventListener("click", () => {
             window.location.href = "shop.html?category=laptop";
         });
+
+        if (heroText && !heroText.querySelector(".hero-cta-row")) {
+            const ctaRow = document.createElement("div");
+            ctaRow.className = "hero-cta-row";
+            heroBtn.parentNode.insertBefore(ctaRow, heroBtn);
+            ctaRow.appendChild(heroBtn);
+
+            const secBtn = document.createElement("button");
+            secBtn.type = "button";
+            secBtn.className = "hero-btn-secondary";
+            secBtn.textContent = "Browse Gaming PCs";
+            secBtn.addEventListener("click", () => {
+                window.location.href = "shop.html?category=computers";
+            });
+            ctaRow.appendChild(secBtn);
+
+            const trustStrip = document.createElement("div");
+            trustStrip.className = "hero-trust-strip";
+            trustStrip.innerHTML = `
+                <span><i class="fa-solid fa-shield-halved"></i> Official Warranty</span>
+                <span><i class="fa-solid fa-tag"></i> Code NOVA10 (10% OFF)</span>
+                <span><i class="fa-solid fa-truck-fast"></i> Free Delivery 20K+</span>
+            `;
+            ctaRow.after(trustStrip);
+        }
+    }
+
+    const heroImageWrap = document.querySelector(".hero-image");
+    const heroImg = heroImageWrap?.querySelector("img");
+    if (heroImageWrap && !heroImageWrap.querySelector(".hero-float-badge")) {
+        const topBadge = document.createElement("div");
+        topBadge.className = "hero-float-badge badge-top";
+        topBadge.innerHTML = `<i class="fa-solid fa-bolt"></i><span>RTX & DDR5 Ready</span>`;
+
+        const bottomBadge = document.createElement("div");
+        bottomBadge.className = "hero-float-badge badge-bottom";
+        bottomBadge.innerHTML = `<i class="fa-solid fa-award"></i><span>${(products || []).length}+ Genuine Gear</span>`;
+
+        heroImageWrap.append(topBadge, bottomBadge);
+
+        if (heroImg && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            heroArea?.addEventListener("mousemove", (e) => {
+                if (window.innerWidth <= 768) return;
+                const rect = heroArea.getBoundingClientRect();
+                const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                heroImg.style.transform = `perspective(900px) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 4).toFixed(2)}deg)`;
+            });
+            heroArea?.addEventListener("mouseleave", () => {
+                heroImg.style.transform = "";
+            });
+        }
     }
 
     const categoryMap = {
@@ -527,19 +653,39 @@ function initHomeInteractions(products) {
 
     const featuredSection = document.querySelector(".Featured-Product");
     if (featuredSection && !featuredSection.querySelector(".featured-grid-js")) {
-        const featuredItems = products.filter((p) => p.featured).slice(0, 4);
+        // Curate up to 8 showcase items so every interactive tab shows rich gear
+        const featuredIds = new Set();
+        const showcaseItems = [];
+        products.filter((p) => p.featured).forEach((p) => {
+            if (!featuredIds.has(p.id)) { featuredIds.add(p.id); showcaseItems.push(p); }
+        });
+        products.forEach((p) => {
+            if (showcaseItems.length < 8 && !featuredIds.has(p.id)) {
+                featuredIds.add(p.id);
+                showcaseItems.push(p);
+            }
+        });
+
+        const tabsBar = document.createElement("div");
+        tabsBar.className = "home-showcase-tabs";
+        const tabs = [
+            { label: "🔥 Featured Picks", filter: (p) => Boolean(p.featured) },
+            { label: "💻 Laptops & PCs", filter: (p) => ["laptop", "computers"].includes(p.category.toLowerCase()) },
+            { label: "🎧 Audio & Gear", filter: (p) => ["headphones", "accessories"].includes(p.category.toLowerCase()) },
+            { label: "⌨️ Keyboards & Mouse", filter: (p) => ["keyboards", "mouse"].includes(p.category.toLowerCase()) }
+        ];
 
         const grid = document.createElement("div");
         grid.className = "featured-grid-js";
         Object.assign(grid.style, {
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(245px, 1fr))",
             gap: "24px",
             maxWidth: "1320px",
-            margin: "32px auto 0"
+            margin: "28px auto 0"
         });
 
-        featuredItems.forEach((item) => {
+        const cards = showcaseItems.map((item) => {
             const card = document.createElement("div");
             Object.assign(card.style, {
                 backgroundColor: "#142238",
@@ -569,8 +715,11 @@ function initHomeInteractions(products) {
                 width: "100%",
                 aspectRatio: "4 / 3",
                 objectFit: "cover",
-                borderRadius: "12px"
+                borderRadius: "12px",
+                marginBottom: "10px"
             });
+
+            const { badges, ratingRow, specsRow } = createProductRichExtras(item);
 
             const tag = document.createElement("span");
             tag.textContent = `${item.category.toUpperCase()} · ${item.brand.toUpperCase()}`;
@@ -578,14 +727,14 @@ function initHomeInteractions(products) {
                 color: "#94A3B8",
                 fontSize: "11px",
                 letterSpacing: "0.8px",
-                marginTop: "12px"
+                marginTop: "2px"
             });
 
             const title = document.createElement("h3");
             title.textContent = item.name;
             Object.assign(title.style, {
                 color: "#FFFFFF",
-                fontSize: "20px",
+                fontSize: "19px",
                 marginTop: "6px"
             });
 
@@ -594,27 +743,27 @@ function initHomeInteractions(products) {
             Object.assign(price.style, {
                 color: "#00D9FF",
                 fontSize: "18px",
-                fontWeight: "600",
+                fontWeight: "700",
                 marginTop: "8px"
             });
 
+            const actionsBar = document.createElement("div");
+            actionsBar.className = "pcard-actions-bar";
+            actionsBar.style.marginTop = "auto";
+            actionsBar.style.paddingTop = "14px";
+
             const addBtn = document.createElement("button");
             addBtn.type = "button";
-            addBtn.textContent = item.inStock ? "Add to Cart" : "Out of Stock";
-            addBtn.disabled = !item.inStock;
+            addBtn.className = "pcard-main-btn";
+            addBtn.textContent = item.inStock !== false ? "Add to Cart" : "Out of Stock";
+            addBtn.disabled = item.inStock === false;
             Object.assign(addBtn.style, {
-                marginTop: "14px",
-                width: "100%",
-                height: "38px",
-                border: "none",
-                borderRadius: "8px",
-                backgroundColor: item.inStock ? "#00B1D0" : "#263B52",
-                color: item.inStock ? "#EDEDED" : "#8C98A8",
-                fontWeight: "700",
-                cursor: item.inStock ? "pointer" : "not-allowed"
+                backgroundColor: item.inStock !== false ? "#00B1D0" : "#263B52",
+                color: item.inStock !== false ? "#EDEDED" : "#8C98A8",
+                cursor: item.inStock !== false ? "pointer" : "not-allowed"
             });
 
-            if (item.inStock) {
+            if (item.inStock !== false) {
                 addBtn.addEventListener("click", (e) => {
                     e.stopPropagation();
                     addToCartItem({ name: item.name, price: item.price, image: item.image }, 1);
@@ -623,11 +772,44 @@ function initHomeInteractions(products) {
                 });
             }
 
-            card.append(img, tag, title, price, addBtn);
+            const cmpMini = document.createElement("button");
+            cmpMini.type = "button";
+            cmpMini.className = "pcard-mini-btn";
+            cmpMini.title = "Compare Specs";
+            cmpMini.innerHTML = `<i class="fa-solid fa-code-compare"></i>`;
+            cmpMini.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleCompareItem(item);
+            });
+
+            actionsBar.append(addBtn, cmpMini);
+            card.append(img, badges, tag, title, ratingRow, specsRow, price, actionsBar);
             grid.appendChild(card);
+            return { card, item };
         });
 
-        featuredSection.appendChild(grid);
+        const applyShowcaseTab = (tabObj, activeBtn) => {
+            tabsBar.querySelectorAll(".nova-filter-pill").forEach((b) => b.classList.remove("active"));
+            activeBtn.classList.add("active");
+            let shown = 0;
+            cards.forEach(({ card, item }) => {
+                const match = tabObj.filter(item) && shown < 4;
+                card.style.display = match ? "flex" : "none";
+                if (match) shown++;
+            });
+        };
+
+        tabs.forEach((tabObj, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `nova-filter-pill${idx === 0 ? " active" : ""}`;
+            btn.textContent = tabObj.label;
+            btn.addEventListener("click", () => applyShowcaseTab(tabObj, btn));
+            tabsBar.appendChild(btn);
+            if (idx === 0) applyShowcaseTab(tabObj, btn);
+        });
+
+        featuredSection.append(tabsBar, grid);
     }
 }
 
@@ -656,25 +838,34 @@ function initShopInteractions(products) {
             img.alt = product.name;
             img.loading = "lazy";
 
+            const { badges, ratingRow, specsRow } = createProductRichExtras(product);
+            badges.style.marginTop = "10px";
+
             const metaLine = document.createElement("div");
             metaLine.textContent = `${product.category.toUpperCase()} · ${product.brand.toUpperCase()} · Click for specs & uses`;
             Object.assign(metaLine.style, {
                 color: "#94A3B8",
-                fontSize: "12px",
-                margin: "12px 20px 0"
+                fontSize: "11.5px",
+                margin: "2px 20px 0"
             });
 
             const title = document.createElement("h5");
             title.textContent = product.name;
             title.style.marginTop = "6px";
 
+            ratingRow.style.marginLeft = "20px";
+
             const priceP = document.createElement("p");
             priceP.textContent = product.inStock
                 ? `Rs. ${product.price.toLocaleString()}`
                 : `Rs. ${product.price.toLocaleString()} (Out of Stock)`;
 
+            const actionsBar = document.createElement("div");
+            actionsBar.className = "pcard-actions-bar";
+
             const btn = document.createElement("button");
             btn.type = "button";
+            btn.className = "pcard-main-btn";
             btn.textContent = product.inStock ? "Add to Cart" : "Out of Stock";
             btn.disabled = !product.inStock;
             if (!product.inStock) {
@@ -683,12 +874,28 @@ function initShopInteractions(products) {
                 btn.style.cursor = "not-allowed";
             }
 
-            card.append(img, metaLine, title, priceP, btn);
+            const cmpMini = document.createElement("button");
+            cmpMini.type = "button";
+            cmpMini.className = "pcard-mini-btn";
+            cmpMini.title = "Compare Product";
+            cmpMini.innerHTML = `<i class="fa-solid fa-code-compare"></i>`;
+            cmpMini.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleCompareItem(product);
+            });
+
+            actionsBar.append(btn, cmpMini);
+            card.append(img, badges, metaLine, title, ratingRow, specsRow, priceP, actionsBar);
             shopGrid.appendChild(card);
         });
     }
 
     const cards = Array.from(shopGrid.children).filter((el) => el.querySelector("h5"));
+
+    // Quick Category & Budget Pills Bar inside Shop
+    const quickBar = document.createElement("section");
+    quickBar.className = "shop-quick-bar";
+    shopGrid.prepend(quickBar);
 
     const emptyMsg = document.createElement("p");
     emptyMsg.textContent = "No products match your search or selected filters.";
@@ -911,6 +1118,108 @@ function initShopInteractions(products) {
             sorted.forEach((card) => shopGrid.insertBefore(card, emptyMsg));
         });
     }
+
+    // Wire Quick Category & Budget Pills Bar
+    let activeQuickCat = "";
+    let activeQuickBudget = "";
+    const renderQuickBar = () => {
+        quickBar.innerHTML = "";
+        const catOptions = [
+            { label: "All", val: "" },
+            { label: "💻 Laptop", val: "laptop" },
+            { label: "🖥️ PCs", val: "computers" },
+            { label: "🎧 Headphones", val: "headphones" },
+            { label: "⌨️ Keyboards", val: "keyboards" },
+            { label: "🖱️ Mouse", val: "mouse" },
+            { label: "⚡ Accessories", val: "accessories" }
+        ];
+        catOptions.forEach((opt) => {
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = `nova-filter-pill${activeQuickCat === opt.val ? " active" : ""}`;
+            pill.textContent = opt.label;
+            pill.addEventListener("click", () => {
+                activeQuickCat = opt.val;
+                checkboxes.forEach((cb) => {
+                    const lbl = (cb.parentElement?.textContent || "").trim().toLowerCase();
+                    if (["laptop", "headphones", "keyboards", "mouse", "computers", "accessories"].includes(lbl)) {
+                        cb.checked = Boolean(opt.val) && lbl === opt.val;
+                    }
+                });
+                activeUrlCategory = "";
+                applyFilters();
+                renderQuickBar();
+            });
+            quickBar.appendChild(pill);
+        });
+
+        const budgetOptions = [
+            { label: "Under Rs. 15K", max: 15000, min: "" },
+            { label: "Rs. 50K–170K", min: 50000, max: 170000 }
+        ];
+        budgetOptions.forEach((b) => {
+            const key = `${b.min}-${b.max}`;
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = `nova-filter-pill${activeQuickBudget === key ? " active" : ""}`;
+            pill.textContent = b.label;
+            pill.addEventListener("click", () => {
+                const isSame = activeQuickBudget === key;
+                activeQuickBudget = isSame ? "" : key;
+                if (minInput) minInput.value = isSame ? "" : String(b.min);
+                if (maxInput) maxInput.value = isSame ? "" : String(b.max);
+                applyFilters();
+                renderQuickBar();
+            });
+            quickBar.appendChild(pill);
+        });
+    };
+    renderQuickBar();
+
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            activeQuickCat = "";
+            activeQuickBudget = "";
+            renderQuickBar();
+        });
+    }
+
+    // Recently Viewed Products Strip
+    const recentWrap = document.createElement("section");
+    recentWrap.className = "recent-viewed-wrap";
+    shopGrid.appendChild(recentWrap);
+
+    const renderRecentViewed = () => {
+        let recent = [];
+        try { recent = JSON.parse(localStorage.getItem("novatech_recent")) || []; }
+        catch { recent = []; }
+        if (recent.length === 0) {
+            recentWrap.style.display = "none";
+            return;
+        }
+        recentWrap.style.display = "block";
+        recentWrap.innerHTML = `<h4 style="color:#00D9FF;font-size:15px;margin-bottom:12px;"><i class="fa-solid fa-clock-rotate-left"></i> Recently Viewed</h4>`;
+        const list = document.createElement("div");
+        list.className = "recent-viewed-list";
+        recent.forEach((rp) => {
+            const mini = document.createElement("div");
+            mini.className = "recent-mini-card";
+            const rImg = document.createElement("img");
+            rImg.src = resolveAsset(rp.image);
+            rImg.alt = rp.name;
+            const rInfo = document.createElement("div");
+            rInfo.style.minWidth = "0";
+            rInfo.innerHTML = `<div style="color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rp.name}</div><div style="color:#00D9FF;font-size:12px;font-weight:700;">Rs. ${Number(rp.price).toLocaleString()}</div>`;
+            mini.append(rImg, rInfo);
+            mini.addEventListener("click", () => {
+                window.dispatchEvent(new CustomEvent("novatech:quick-view", { detail: { ...rp, fromHome: false } }));
+            });
+            list.appendChild(mini);
+        });
+        recentWrap.appendChild(list);
+    };
+    window.addEventListener("novatech:recent-updated", renderRecentViewed);
+    renderRecentViewed();
 
     applyFilters();
 }
@@ -1834,6 +2143,17 @@ function initQuickView(products) {
     });
 
     function openQuickView(item) {
+        // Save to Recently Viewed
+        try {
+            const recent = JSON.parse(localStorage.getItem("novatech_recent")) || [];
+            const next = [
+                { id: item.id, name: item.name, price: item.price, image: item.image, category: item.category, brand: item.brand, inStock: item.inStock, description: item.description, uses: item.uses, specs: item.specs },
+                ...recent.filter((r) => r.name.toLowerCase() !== item.name.toLowerCase())
+            ].slice(0, 4);
+            localStorage.setItem("novatech_recent", JSON.stringify(next));
+            window.dispatchEvent(new Event("novatech:recent-updated"));
+        } catch { /* ignore */ }
+
         const meta = productLookup.get(item.name.toLowerCase()) || {};
         const category = (item.category || meta.category || "Tech").toUpperCase();
         const brand = (item.brand || meta.brand || "NOVATECH").toUpperCase();
@@ -1925,6 +2245,12 @@ function initQuickView(products) {
         const priceEl = document.createElement("p");
         priceEl.textContent = `Rs. ${item.price.toLocaleString()}`;
         Object.assign(priceEl.style, { fontSize: "22px", fontWeight: "800", color: "#00D9FF", marginTop: "8px" });
+
+        const dealEl = document.createElement("p");
+        const nova10Price = Math.round(Number(item.price) * 0.9);
+        const freeShip = Number(item.price) >= 20000;
+        dealEl.textContent = `Code NOVA10 (10% OFF): Rs. ${nova10Price.toLocaleString()} · ${freeShip ? "FREE Delivery" : "Delivery Rs. 250 (Free 20K+)"}`;
+        Object.assign(dealEl.style, { fontSize: "12.5px", color: "#34D399", marginTop: "4px", fontWeight: "600" });
 
         const descHeading = document.createElement("h4");
         descHeading.textContent = "Description";
@@ -2094,9 +2420,9 @@ function initQuickView(products) {
             shopLink.addEventListener("click", () => {
                 window.location.href = `shop.html?category=${item.category || "laptop"}`;
             });
-            rightCol.append(titleEl, priceEl, descHeading, descEl, usesHeading, usesList, actionRow, shopLink);
+            rightCol.append(titleEl, priceEl, dealEl, descHeading, descEl, usesHeading, usesList, actionRow, shopLink);
         } else {
-            rightCol.append(titleEl, priceEl, descHeading, descEl, usesHeading, usesList, actionRow);
+            rightCol.append(titleEl, priceEl, dealEl, descHeading, descEl, usesHeading, usesList, actionRow);
         }
 
         grid.append(leftCol, rightCol);
@@ -3051,7 +3377,7 @@ function initCompareSystem(products) {
     const cmpBtn = document.createElement("button");
     cmpBtn.type = "button";
     Object.assign(cmpBtn.style, {
-        position: "fixed", bottom: "20px", right: "20px", zIndex: "9990",
+        position: "fixed", bottom: "88px", right: "20px", zIndex: "9990",
         backgroundColor: "#142238", color: "#00D9FF", border: "1px solid #00D9FF",
         borderRadius: "999px", padding: "10px 16px", fontSize: "13.5px", fontWeight: "700",
         cursor: "pointer", boxShadow: "0 4px 16px rgba(0, 217, 255, 0.25)", display: "none",
@@ -3174,4 +3500,807 @@ function initCompareSystem(products) {
     });
     window.addEventListener("novatech:compare-updated", updateBtn);
     updateBtn();
+}
+
+// ------------------------------------------
+// 16. NOVATECH AI Assistant Chatbot
+// ------------------------------------------
+function initChatbot(products) {
+    if (document.querySelector(".nova-chat-fab")) return;
+
+    const CHAT_HISTORY_KEY = "novatech_chat_history";
+    const catalog = products || FALLBACK_PRODUCTS;
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "nova-chat-fab";
+    fab.title = "Chat with NOVA Assistant";
+    fab.setAttribute("aria-label", "Open NOVATECH Chatbot");
+    fab.innerHTML = `<i class="fa-solid fa-robot"></i>`;
+
+    const win = document.createElement("section");
+    win.className = "nova-chat-window";
+    win.setAttribute("aria-label", "NOVATECH Assistant Chat");
+
+    const head = document.createElement("div");
+    head.className = "nova-chat-head";
+    head.innerHTML = `
+        <div class="nova-chat-title">
+            <div class="nova-chat-avatar"><i class="fa-solid fa-microchip"></i></div>
+            <div>
+                <h4>NOVA Assistant</h4>
+                <div class="nova-chat-status">Online · Ask Anything</div>
+            </div>
+        </div>
+        <div class="nova-chat-head-btns">
+            <button type="button" id="nova-chat-clear" title="Clear Chat"><i class="fa-solid fa-trash-can"></i></button>
+            <button type="button" id="nova-chat-close" title="Close">✕</button>
+        </div>
+    `;
+
+    const msgList = document.createElement("div");
+    msgList.className = "nova-chat-messages";
+
+    const chipsBar = document.createElement("div");
+    chipsBar.className = "nova-chat-chips";
+    [
+        { label: "💻 Best Laptops", query: "best laptops" },
+        { label: "🖥️ Gaming PCs", query: "gaming pc" },
+        { label: "🎁 Promo Code", query: "promo discount" },
+        { label: "💡 SSD vs HDD", query: "SSD vs HDD" },
+        { label: "🧮 10% of 185000", query: "10% of 185000" },
+        { label: "📦 Track Order", query: "track my order" }
+    ].forEach((chip) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = chip.label;
+        b.addEventListener("click", () => handleUserQuery(chip.query));
+        chipsBar.appendChild(b);
+    });
+
+    const form = document.createElement("form");
+    form.className = "nova-chat-form";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Ask anything — tech, products, math, GK...";
+    const sendBtn = document.createElement("button");
+    sendBtn.type = "submit";
+    sendBtn.setAttribute("aria-label", "Send message");
+    sendBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    form.append(input, sendBtn);
+
+    win.append(head, msgList, chipsBar, form);
+    document.body.append(fab, win);
+
+    const getHistory = () => {
+        try { return JSON.parse(sessionStorage.getItem(CHAT_HISTORY_KEY)) || []; }
+        catch { return []; }
+    };
+    const saveHistory = (list) => {
+        try { sessionStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(list.slice(-30))); }
+        catch { /* ignore */ }
+    };
+
+    function renderBubble(entry, persist = true) {
+        const div = document.createElement("div");
+        div.className = `nova-msg ${entry.role}`;
+        div.textContent = entry.text;
+
+        if (Array.isArray(entry.products) && entry.products.length > 0) {
+            const cardsWrap = document.createElement("div");
+            cardsWrap.className = "nova-chat-cards";
+
+            entry.products.forEach((p) => {
+                const card = document.createElement("div");
+                card.className = "nova-chat-pcard";
+
+                const img = document.createElement("img");
+                img.src = resolveAsset(p.image);
+                img.alt = p.name;
+
+                const info = document.createElement("div");
+                info.className = "nova-chat-pinfo";
+                info.innerHTML = `<strong>${p.name}</strong><span>Rs. ${Number(p.price).toLocaleString()}${p.inStock === false ? " (Out)" : ""}</span>`;
+
+                const btns = document.createElement("div");
+                btns.className = "nova-chat-pbtns";
+
+                const viewBtn = document.createElement("button");
+                viewBtn.type = "button";
+                viewBtn.className = "nova-chat-view-btn";
+                viewBtn.textContent = "Details";
+                viewBtn.addEventListener("click", () => {
+                    window.dispatchEvent(new CustomEvent("novatech:quick-view", { detail: { ...p, fromHome: true } }));
+                });
+
+                btns.appendChild(viewBtn);
+                if (p.inStock !== false) {
+                    const addBtn = document.createElement("button");
+                    addBtn.type = "button";
+                    addBtn.className = "nova-chat-add-btn";
+                    addBtn.textContent = "+Cart";
+                    addBtn.addEventListener("click", () => {
+                        addToCartItem({ name: p.name, price: p.price, image: resolveAsset(p.image) }, 1);
+                    });
+                    btns.appendChild(addBtn);
+                }
+
+                card.append(img, info, btns);
+                cardsWrap.appendChild(card);
+            });
+            div.appendChild(cardsWrap);
+        }
+
+        msgList.appendChild(div);
+        msgList.scrollTop = msgList.scrollHeight;
+
+        if (persist) {
+            const hist = getHistory();
+            hist.push({
+                role: entry.role,
+                text: entry.text,
+                products: (entry.products || []).map((p) => ({
+                    id: p.id, name: p.name, price: p.price, image: p.image,
+                    category: p.category, brand: p.brand, inStock: p.inStock,
+                    description: p.description, uses: p.uses, specs: p.specs
+                }))
+            });
+            saveHistory(hist);
+        }
+    }
+
+    // Safe arithmetic evaluator (no eval / Function)
+    function evaluateExpression(expr) {
+        const tokens = [];
+        let i = 0;
+        const clean = expr.replace(/\s+/g, "");
+        while (i < clean.length) {
+            const ch = clean[i];
+            if (/\d|\./.test(ch)) {
+                let num = "";
+                while (i < clean.length && /[\d.]/.test(clean[i])) num += clean[i++];
+                const val = Number(num);
+                if (!Number.isFinite(val)) return null;
+                tokens.push({ type: "num", val });
+            } else if ("+-*/%^()".includes(ch)) {
+                tokens.push({ type: "op", val: ch });
+                i++;
+            } else {
+                return null;
+            }
+        }
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const consume = () => tokens[pos++];
+
+        function parsePrimary() {
+            const t = peek();
+            if (!t) return null;
+            if (t.type === "op" && (t.val === "+" || t.val === "-")) {
+                consume();
+                const inner = parsePrimary();
+                return inner === null ? null : (t.val === "-" ? -inner : inner);
+            }
+            if (t.type === "op" && t.val === "(") {
+                consume();
+                const val = parseAddSub();
+                if (!peek() || peek().val !== ")") return null;
+                consume();
+                return val;
+            }
+            if (t.type === "num") {
+                consume();
+                return t.val;
+            }
+            return null;
+        }
+        function parsePower() {
+            let left = parsePrimary();
+            if (left === null) return null;
+            while (peek() && peek().type === "op" && peek().val === "^") {
+                consume();
+                const right = parsePower();
+                if (right === null) return null;
+                left = Math.pow(left, right);
+            }
+            return left;
+        }
+        function parseMulDiv() {
+            let left = parsePower();
+            if (left === null) return null;
+            while (peek() && peek().type === "op" && "*/%".includes(peek().val)) {
+                const op = consume().val;
+                const right = parsePower();
+                if (right === null) return null;
+                if (op === "*") left *= right;
+                else if (op === "/") {
+                    if (right === 0) return null;
+                    left /= right;
+                } else left %= right;
+            }
+            return left;
+        }
+        function parseAddSub() {
+            let left = parseMulDiv();
+            if (left === null) return null;
+            while (peek() && peek().type === "op" && "+-".includes(peek().val)) {
+                const op = consume().val;
+                const right = parseMulDiv();
+                if (right === null) return null;
+                left = op === "+" ? left + right : left - right;
+            }
+            return left;
+        }
+
+        const result = parseAddSub();
+        if (result === null || pos !== tokens.length || !Number.isFinite(result)) return null;
+        return result;
+    }
+
+    function tryMathReply(rawText) {
+        const q = rawText.trim().toLowerCase().replace(/,/g, "");
+
+        // Percentage patterns: "10% of 185000", "185000 ka 10%", "185000 - 10%", "185000 + 15%"
+        const pctOf = q.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|on)\s*(\d+(?:\.\d+)?)/i);
+        if (pctOf) {
+            const pct = Number(pctOf[1]);
+            const base = Number(pctOf[2]);
+            const part = (base * pct) / 100;
+            return {
+                text: `${pct}% of ${base.toLocaleString()} = ${part.toLocaleString(undefined, { maximumFractionDigits: 2 })}\n(After ${pct}% discount: ${(base - part).toLocaleString(undefined, { maximumFractionDigits: 2 })})`
+            };
+        }
+        const pctKa = q.match(/(\d+(?:\.\d+)?)\s*ka\s*(\d+(?:\.\d+)?)\s*%/i);
+        if (pctKa) {
+            const base = Number(pctKa[1]);
+            const pct = Number(pctKa[2]);
+            const part = (base * pct) / 100;
+            return {
+                text: `${base.toLocaleString()} ka ${pct}% = ${part.toLocaleString(undefined, { maximumFractionDigits: 2 })}\n(After ${pct}% off: ${(base - part).toLocaleString(undefined, { maximumFractionDigits: 2 })})`
+            };
+        }
+        const plusMinusPct = q.match(/(\d+(?:\.\d+)?)\s*([+-])\s*(\d+(?:\.\d+)?)\s*%/);
+        if (plusMinusPct) {
+            const base = Number(plusMinusPct[1]);
+            const op = plusMinusPct[2];
+            const pct = Number(plusMinusPct[3]);
+            const delta = (base * pct) / 100;
+            const total = op === "+" ? base + delta : base - delta;
+            return { text: `${base.toLocaleString()} ${op} ${pct}% = ${total.toLocaleString(undefined, { maximumFractionDigits: 2 })}` };
+        }
+        const sqrtMatch = q.match(/sqrt\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/);
+        if (sqrtMatch) {
+            const n = Number(sqrtMatch[1]);
+            return { text: `√${n} = ${Math.sqrt(n).toLocaleString(undefined, { maximumFractionDigits: 4 })}` };
+        }
+
+        // General arithmetic expression (must contain an operator and digits)
+        const stripped = q
+            .replace(/^(what is|calculate|calc|solve|kitna hota hai|btao|batao)\s+/i, "")
+            .replace(/\s*(kitna hota hai|hota hai|equals|=|\?)+$/gi, "")
+            .replace(/[×x]/g, "*")
+            .replace(/÷/g, "/")
+            .trim();
+        if (/^[\d.+\-*/%^()\s]+$/.test(stripped) && /[+\-*/%^]/.test(stripped) && /\d/.test(stripped)) {
+            const res = evaluateExpression(stripped);
+            if (res !== null) {
+                return { text: `${stripped} = ${Number.isInteger(res) ? res.toLocaleString() : res.toLocaleString(undefined, { maximumFractionDigits: 6 })}` };
+            }
+        }
+        return null;
+    }
+
+    function matchStoreProducts(q) {
+        const synonyms = {
+            pc: "computers",
+            pcs: "computers",
+            computer: "computers",
+            desktop: "computers",
+            workstation: "computers",
+            laptops: "laptop",
+            notebook: "laptop",
+            mice: "mouse",
+            headset: "headphones",
+            headsets: "headphones",
+            earphone: "headphones",
+            earphones: "headphones",
+            keyboards: "keyboards",
+            keyboard: "keyboards",
+            lcd: "monitor",
+            screen: "monitor",
+            display: "monitor",
+            speakers: "speaker",
+            storage: "ssd",
+            drive: "ssd"
+        };
+        const stopWords = new Set([
+            "ka", "ki", "ke", "ko", "hai", "hain", "ho", "chahiye", "dikhao", "btao", "batao",
+            "best", "show", "me", "for", "price", "kitne", "kya", "wala", "aur", "in", "pakistan",
+            "novatech", "buy", "want", "need", "suggest", "recommend", "good", "please", "yaar", "mujhe"
+        ]);
+        const words = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length >= 2);
+        const expanded = words.flatMap((w) => (synonyms[w] ? [w, synonyms[w]] : [w]));
+        const searchTerms = expanded.filter((w) => !stopWords.has(w));
+        if (searchTerms.length === 0) return [];
+
+        return catalog.map((p) => {
+            const nameLow = p.name.toLowerCase();
+            const catLow = p.category.toLowerCase();
+            const brandLow = p.brand.toLowerCase();
+            const hay = [nameLow, catLow, brandLow, p.description || "", ...(p.uses || []), ...(p.specs || [])].join(" ").toLowerCase();
+            let score = 0;
+            searchTerms.forEach((t) => {
+                if (nameLow.includes(t)) score += 4;
+                else if (catLow.includes(t) || brandLow.includes(t)) score += 3;
+                else if (hay.includes(t)) score += 1;
+            });
+            return { p, score };
+        }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score).map((x) => x.p);
+    }
+
+    function matchTechKnowledge(q) {
+        const topics = [
+            {
+                keys: ["ssd vs hdd", "hdd vs ssd", "nvme", "what is ssd", "ssd kya"],
+                text: "SSD (Solid State Drive) mein moving parts nahi hote, isliye yeh HDD se 5x–10x zyada fast hoti hai — Windows seconds mein boot hota hai aur apps/games turant load hote hain. NOVATECH par Fast NVMe SSD 1TB (3500 MB/s) bhi available hai!",
+                search: "nvme ssd"
+            },
+            {
+                keys: ["ram", "ddr4", "ddr5"],
+                text: "RAM (Random Access Memory) aapke system ki short-term memory hoti hai jo active apps aur browser tabs chalati hai:\n• 8GB RAM: Normal browsing & office work\n• 16GB RAM: Coding, gaming & multitasking ke liye sweet spot\n• 32GB RAM: 4K editing, 3D rendering & VMs\nDDR5, DDR4 se naya aur fast standard hai.",
+                search: "laptop"
+            },
+            {
+                keys: ["gpu", "graphics card", "rtx", "what is gpu", "gpu kya"],
+                text: "GPU (Graphics Processing Unit) gaming frames, 3D rendering, video editing aur AI tasks ko process karta hai. Dedicated NVIDIA RTX GPUs (jaise humare RTX Gaming Laptop mein) AAA gaming aur Premiere/Blender ke liye best hote hain.",
+                search: "rtx gaming laptop"
+            },
+            {
+                keys: ["cpu", "processor", "what is cpu", "processor kya"],
+                text: "CPU (Processor) computer ka brain hai jo har instruction execute karta hai. Zyada cores/threads (e.g., Intel Core i5/i7 ya AMD Ryzen 5/7) multitasking, compiling aur streaming ko smooth banate hain.",
+                search: "computers"
+            },
+            {
+                keys: ["refresh rate", "144hz", "75hz", "ips", "srgb", "oled"],
+                text: "Monitor Guide:\n• Refresh Rate (Hz): 60–75Hz office/study ke liye kaafi hai; 144Hz gaming mein ultra-smooth motion deta hai.\n• IPS Panel: Accurate colors aur wide viewing angles (100% sRGB designers ke liye best).",
+                search: "monitor"
+            },
+            {
+                keys: ["mechanical keyboard", "hot swap", "anti ghosting", "membrane"],
+                text: "Mechanical Keyboard mein har key ke neeche apna physical switch hota hai, jo fast typing, long life aur crisp feedback deta hai (membrane keyboards se kaafi behtar). Anti-ghosting gaming mein multiple keys ek saath press karne deta hai.",
+                search: "mechanical keyboard"
+            },
+            {
+                keys: ["dpi", "polling rate", "mouse sensor"],
+                text: "Mouse Specs:\n• DPI: Cursor speed/sensitivity (e.g. 12,000 DPI adjustable gaming aur precision editing dono ke liye).\n• 1000Hz Polling Rate: Har 1 millisecond mein PC ko signal — zero input lag.",
+                search: "mouse"
+            },
+            {
+                keys: ["coding", "programming", "developer", "software", "student", "university", "assignment"],
+                text: "Coding & Students ke liye kam az kam 16GB RAM + SSD + comfortable keyboard best rehta hai. Yeh options ideal hain:",
+                search: "pro business laptop"
+            },
+            {
+                keys: ["editing", "photoshop", "illustrator", "blender", "cad", "autocad", "graphic design", "creator"],
+                text: "Video Editing, Graphic Design aur 3D/CAD ke liye color-accurate (100% sRGB) screen, 16GB–32GB RAM aur strong GPU/CPU chahiye hota hai:",
+                search: "creator"
+            },
+            {
+                keys: ["html", "what is html", "html kya"],
+                text: "HTML (HyperText Markup Language) web pages ka structure banati hai — headings, buttons, images, forms aur links sab HTML tags se bante hain. CSS design deta hai aur JavaScript interactivity add karta hai."
+            },
+            {
+                keys: ["css", "what is css", "css kya"],
+                text: "CSS (Cascading Style Sheets) website ko colors, fonts, layouts (Flexbox/Grid), animations aur mobile responsiveness deta hai."
+            },
+            {
+                keys: ["javascript", "what is js", "javascript kya"],
+                text: "JavaScript web ki programming language hai jo pages ko interactive banati hai (cart drawer, live search, forms, APIs) aur Node.js ke zariye backend servers par bhi chalti hai — jaise yeh NOVATECH website!"
+            }
+        ];
+
+        for (const item of topics) {
+            if (item.keys.some((k) => q.includes(k))) {
+                const prods = item.search ? matchStoreProducts(item.search).slice(0, 2) : undefined;
+                return { text: item.text, products: prods && prods.length ? prods : undefined };
+            }
+        }
+        return null;
+    }
+
+    function extractKnowledgeTopic(rawText) {
+        let q = rawText.trim().replace(/[?!.]+$/g, "");
+
+        // Roman Urdu question patterns -> crisp English queries
+        const capMatch = q.match(/^(.+?)\s+ka\s+capital(?:\s+kya\s+hai)?$/i);
+        if (capMatch) return { topic: `Capital of ${capMatch[1].trim()}`, isDefine: false };
+
+        const founderMatch = q.match(/^(.+?)\s+(?:ka\s+founder|kisne\s+banaya|kis\s+ne\s+banaya|kaun\s+banaya)/i);
+        if (founderMatch) return { topic: founderMatch[1].trim(), isDefine: false };
+
+        const matlabMatch = q.match(/^(.+?)\s+ka\s+matlab(?:\s+kya\s+hai)?$/i)
+            || q.match(/^(?:meaning\s+of|define)\s+(.+)$/i);
+        if (matlabMatch) return { topic: matlabMatch[1].trim(), isDefine: true };
+
+        // Strip conversational filler words
+        q = q.replace(/^(what is|what are|who is|who was|where is|when was|tell me about|explain|how does|why is|can you tell me|btao|batao|bataye|samjhao|mujhe)\s+/i, "");
+        const romanFillers = new Set([
+            "kya", "hai", "hain", "ho", "hota", "hoti", "hote", "kaun", "kon", "tha", "thi", "the",
+            "kisne", "kahan", "kab", "kaise", "kyun", "kyu", "btao", "batao", "bataye", "samjhao",
+            "ke", "ka", "ki", "ko", "mein", "me", "se", "par", "pe", "ek", "bare", "baare",
+            "matlab", "please", "pls", "yaar", "bhai", "tell", "about"
+        ]);
+        const filtered = q.split(/\s+/).filter((w) => w && !romanFillers.has(w.toLowerCase()));
+        return {
+            topic: (filtered.length > 0 ? filtered.join(" ") : q).trim(),
+            isDefine: false
+        };
+    }
+
+    function shortenText(txt, maxChars = 420) {
+        const clean = String(txt || "").replace(/\s+/g, " ").trim();
+        if (!clean || clean.length <= maxChars) return clean;
+        const cut = clean.slice(0, maxChars);
+        const lastDot = cut.lastIndexOf(".");
+        return lastDot > 120 ? cut.slice(0, lastDot + 1) : `${cut.trim()}...`;
+    }
+
+    async function askBackendAI(rawText) {
+        if (API_BASE === null) return null;
+        try {
+            const recent = getHistory().slice(-7, -1).map((h) => ({ role: h.role, text: h.text }));
+            const res = await fetch(`${API_BASE}/api/chat`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: rawText, history: recent }),
+                signal: AbortSignal.timeout(13000)
+            });
+            if (!res.ok) return null;
+            const data = await res.json();
+            if (data && data.ok && data.reply) {
+                return {
+                    text: data.reply,
+                    products: Array.isArray(data.products) && data.products.length > 0 ? data.products : undefined
+                };
+            }
+        } catch {
+            // Backend not reachable or unconfigured -> fall back to built-in + open web engine
+        }
+        return null;
+    }
+
+    async function fetchLiveKnowledge(rawText) {
+        const { topic, isDefine } = extractKnowledgeTopic(rawText);
+        if (!topic || topic.length < 2) return null;
+
+        // 1. Dictionary API for single-word definition queries
+        if (isDefine && /^[a-zA-Z-]+$/.test(topic)) {
+            try {
+                const dictRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(topic.toLowerCase())}`, {
+                    signal: AbortSignal.timeout(4500)
+                });
+                if (dictRes.ok) {
+                    const arr = await dictRes.json();
+                    const first = Array.isArray(arr) ? arr[0] : null;
+                    const m = first?.meanings?.[0];
+                    const def = m?.definitions?.[0];
+                    if (def?.definition) {
+                        const ex = def.example ? `\nExample: "${def.example}"` : "";
+                        return { text: `📖 ${first.word} (${m.partOfSpeech}):\n${def.definition}${ex}` };
+                    }
+                }
+            } catch { /* continue */ }
+        }
+
+        // 2. DuckDuckGo Instant Answer API
+        try {
+            const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`;
+            const ddgRes = await fetch(ddgUrl, { signal: AbortSignal.timeout(4500) });
+            if (ddgRes.ok) {
+                const ddg = await ddgRes.json();
+                const direct = ddg.Answer || ddg.AbstractText || ddg.Definition;
+                if (direct && String(direct).trim().length > 15) {
+                    const src = ddg.AbstractSource ? `\n\n📚 Source: ${ddg.AbstractSource}` : "";
+                    return { text: `${shortenText(direct)}${src}` };
+                }
+            }
+        } catch { /* continue */ }
+
+        // 3. Wikipedia Search + Summary API (CORS origin=*)
+        const wikiCandidates = [topic];
+        const topicWords = topic.split(/\s+/).filter((w) => w.length >= 3);
+        if (topicWords.length > 2) wikiCandidates.push(topicWords.slice(0, 2).join(" "));
+
+        for (const candidate of wikiCandidates) {
+            try {
+                const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(candidate)}&srlimit=3&format=json&origin=*`;
+                const sRes = await fetch(searchUrl, { signal: AbortSignal.timeout(5000) });
+                if (sRes.ok) {
+                    const sData = await sRes.json();
+                    const hits = sData?.query?.search || [];
+                    for (const hit of hits.slice(0, 2)) {
+                        const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`;
+                        const sumRes = await fetch(sumUrl, { signal: AbortSignal.timeout(4500) });
+                        if (sumRes.ok) {
+                            const sum = await sumRes.json();
+                            if (sum.type !== "disambiguation" && sum.extract) {
+                                return { text: `${shortenText(sum.extract)}\n\n📚 Wikipedia: ${sum.title}` };
+                            }
+                        }
+                    }
+                }
+            } catch { /* ignore */ }
+        }
+
+        return null;
+    }
+
+    async function generateReply(rawText) {
+        const q = rawText.trim().toLowerCase();
+
+        // 1. Order ID lookup (NT-1234) or order tracking
+        const idMatch = rawText.match(/NT-\d{4}/i);
+        if (idMatch || q.includes("track") || (q.includes("order") && !q.includes("place") && !q.includes("kaise") && !q.includes("how"))) {
+            let orders = [];
+            try { orders = JSON.parse(localStorage.getItem("novatech_orders")) || []; } catch { orders = []; }
+            if (API_BASE !== null) {
+                try {
+                    const r = await fetch(`${API_BASE}/api/orders`, { signal: AbortSignal.timeout(2500) });
+                    if (r.ok) {
+                        const remote = await r.json();
+                        if (Array.isArray(remote) && remote.length > 0) orders = remote;
+                    }
+                } catch { /* fallback to localStorage */ }
+            }
+
+            if (idMatch) {
+                const targetId = idMatch[0].toUpperCase();
+                const found = orders.find((o) => o.orderId === targetId);
+                if (found) {
+                    return { text: `Order ${found.orderId} ka status "${found.status || "Confirmed"}" hai. Total: Rs. ${Number(found.total).toLocaleString()} (${found.payment || "COD"}).` };
+                }
+                return { text: `Order ${targetId} abhi nahi mila. Upar 📦 My Orders icon se check kar sakte hain.` };
+            }
+            if (orders.length > 0) {
+                const latest = orders[orders.length - 1];
+                return { text: `Aapka latest order ${latest.orderId} (${latest.status || "Confirmed"}) hai — Total: Rs. ${Number(latest.total).toLocaleString()}. Details ke liye upar 📦 icon click karein.` };
+            }
+            return { text: "Abhi aapne koi order place nahi kiya. Shop se product cart mein add karke checkout kar sakte ho!" };
+        }
+
+        // 2. Cart & Wishlist live inspection
+        if (q.includes("cart")) {
+            const cart = getCart();
+            if (cart.length === 0) {
+                return { text: "Aapka cart abhi khaali hai! Kisi bhi product par '+Cart' daba kar add karein — code NOVA10 se 10% off aur Rs. 20,000+ par FREE delivery milegi." };
+            }
+            const total = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty || 1), 0);
+            const itemsTxt = cart.map((i) => `• ${i.qty || 1}× ${i.name} (Rs. ${(i.price * (i.qty || 1)).toLocaleString()})`).join("\n");
+            const shipNote = total >= 20000 ? "FREE delivery unlocked!" : `Rs. ${(20000 - total).toLocaleString()} aur add karne par FREE delivery milegi.`;
+            return { text: `Aapke cart mein ${cart.length} item(s):\n${itemsTxt}\nSubtotal: Rs. ${total.toLocaleString()}\n${shipNote}` };
+        }
+        if (q.includes("wishlist") || q.includes("saved")) {
+            const wl = getWishlist();
+            if (wl.length === 0) return { text: "Aapki wishlist abhi khaali hai. Products par ❤️ icon click karke save kar sakte ho." };
+            return { text: `Aapki wishlist mein ${wl.length} item(s) saved hain:\n• ${wl.map((i) => i.name).join("\n• ")}` };
+        }
+
+        // 3. Math, Percentages & Discount calculations
+        const mathAns = tryMathReply(rawText);
+        if (mathAns) return mathAns;
+
+        // 4. Date, Day & Current Time
+        if (/\b(date|tarikh|today|time|waqt|kitne baje|kaun sa din|day today)\b/i.test(q) && !q.includes("update")) {
+            const now = new Date();
+            return {
+                text: `📅 Date: ${now.toLocaleDateString("en-PK", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}\n⏰ Time: ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+            };
+        }
+
+        // 5. Gemini AI Backend (Full conversational AI when backend is running with .env key)
+        const aiAns = await askBackendAI(rawText);
+        if (aiAns) return aiAns;
+
+        // 6. Greetings, Identity, Jokes & Smalltalk
+        if (/^(hi|hello|hey|salam|assalam|aoa|asalam|good morning|good evening|good night)\b/.test(q) || q.includes("kaise ho") || q.includes("kya haal") || q.includes("how are you")) {
+            return {
+                text: "Wa Alaikum Assalam / Hello! Main bilkul fit hoon 😊 Aap mujhse kuch bhi pooch sakte ho — NOVATECH products, prices, tech/coding concepts, math calculations, ya koi bhi general knowledge sawal!"
+            };
+        }
+        if (q.includes("who are you") || q.includes("kaun ho") || q.includes("kon ho") || q.includes("tumhara naam") || q.includes("your name") || q.includes("kisne banaya") || q.includes("who made you")) {
+            return {
+                text: "Main NOVA Assistant hoon — NOVATECH ka smart AI chatbot! Mujhe aapki shopping, tech guidance, calculations, aur general knowledge sawalon ka jawab dene ke liye banaya gaya hai."
+            };
+        }
+        if (/^(thanks|thank you|shukriya|thx|jazakallah|nice|good|great|awesome|wah|zabardast|ok|okay)\b/.test(q)) {
+            return { text: "You're welcome! 😊 Aur koi sawal ho to bila jhijhak poochhein." };
+        }
+        if (/^(bye|goodbye|allah hafiz|khuda hafiz)\b/.test(q)) {
+            return { text: "Allah Hafiz! NOVATECH visit karne ka shukriya — phir milenge! 👋" };
+        }
+        if (q.includes("joke") || q.includes("latifa") || q.includes("funny")) {
+            const jokes = [
+                "Programmer ki maa ne kaha: 'Jaao dukaan se 1 bread lao, agar ande milein to 6 le aana.' Programmer 6 bread le aaya kyunki ande mil gaye the! 😄",
+                "HTML aur CSS ek restaurant mein gaye — JavaScript ne aate hi saara page hila diya! ⚡",
+                "Why do programmers prefer dark mode? Kyunki light bugs attract karti hai! 🐛"
+            ];
+            return { text: jokes[Math.floor(Math.random() * jokes.length)] };
+        }
+        if (q === "help" || q.includes("kya kar sakte") || q.includes("what can you do")) {
+            return {
+                text: "Main yeh sab kar sakta hoon:\n1. Store products dhundna, compare karna aur specs batana\n2. Order tracking (NT-XXXX), Cart/Wishlist & Promo code NOVA10\n3. Tech & coding sawal (RAM, SSD, GPU, HTML/JS, gaming vs coding)\n4. Math & discount calculations (e.g. 185000 - 10%)\n5. General knowledge & definitions (Wikipedia + Dictionary se live answers!)"
+            };
+        }
+
+        // 6. Store Policies: Promo, Delivery, Contact, Warranty
+        if (q.includes("promo") || q.includes("discount") || q.includes("coupon") || q.includes("offer") || q.includes("nova10")) {
+            return { text: "Cart drawer mein promo code NOVA10 lagayein aur 10% instant discount paayein! Rs. 20,000+ orders par delivery bhi FREE hai." };
+        }
+        if (q.includes("deliver") || q.includes("shipping") || q.includes("cod") || q.includes("payment") || q.includes("easypaisa") || q.includes("jazzcash")) {
+            return { text: "Poore Pakistan mein fast delivery: Rs. 20,000+ par FREE delivery (warna Rs. 250). Payment options: Cash on Delivery (COD), Easypaisa / JazzCash, aur Bank Transfer." };
+        }
+        if (q.includes("contact") || q.includes("phone") || q.includes("number") || q.includes("email") || q.includes("address") || q.includes("timing") || (q.includes("karachi") && !q.includes("capital") && !q.includes("population"))) {
+            return { text: "NOVATECH Store (Karachi, Pakistan)\n📞 Phone: +92339847237\n📧 Email: hasnainaqadir629@gmail.com\n🕒 Timing: Mon–Sat, 10 AM – 8 PM" };
+        }
+        if (q.includes("warranty") || q.includes("original") || q.includes("genuine") || q.includes("return")) {
+            return { text: "NOVATECH par sabhi products 100% genuine aur official warranty ke saath aate hain! Issue ki surat mein support team +92339847237 par madad karegi." };
+        }
+
+        // 7. Store Product Comparison ("compare X and Y" or "X vs Y")
+        if (q.includes("compare") || q.includes(" vs ")) {
+            const matched = matchStoreProducts(q).slice(0, 2);
+            if (matched.length === 2 && !q.includes("ssd vs hdd")) {
+                const [a, b] = matched;
+                const diff = Math.abs(a.price - b.price);
+                return {
+                    text: `${a.name} (Rs. ${a.price.toLocaleString()}) vs ${b.name} (Rs. ${b.price.toLocaleString()}):\n• ${a.name}: ${(a.specs || []).join(", ")}\n• ${b.name}: ${(b.specs || []).join(", ")}\nPrice difference: Rs. ${diff.toLocaleString()}`,
+                    products: [a, b]
+                };
+            }
+        }
+
+        // 8. Budget / Cheapest / Expensive queries (supports "50k" or "150000")
+        const budgetMatch = q.match(/\b(\d{1,3}k|\d{4,6})\b/);
+        if (budgetMatch && (q.includes("under") || q.includes("below") || q.includes("kam") || q.includes("budget") || q.includes("within") || q.includes("tak") || q.includes("andar"))) {
+            const rawNum = budgetMatch[1];
+            const limit = rawNum.endsWith("k") ? Number(rawNum.slice(0, -1)) * 1000 : Number(rawNum);
+            let pool = catalog.filter((p) => Number(p.price) <= limit && p.inStock !== false);
+            const catHint = ["laptop", "computers", "headphones", "keyboards", "mouse", "monitor", "speaker", "ssd"].find((c) => q.includes(c.replace(/s$/, "")));
+            if (catHint) {
+                const catMatched = matchStoreProducts(catHint);
+                const ids = new Set(catMatched.map((p) => p.id));
+                const narrowed = pool.filter((p) => ids.has(p.id));
+                if (narrowed.length > 0) pool = narrowed;
+            }
+            const matches = pool.sort((a, b) => b.price - a.price).slice(0, 3);
+            if (matches.length > 0) {
+                return { text: `Rs. ${limit.toLocaleString()} ke andar yeh best options maujood hain:`, products: matches };
+            }
+            return { text: `Rs. ${limit.toLocaleString()} se kam mein abhi koi product nahi mila — sabse kam price Rs. 3,800 (Wireless Ergonomic Mouse) se start hoti hai.` };
+        }
+        if (q.includes("cheap") || q.includes("sasta") || q.includes("lowest")) {
+            const cheapest = [...catalog].filter((p) => p.inStock !== false).sort((a, b) => a.price - b.price).slice(0, 3);
+            return { text: "Sabse affordable products yeh hain:", products: cheapest };
+        }
+        if (q.includes("expensive") || q.includes("mehenga") || q.includes("highest")) {
+            const priciest = [...catalog].sort((a, b) => b.price - a.price).slice(0, 3);
+            return { text: "NOVATECH ke top-end flagship systems:", products: priciest };
+        }
+
+        // 9. Catalog overview ("all products", "kya kya hai", "categories", "brands")
+        if (q.includes("all product") || q.includes("sab product") || q.includes("kya kya hai") || q.includes("kya bechte") || q.includes("categories") || q.includes("brands") || q.includes("featured")) {
+            const cats = [...new Set(catalog.map((p) => p.category.toUpperCase()))].join(", ");
+            const brands = [...new Set(catalog.map((p) => p.brand.toUpperCase()))].join(", ");
+            const featured = catalog.filter((p) => p.featured).slice(0, 3);
+            return {
+                text: `NOVATECH par total ${catalog.length} products hain!\nCategories: ${cats}\nBrands: ${brands}\nYeh featured picks dekhein:`,
+                products: featured
+            };
+        }
+
+        // 10. Built-in Tech / Coding / Buyer Guide (when asking concepts or buying advice)
+        const isConceptQuestion = /\b(what is|what are|explain|difference|vs|kya hota|kya hoti|kya hai|kaise|kyun|guide|coding|programming|editing|student)\b/i.test(q);
+        if (isConceptQuestion) {
+            const techAns = matchTechKnowledge(q);
+            if (techAns) return techAns;
+        }
+
+        // 11. Direct Store Product Search (only when query asks about store items/brands/buying)
+        const storeHints = /\b(laptop|laptops|pc|pcs|computer|computers|desktop|workstation|gaming|asus|hp|dell|lenovo|headphone|headphones|headset|earphone|keyboard|keyboards|mouse|mice|monitor|lcd|screen|speaker|ssd|nvme|price|rate|kitne|stock|available|dikhao|chahiye|buy)\b/i;
+        if (storeHints.test(q) && !/\b(what is|who is|who founded|founder|kya hota|kya hoti)\b/i.test(q)) {
+            const matches = matchStoreProducts(q).slice(0, 3);
+            if (matches.length > 0) {
+                return {
+                    text: `Aapki query ke mutabiq yeh ${matches.length === 1 ? "product" : "products"} mile hain (click Details for uses & specs):`,
+                    products: matches
+                };
+            }
+        }
+
+        // 12. Check Tech KB again if non-store tech word (e.g., "RAM", "DPI", "HTML")
+        const techFallback = matchTechKnowledge(q);
+        if (techFallback) return techFallback;
+
+        // 13. Universal "Ask Anything" Live Knowledge Lookup (LLM proxy / Dictionary / DuckDuckGo / Wikipedia)
+        const liveAns = await fetchLiveKnowledge(rawText);
+        if (liveAns) return liveAns;
+
+        // 14. Last-chance store keyword match (in case user typed a raw product word)
+        const lastProductMatch = matchStoreProducts(q).slice(0, 3);
+        if (lastProductMatch.length > 0) {
+            return {
+                text: "Shayad aap in NOVATECH products ke baare mein pooch rahe hain:",
+                products: lastProductMatch
+            };
+        }
+
+        return {
+            text: "Mujhe is sawal ka exact jawab abhi nahi mil saka — thoda aur clear likh kar dobara poochhein (English ya Roman Urdu mein), main poori koshish karunga!"
+        };
+    }
+
+    async function handleUserQuery(text) {
+        const clean = text.trim();
+        if (!clean) return;
+
+        renderBubble({ role: "user", text: clean });
+
+        const typing = document.createElement("div");
+        typing.className = "nova-msg bot";
+        typing.innerHTML = `<div class="nova-typing"><span></span><span></span><span></span></div>`;
+        msgList.appendChild(typing);
+        msgList.scrollTop = msgList.scrollHeight;
+
+        const minDelay = new Promise((r) => setTimeout(r, 260));
+        try {
+            const [reply] = await Promise.all([generateReply(clean), minDelay]);
+            typing.remove();
+            renderBubble({ role: "bot", text: reply.text, products: reply.products });
+        } catch {
+            typing.remove();
+            renderBubble({ role: "bot", text: "Connection issue ki wajah se abhi jawab load nahi ho saka. Dobara try karein!" });
+        }
+    }
+
+    function loadInitialMessages() {
+        msgList.innerHTML = "";
+        const hist = getHistory();
+        if (hist.length > 0) {
+            hist.forEach((entry) => renderBubble(entry, false));
+        } else {
+            renderBubble({
+                role: "bot",
+                text: "Assalam-o-Alaikum! Main NOVA Assistant hoon 👋\nMujhse kuch bhi poochhein: laptops & PCs, prices, order tracking, math/discounts, tech/coding concepts, ya koi bhi general knowledge sawal!"
+            }, true);
+        }
+    }
+
+    fab.addEventListener("click", () => {
+        const isOpen = win.classList.toggle("open");
+        if (isOpen) setTimeout(() => input.focus(), 60);
+    });
+
+    head.querySelector("#nova-chat-close").addEventListener("click", () => {
+        win.classList.remove("open");
+    });
+
+    head.querySelector("#nova-chat-clear").addEventListener("click", () => {
+        sessionStorage.removeItem(CHAT_HISTORY_KEY);
+        loadInitialMessages();
+    });
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = "";
+        handleUserQuery(val);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && win.classList.contains("open")) {
+            win.classList.remove("open");
+        }
+    });
+
+    loadInitialMessages();
 }
