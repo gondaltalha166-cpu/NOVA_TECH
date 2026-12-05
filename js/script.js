@@ -4,7 +4,7 @@
 
 const FALLBACK_PRODUCTS = [
     {
-        id: "nt-101", name: "RTX Gaming Laptop", price: 185000, category: "laptop", brand: "asus", inStock: true, featured: true, image: "/images/f-img 1.jpg",
+        id: "nt-101", name: "RTX Gaming Laptop", price: 185000, category: "laptop", brand: "asus", inStock: true, featured: true, image: "/images/rtx-gaming-laptop.jpg",
         description: "High-performance gaming and creator laptop engineered with dedicated RTX graphics, ultra-fast NVMe storage, and dual-fan thermal cooling.",
         uses: ["AAA Gaming & High-FPS Esports", "4K Video Editing & Motion Graphics", "3D Modeling, Blender & CAD Work", "Heavy Multitasking & Programming"],
         specs: ["16GB DDR5 RAM", "1TB NVMe SSD", "144Hz FHD Display"]
@@ -22,13 +22,13 @@ const FALLBACK_PRODUCTS = [
         specs: ["16GB RAM", "512GB NVMe", "100% sRGB Screen"]
     },
     {
-        id: "nt-104", name: "Pro Gaming Desktop PC", price: 215000, category: "computers", brand: "asus", inStock: true, featured: true, image: "/images/f-img 1.jpg",
+        id: "nt-104", name: "Pro Gaming Desktop PC", price: 215000, category: "computers", brand: "asus", inStock: true, featured: true, image: "/images/gaming-desktop-pc.jpg",
         description: "Custom-tuned desktop computer built for maximum cooling airflow, easy future upgrades, and lag-free gaming performance.",
         uses: ["Competitive Gaming & Live Streaming", "Game Development (Unity / Unreal)", "Video Rendering & Color Grading", "Multi-Monitor Productivity Setup"],
         specs: ["32GB RAM", "1TB NVMe + 1TB HDD", "650W 80+ Bronze"]
     },
     {
-        id: "nt-105", name: "Creator Workstation PC", price: 195000, category: "computers", brand: "lenovo", inStock: true, featured: false, image: "/images/monitor.jpg",
+        id: "nt-105", name: "Creator Workstation PC", price: 195000, category: "computers", brand: "lenovo", inStock: true, featured: false, image: "/images/about img.jpg",
         description: "Reliable desktop computer system designed for architecture, data analysis, studio editing, and long-hour professional workloads.",
         uses: ["AutoCAD, Revit & 3D Architecture", "Software Engineering & Virtual Machines", "Business Accounting & Data Processing", "Home Office & Studio Setup"],
         specs: ["32GB DDR4 RAM", "1TB Gen4 SSD", "Silent Airflow Case"]
@@ -104,6 +104,30 @@ const FALLBACK_PRODUCTS = [
         description: "High-speed PCIe NVMe solid state drive for instant OS boot times, faster game loading, and rapid file transfers.",
         uses: ["Upgrading Slow Laptops & PCs", "Fast Windows & App Booting", "4K Video Project Scratch Disk", "Large Game Library Storage"],
         specs: ["1TB Capacity", "3500 MB/s Read", "M.2 2280 NVMe"]
+    },
+    {
+        id: "nt-118", name: "Aero Esports 240Hz Laptop", price: 210000, category: "laptop", brand: "asus", inStock: true, featured: false, image: "/images/esports-laptop.jpg",
+        description: "Tournament-grade dark matte gaming laptop equipped with a blazing 240Hz display, vapor chamber cooling, and cyan front lightbar.",
+        uses: ["Competitive FPS & Valorant Esports", "High-Framerate Streaming", "Unreal Engine & 3D Rendering", "Pro Coding & Heavy Workloads"],
+        specs: ["240Hz QHD Display", "RTX 4070 GPU", "32GB DDR5 RAM"]
+    },
+    {
+        id: "nt-119", name: "Studio OLED Ultrabook 14\"", price: 172000, category: "laptop", brand: "dell", inStock: true, featured: false, image: "/images/oled-ultrabook-laptop.jpg",
+        description: "Featherlight CNC-aluminum ultrabook featuring an edge-to-edge 2.8K OLED panel, Thunderbolt 4 ports, and whisper-quiet cooling.",
+        uses: ["UI/UX & Brand Design", "Video Grading & Photo Editing", "Executive Business Travel", "Full-Stack Software Engineering"],
+        specs: ["2.8K OLED Display", "16GB LPDDR5", "1TB NVMe Gen4"]
+    },
+    {
+        id: "nt-120", name: "Shadow Red Gaming Laptop", price: 158000, category: "laptop", brand: "hp", inStock: true, featured: false, image: "/images/f-img 1.jpg",
+        description: "Value-packed performance laptop with crimson backlit keyboard, dual-fan thermal exhaust, and fast SSD storage for gaming and university projects.",
+        uses: ["1080p High-Settings Gaming", "Engineering & CAD Assignments", "Coding & Multitasking", "Movies & Entertainment"],
+        specs: ["16GB RAM", "512GB NVMe SSD", "144Hz Anti-Glare"]
+    },
+    {
+        id: "nt-121", name: "Pro Wireless Gaming Controller", price: 9800, category: "accessories", brand: "lenovo", inStock: true, featured: false, image: "/images/wireless-controller.jpg",
+        description: "Precision multi-platform wireless controller with Hall-effect thumbsticks, textured non-slip grips, and low-latency 2.4GHz + Bluetooth connectivity.",
+        uses: ["PC & Laptop Console-Style Gaming", "FIFA, Racing & Story Titles", "Android & Tablet Gaming", "Couch Big-Screen Setups"],
+        specs: ["Hall-Effect Sticks", "2.4GHz + Bluetooth", "40h Battery"]
     }
 ];
 
