@@ -1,6 +1,6 @@
 // ==========================================
 // NOVATECH - React 18 + Tailwind CSS Interactive Layer
-// Themes, Animated Hero Experience & Mobile App Shell
+// Live Themes, Particle Canvas & Cinematic Hero Video Slider
 // ==========================================
 (function () {
     "use strict";
@@ -11,7 +11,6 @@
         {
             id: "cyber-cyan",
             name: "Cyber Cyan",
-            badge: "Default",
             isLight: false,
             vars: {
                 "--nova-bg": "#080D18",
@@ -31,7 +30,6 @@
         {
             id: "neon-purple",
             name: "Neon Cyber",
-            badge: "Synth",
             isLight: false,
             vars: {
                 "--nova-bg": "#090714",
@@ -51,7 +49,6 @@
         {
             id: "emerald-matrix",
             name: "Emerald Pro",
-            badge: "Matrix",
             isLight: false,
             vars: {
                 "--nova-bg": "#06120E",
@@ -71,7 +68,6 @@
         {
             id: "crimson-rog",
             name: "Crimson ROG",
-            badge: "Esports",
             isLight: false,
             vars: {
                 "--nova-bg": "#12080B",
@@ -91,7 +87,6 @@
         {
             id: "solar-gold",
             name: "Solar Gold",
-            badge: "Luxury",
             isLight: false,
             vars: {
                 "--nova-bg": "#110E07",
@@ -111,7 +106,6 @@
         {
             id: "arctic-light",
             name: "Arctic Light",
-            badge: "Day",
             isLight: true,
             vars: {
                 "--nova-bg": "#F1F5F9",
@@ -125,7 +119,7 @@
                 "--nova-accent-rgb": "2, 132, 199",
                 "--nova-text": "#0F172A",
                 "--nova-text-muted": "#475569",
-                "--nova-nav-bg": "rgba(255, 255, 255, 0.92)"
+                "--nova-nav-bg": "rgba(255, 255, 255, 0.94)"
             }
         }
     ];
@@ -151,24 +145,14 @@
         return theme;
     }
 
-    // Apply theme immediately before React mounts to minimize flash
     applyNovaTheme(getSavedThemeId());
 
-    // Register Service Worker for Mobile App / PWA capability
+    // Cleanly unregister any previously installed Service Worker
     if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            const swPath = window.location.pathname.includes("/frontend/") ? "../sw.js" : "./sw.js";
-            navigator.serviceWorker.register(swPath).catch(() => {});
-        });
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+            regs.forEach((r) => r.unregister());
+        }).catch(() => {});
     }
-
-    // Capture install prompt globally for React Mobile App Sheet
-    let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        window.dispatchEvent(new Event("novatech:install-ready"));
-    });
 
     // ------------------------------------------
     // Animated Constellation Canvas for Hero
@@ -189,12 +173,12 @@
         let height = 0;
         let accentRgb = getComputedStyle(document.documentElement).getPropertyValue("--nova-accent-rgb").trim() || "0, 217, 255";
         const pointer = { x: -999, y: -999 };
-        const count = window.innerWidth < 768 ? 24 : 44;
+        const count = window.innerWidth < 768 ? 24 : 46;
         const nodes = [];
 
         function resize() {
             width = heroArea.clientWidth || window.innerWidth;
-            height = heroArea.clientHeight || 520;
+            height = heroArea.clientHeight || 540;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = width * dpr;
             canvas.height = height * dpr;
@@ -206,10 +190,10 @@
             for (let i = 0; i < count; i++) {
                 nodes.push({
                     x: Math.random() * (width || 1000),
-                    y: Math.random() * (height || 520),
+                    y: Math.random() * (height || 540),
                     vx: (Math.random() - 0.5) * 0.55,
                     vy: (Math.random() - 0.5) * 0.55,
-                    r: 1.4 + Math.random() * 2.1
+                    r: 1.5 + Math.random() * 2
                 });
             }
         }
@@ -239,7 +223,6 @@
                 if (n.x < 0 || n.x > width) n.vx *= -1;
                 if (n.y < 0 || n.y > height) n.vy *= -1;
 
-                // Subtle attraction toward cursor
                 const dxp = pointer.x - n.x;
                 const dyp = pointer.y - n.y;
                 const distP = Math.hypot(dxp, dyp);
@@ -250,17 +233,17 @@
 
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${accentRgb}, 0.65)`;
+                ctx.fillStyle = `rgba(${accentRgb}, 0.68)`;
                 ctx.fill();
 
                 for (let j = i + 1; j < nodes.length; j++) {
                     const m = nodes[j];
                     const dist = Math.hypot(n.x - m.x, n.y - m.y);
-                    if (dist < 130) {
+                    if (dist < 135) {
                         ctx.beginPath();
                         ctx.moveTo(n.x, n.y);
                         ctx.lineTo(m.x, m.y);
-                        ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - dist / 130) * 0.24})`;
+                        ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - dist / 135) * 0.25})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -273,7 +256,7 @@
 
     function bootReactComponents() {
         if (!window.React || !window.ReactDOM) return;
-        const { createElement: h, useState, useEffect } = window.React;
+        const { createElement: h, useState, useEffect, useMemo } = window.React;
 
         // 1. React + Tailwind Theme Picker Component (Navbar)
         function ThemeSwitcherApp() {
@@ -363,394 +346,294 @@
             );
         }
 
-        // 2. React + Tailwind Animated Hero Showcase Card
-        function HeroShowcaseApp({ products }) {
-            const featured = (products || []).filter((p) => p.featured).slice(0, 4);
-            const items = featured.length > 0 ? featured : (products || []).slice(0, 4);
+        // 2. React + Tailwind Cinematic Video-Reel Hero Slider
+        function HeroVideoSlider({ products }) {
+            const slides = useMemo(() => {
+                const list = Array.isArray(products) && products.length > 0 ? products : [];
+                const pick = (id, fallbackName, tag, motionClass) => {
+                    const found = list.find((p) => p.id === id) || list[0];
+                    if (!found) return null;
+                    return {
+                        product: found,
+                        tag,
+                        motionClass
+                    };
+                };
+                return [
+                    pick("nt-101", "RTX Gaming Laptop", "SHOWREEL 01 · ESPORTS & 4K", "nova-reel-pan-a"),
+                    pick("nt-104", "Pro Gaming Desktop PC", "SHOWREEL 02 · CUSTOM BUILD", "nova-reel-pan-b"),
+                    pick("nt-114", "4K HDR Gaming Monitor", "SHOWREEL 03 · 144HZ VISUALS", "nova-reel-pan-a"),
+                    pick("nt-107", "Studio Pro Headset", "SHOWREEL 04 · SPATIAL AUDIO", "nova-reel-pan-b")
+                ].filter(Boolean);
+            }, [products]);
+
             const [idx, setIdx] = useState(0);
-            const [paused, setPaused] = useState(false);
+            const [playing, setPlaying] = useState(true);
+            const [progress, setProgress] = useState(0);
+
+            const DURATION_MS = 5000;
 
             useEffect(() => {
-                if (items.length <= 1 || paused) return;
-                const timer = setInterval(() => {
-                    setIdx((prev) => (prev + 1) % items.length);
-                }, 4200);
-                return () => clearInterval(timer);
-            }, [items.length, paused]);
+                if (!playing || slides.length <= 1) return;
+                let start = performance.now();
+                let raf = 0;
 
-            if (items.length === 0) return null;
-            const current = items[idx];
-            const imgSrc = typeof window.resolveAsset === "function" ? window.resolveAsset(current.image) : current.image;
+                const tick = (now) => {
+                    const elapsed = now - start;
+                    const pct = Math.min(100, (elapsed / DURATION_MS) * 100);
+                    setProgress(pct);
+                    if (elapsed >= DURATION_MS) {
+                        setIdx((prev) => (prev + 1) % slides.length);
+                        return;
+                    }
+                    raf = requestAnimationFrame(tick);
+                };
+                raf = requestAnimationFrame(tick);
+                return () => cancelAnimationFrame(raf);
+            }, [idx, playing, slides.length]);
+
+            if (slides.length === 0) return null;
+
+            const currentSlide = slides[idx];
+            const current = currentSlide.product;
+            const resolve = typeof window.resolveAsset === "function" ? window.resolveAsset : (s) => s;
+            const imgSrc = resolve(current.image);
+
+            const goSlide = (nextIdx) => {
+                setIdx((nextIdx + slides.length) % slides.length);
+                setProgress(0);
+            };
 
             return h(
                 "div",
                 {
-                    className: "nova-hero-react w-full max-w-[540px] relative rounded-3xl p-4 sm:p-5 border backdrop-blur-xl transition-all duration-500",
+                    className: "nova-video-slider w-full max-w-[580px] rounded-3xl p-3 sm:p-4 border backdrop-blur-xl relative overflow-hidden",
                     style: {
-                        background: "linear-gradient(155deg, rgba(var(--nova-accent-rgb), 0.14), rgba(16, 24, 39, 0.78))",
-                        borderColor: "rgba(var(--nova-accent-rgb), 0.42)",
-                        boxShadow: "0 24px 64px rgba(0, 0, 0, 0.48), 0 0 38px rgba(var(--nova-accent-rgb), 0.18)"
-                    },
-                    onMouseEnter: () => setPaused(true),
-                    onMouseLeave: () => setPaused(false)
+                        background: "linear-gradient(155deg, rgba(var(--nova-accent-rgb), 0.16), rgba(16, 24, 39, 0.84))",
+                        borderColor: "rgba(var(--nova-accent-rgb), 0.48)",
+                        boxShadow: "0 24px 64px rgba(0, 0, 0, 0.55), 0 0 42px rgba(var(--nova-accent-rgb), 0.22)"
+                    }
                 },
-                // Top HUD header
+                // Video Player Top Control Strip
                 h(
                     "div",
-                    { className: "flex items-center justify-between gap-2 mb-3" },
+                    { className: "flex items-center justify-between gap-2 mb-2.5" },
                     h(
-                        "span",
+                        "div",
                         {
-                            className: "inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border",
+                            className: "inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider border",
                             style: {
                                 color: "var(--nova-accent)",
                                 borderColor: "rgba(var(--nova-accent-rgb), 0.45)",
-                                backgroundColor: "rgba(var(--nova-accent-rgb), 0.1)"
+                                backgroundColor: "rgba(8, 13, 24, 0.7)"
                             }
                         },
-                        h("span", { className: "w-2 h-2 rounded-full animate-pulse", style: { backgroundColor: "var(--nova-accent)" } }),
-                        `Live Spotlight · ${current.brand.toUpperCase()}`
+                        h("span", {
+                            className: `w-2 h-2 rounded-full ${playing ? "animate-ping" : ""}`,
+                            style: { backgroundColor: playing ? "#EF4444" : "var(--nova-accent)" }
+                        }),
+                        currentSlide.tag
                     ),
                     h(
                         "div",
                         { className: "flex items-center gap-1.5" },
-                        items.map((p, i) =>
-                            h("button", {
-                                key: p.id || i,
-                                type: "button",
-                                "aria-label": `Show ${p.name}`,
-                                onClick: () => setIdx(i),
-                                className: "h-2 rounded-full transition-all duration-300 cursor-pointer border-0",
-                                style: {
-                                    width: i === idx ? "22px" : "8px",
-                                    backgroundColor: i === idx ? "var(--nova-accent)" : "rgba(255,255,255,0.28)"
-                                }
-                            })
-                        )
-                    )
-                ),
-                // Product stage with smooth float
-                h(
-                    "div",
-                    {
-                        className: "relative overflow-hidden rounded-2xl cursor-pointer group",
-                        onClick: () => window.dispatchEvent(new CustomEvent("novatech:quick-view", { detail: { ...current, fromHome: true } }))
-                    },
-                    h("img", {
-                        key: current.id || current.name,
-                        src: imgSrc,
-                        alt: current.name,
-                        className: "w-full h-56 sm:h-64 object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105 nova-hero-img-swap"
-                    }),
-                    h("div", {
-                        className: "absolute inset-0 pointer-events-none",
-                        style: { background: "linear-gradient(180deg, transparent 45%, rgba(8,13,24,0.88) 100%)" }
-                    }),
-                    h(
-                        "div",
-                        { className: "absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2" },
                         h(
-                            "div",
-                            null,
-                            h("div", { className: "text-white font-bold text-lg sm:text-xl leading-tight" }, current.name),
-                            h("div", { className: "text-xs font-semibold mt-0.5", style: { color: "var(--nova-accent)" } }, `${current.category.toUpperCase()} · Click for Quick View`)
+                            "button",
+                            {
+                                type: "button",
+                                title: playing ? "Pause Reel" : "Play Reel",
+                                onClick: () => setPlaying((p) => !p),
+                                className: "w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer transition-all hover:scale-105",
+                                style: {
+                                    backgroundColor: "rgba(8, 13, 24, 0.78)",
+                                    borderColor: "rgba(var(--nova-accent-rgb), 0.4)",
+                                    color: "var(--nova-accent)"
+                                }
+                            },
+                            h("i", { className: `fa-solid ${playing ? "fa-pause" : "fa-play"}` })
                         ),
                         h(
-                            "div",
+                            "button",
                             {
-                                className: "px-3 py-1.5 rounded-xl font-extrabold text-sm shrink-0",
-                                style: { backgroundColor: "var(--nova-accent)", color: "#080D18" }
-                            },
-                            `Rs. ${Number(current.price).toLocaleString()}`
-                        )
-                    )
-                ),
-                // Spec chips + Instant actions
-                h(
-                    "div",
-                    { className: "flex flex-wrap gap-1.5 mt-3" },
-                    (current.specs || []).slice(0, 3).map((sp) =>
-                        h(
-                            "span",
-                            {
-                                key: sp,
-                                className: "text-[11px] font-medium px-2.5 py-1 rounded-lg border",
+                                type: "button",
+                                title: "Previous Slide",
+                                onClick: () => goSlide(idx - 1),
+                                className: "w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer transition-all hover:scale-105",
                                 style: {
-                                    backgroundColor: "rgba(8, 13, 24, 0.55)",
-                                    borderColor: "rgba(var(--nova-accent-rgb), 0.3)",
-                                    color: "#E2E8F0"
+                                    backgroundColor: "rgba(8, 13, 24, 0.78)",
+                                    borderColor: "rgba(var(--nova-accent-rgb), 0.4)",
+                                    color: "#FFFFFF"
                                 }
                             },
-                            sp
+                            h("i", { className: "fa-solid fa-chevron-left" })
+                        ),
+                        h(
+                            "button",
+                            {
+                                type: "button",
+                                title: "Next Slide",
+                                onClick: () => goSlide(idx + 1),
+                                className: "w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer transition-all hover:scale-105",
+                                style: {
+                                    backgroundColor: "rgba(8, 13, 24, 0.78)",
+                                    borderColor: "rgba(var(--nova-accent-rgb), 0.4)",
+                                    color: "#FFFFFF"
+                                }
+                            },
+                            h("i", { className: "fa-solid fa-chevron-right" })
                         )
                     )
                 ),
+                // Video Stage Frame (Continuous Motion Showreel + Optional HTML5 Video + Hologram Scan)
                 h(
                     "div",
-                    { className: "flex items-center gap-2 mt-3.5" },
+                    {
+                        className: "nova-reel-stage relative overflow-hidden rounded-2xl border cursor-pointer",
+                        style: {
+                            height: "clamp(230px, 32vw, 310px)",
+                            borderColor: "rgba(var(--nova-accent-rgb), 0.35)",
+                            backgroundColor: "#050912"
+                        },
+                        onClick: () => window.dispatchEvent(new CustomEvent("novatech:quick-view", { detail: { ...current, fromHome: true } }))
+                    },
+                    currentSlide.product.videoUrl
+                        ? h("video", {
+                              key: currentSlide.product.videoUrl,
+                              src: currentSlide.product.videoUrl,
+                              poster: imgSrc,
+                              autoPlay: true,
+                              muted: true,
+                              loop: true,
+                              playsInline: true,
+                              className: "w-full h-full object-cover"
+                          })
+                        : h("img", {
+                              key: `${current.id}-${idx}`,
+                              src: imgSrc,
+                              alt: current.name,
+                              className: `w-full h-full object-cover ${playing ? currentSlide.motionClass : ""}`
+                          }),
+                    // Animated cinema light sweep & dark legibility gradient
+                    h("div", { className: `nova-reel-scanline ${playing ? "active" : ""}` }),
+                    h("div", {
+                        className: "absolute inset-0 pointer-events-none",
+                        style: { background: "linear-gradient(180deg, rgba(8,13,24,0.12) 0%, rgba(8,13,24,0.18) 45%, rgba(8,13,24,0.92) 100%)" }
+                    }),
+                    // Live equalizer bars (top right)
                     h(
-                        "button",
-                        {
-                            type: "button",
-                            onClick: () => {
-                                if (typeof window.addToCartItem === "function") {
-                                    window.addToCartItem({ name: current.name, price: current.price, image: imgSrc }, 1);
+                        "div",
+                        { className: `nova-reel-eq ${playing ? "playing" : ""} absolute top-3 right-3` },
+                        h("span", null),
+                        h("span", null),
+                        h("span", null),
+                        h("span", null)
+                    ),
+                    // Slide overlay info & CTA
+                    h(
+                        "div",
+                        { className: "absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-3" },
+                        h(
+                            "div",
+                            { className: "min-w-0" },
+                            h(
+                                "div",
+                                { className: "flex flex-wrap gap-1 mb-1.5" },
+                                (current.specs || []).slice(0, 3).map((s) =>
+                                    h(
+                                        "span",
+                                        {
+                                            key: s,
+                                            className: "text-[10px] font-bold px-2 py-0.5 rounded-md border",
+                                            style: {
+                                                backgroundColor: "rgba(8, 13, 24, 0.72)",
+                                                borderColor: "rgba(var(--nova-accent-rgb), 0.35)",
+                                                color: "#E2E8F0"
+                                            }
+                                        },
+                                        s
+                                    )
+                                )
+                            ),
+                            h("div", { className: "text-white font-extrabold text-lg sm:text-xl leading-tight truncate" }, current.name),
+                            h("div", { className: "text-xs font-semibold", style: { color: "var(--nova-accent)" } }, `${current.brand.toUpperCase()} · Rs. ${Number(current.price).toLocaleString()}`)
+                        ),
+                        h(
+                            "button",
+                            {
+                                type: "button",
+                                onClick: (e) => {
+                                    e.stopPropagation();
+                                    if (typeof window.addToCartItem === "function") {
+                                        window.addToCartItem({ name: current.name, price: current.price, image: imgSrc }, 1);
+                                    }
+                                },
+                                className: "shrink-0 px-3.5 py-2 rounded-xl font-extrabold text-xs border-0 cursor-pointer transition-transform hover:scale-105",
+                                style: {
+                                    background: "linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2))",
+                                    color: "#080D18",
+                                    boxShadow: "0 4px 16px rgba(var(--nova-accent-rgb), 0.35)"
                                 }
                             },
-                            className: "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm border-0 cursor-pointer transition-transform duration-200 active:scale-95 hover:brightness-110",
-                            style: {
-                                background: "linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2))",
-                                color: "#080D18"
-                            }
-                        },
-                        h("i", { className: "fa-solid fa-cart-plus mr-1.5" }),
-                        "Instant Add to Cart"
-                    ),
-                    h(
-                        "button",
-                        {
-                            type: "button",
-                            onClick: () => setIdx((prev) => (prev + 1) % items.length),
-                            className: "py-2.5 px-3.5 rounded-xl font-semibold text-xs border cursor-pointer transition-all duration-200 hover:brightness-125",
-                            style: {
-                                backgroundColor: "rgba(16, 24, 39, 0.78)",
-                                borderColor: "rgba(var(--nova-accent-rgb), 0.4)",
-                                color: "#FFFFFF"
-                            }
-                        },
-                        "Next ",
-                        h("i", { className: "fa-solid fa-arrow-right ml-1" })
+                            h("i", { className: "fa-solid fa-cart-plus mr-1" }),
+                            "Buy"
+                        )
                     )
-                )
-            );
-        }
-
-        // 3. React + Tailwind Mobile App Bottom Dock & App Drawer Sheet
-        function MobileAppShell() {
-            const [sheetOpen, setSheetOpen] = useState(false);
-            const [cartCount, setCartCount] = useState(0);
-            const [activeTheme, setActiveTheme] = useState(getSavedThemeId);
-            const [canInstall, setCanInstall] = useState(Boolean(deferredInstallPrompt));
-
-            const syncCartCount = () => {
-                try {
-                    const cart = JSON.parse(localStorage.getItem("novatech_cart")) || [];
-                    setCartCount(cart.reduce((s, i) => s + Number(i.qty || 1), 0));
-                } catch {
-                    setCartCount(0);
-                }
-            };
-
-            useEffect(() => {
-                syncCartCount();
-                const onCart = () => syncCartCount();
-                const onTheme = (e) => e.detail?.id && setActiveTheme(e.detail.id);
-                const onInstall = () => setCanInstall(true);
-
-                window.addEventListener("novatech:cart-updated", onCart);
-                window.addEventListener("storage", onCart);
-                window.addEventListener("novatech:theme-changed", onTheme);
-                window.addEventListener("novatech:install-ready", onInstall);
-                return () => {
-                    window.removeEventListener("novatech:cart-updated", onCart);
-                    window.removeEventListener("storage", onCart);
-                    window.removeEventListener("novatech:theme-changed", onTheme);
-                    window.removeEventListener("novatech:install-ready", onInstall);
-                };
-            }, []);
-
-            const path = window.location.pathname.toLowerCase();
-            const isHome = path.endsWith("index.html") || path.endsWith("/nova_tech/") || path === "/";
-            const isShop = path.includes("shop.html");
-            const pagePrefix = window.location.pathname.includes("/frontend/") ? "" : "frontend/";
-
-            const handleInstall = async () => {
-                if (deferredInstallPrompt) {
-                    deferredInstallPrompt.prompt();
-                    await deferredInstallPrompt.userChoice;
-                    deferredInstallPrompt = null;
-                    setCanInstall(false);
-                } else if (typeof window.showToast === "function") {
-                    window.showToast("Browser menu (⋮ / Share) se 'Add to Home Screen' par click karein app ki tarah install karne ke liye!");
-                }
-                setSheetOpen(false);
-            };
-
-            return h(
-                "div",
-                { className: "nova-mobile-app-shell" },
-                // Slide-up App Menu & Theme Sheet
-                sheetOpen &&
+                ),
+                // Video Seek Progress Track & Thumbnail Strip
+                h(
+                    "div",
+                    { className: "mt-3" },
                     h(
                         "div",
                         {
-                            className: "fixed inset-0 z-[10020] flex items-end justify-center",
-                            style: { backgroundColor: "rgba(8, 13, 24, 0.72)", backdropFilter: "blur(6px)" },
-                            onClick: () => setSheetOpen(false)
+                            className: "w-full h-1.5 rounded-full overflow-hidden mb-2.5",
+                            style: { backgroundColor: "rgba(255, 255, 255, 0.12)" }
                         },
-                        h(
-                            "div",
-                            {
-                                className: "w-full max-w-lg rounded-t-3xl p-5 pb-8 border-t shadow-2xl nova-sheet-slide",
-                                style: {
-                                    backgroundColor: "var(--nova-surface)",
-                                    borderColor: "var(--nova-accent)",
-                                    color: "var(--nova-text)"
-                                },
-                                onClick: (e) => e.stopPropagation()
-                            },
-                            h("div", { className: "w-12 h-1.5 rounded-full mx-auto mb-4 opacity-50", style: { backgroundColor: "var(--nova-text-muted)" } }),
-                            h(
-                                "div",
-                                { className: "flex items-center justify-between mb-3" },
-                                h("h3", { className: "text-base font-extrabold", style: { color: "var(--nova-accent)" } }, "NOVATECH App & Themes"),
-                                h(
-                                    "button",
-                                    {
-                                        type: "button",
-                                        onClick: () => setSheetOpen(false),
-                                        className: "w-8 h-8 rounded-full border-0 text-sm cursor-pointer",
-                                        style: { backgroundColor: "var(--nova-card)", color: "var(--nova-text)" }
-                                    },
-                                    "✕"
-                                )
-                            ),
-                            // Quick Theme Swatches
-                            h("div", { className: "text-xs font-bold uppercase tracking-wider mb-2", style: { color: "var(--nova-text-muted)" } }, "Choose Theme"),
-                            h(
-                                "div",
-                                { className: "grid grid-cols-3 gap-2 mb-4" },
-                                NOVA_THEMES.map((t) => {
-                                    const active = t.id === activeTheme;
-                                    return h(
-                                        "button",
-                                        {
-                                            key: t.id,
-                                            type: "button",
-                                            onClick: () => {
-                                                applyNovaTheme(t.id);
-                                                setActiveTheme(t.id);
-                                            },
-                                            className: "flex flex-col items-center gap-1 p-2 rounded-xl border text-[11px] font-semibold cursor-pointer active:scale-95 transition-transform",
-                                            style: {
-                                                backgroundColor: t.vars["--nova-card"],
-                                                color: t.vars["--nova-text"],
-                                                borderColor: active ? t.vars["--nova-accent"] : t.vars["--nova-border"]
-                                            }
-                                        },
-                                        h("span", {
-                                            className: "w-5 h-5 rounded-full border border-white/40",
-                                            style: { background: `linear-gradient(135deg, ${t.vars["--nova-accent"]}, ${t.vars["--nova-accent-2"]})` }
-                                        }),
-                                        t.name
-                                    );
-                                })
-                            ),
-                            // Quick App Shortcuts
-                            h("div", { className: "text-xs font-bold uppercase tracking-wider mb-2", style: { color: "var(--nova-text-muted)" } }, "App Shortcuts"),
-                            h(
-                                "div",
-                                { className: "grid grid-cols-2 gap-2" },
-                                [
-                                    { label: "📦 My Orders", action: () => { setSheetOpen(false); window.dispatchEvent(new Event("novatech:open-orders")); } },
-                                    { label: "❤️ Wishlist", action: () => { setSheetOpen(false); window.dispatchEvent(new Event("novatech:open-wishlist")); } },
-                                    { label: "⭐ Reviews", action: () => { window.location.href = `${pagePrefix}CustumerReviews.html`; } },
-                                    { label: "ℹ️ About Store", action: () => { window.location.href = `${pagePrefix}about.html`; } },
-                                    { label: "📞 Contact Us", action: () => { window.location.href = `${pagePrefix}contact.html`; } },
-                                    { label: canInstall ? "📲 Install App" : "📱 Add Home Screen", action: handleInstall }
-                                ].map((item) =>
-                                    h(
-                                        "button",
-                                        {
-                                            key: item.label,
-                                            type: "button",
-                                            onClick: item.action,
-                                            className: "py-2.5 px-3 rounded-xl border text-left text-xs font-bold cursor-pointer active:scale-95 transition-transform",
-                                            style: {
-                                                backgroundColor: "var(--nova-card)",
-                                                borderColor: "var(--nova-border)",
-                                                color: "var(--nova-text)"
-                                            }
-                                        },
-                                        item.label
-                                    )
-                                )
-                            )
-                        )
-                    ),
-                // Native Mobile Bottom App Tab Bar
-                h(
-                    "nav",
-                    {
-                        className: "nova-bottom-dock fixed bottom-0 left-0 right-0 z-[10010] grid grid-cols-5 border-t backdrop-blur-xl",
-                        style: {
-                            backgroundColor: "var(--nova-nav-bg)",
-                            borderColor: "rgba(var(--nova-accent-rgb), 0.35)"
-                        },
-                        "aria-label": "Mobile App Navigation"
-                    },
-                    h(
-                        "a",
-                        {
-                            href: `${pagePrefix}index.html`,
-                            className: `nova-dock-item ${isHome ? "active" : ""}`
-                        },
-                        h("i", { className: "fa-solid fa-house" }),
-                        h("span", null, "Home")
+                        h("div", {
+                            className: "h-full rounded-full",
+                            style: {
+                                width: `${progress}%`,
+                                background: "linear-gradient(90deg, var(--nova-accent), var(--nova-accent-2))"
+                            }
+                        })
                     ),
                     h(
-                        "a",
-                        {
-                            href: `${pagePrefix}shop.html`,
-                            className: `nova-dock-item ${isShop ? "active" : ""}`
-                        },
-                        h("i", { className: "fa-solid fa-store" }),
-                        h("span", null, "Shop")
-                    ),
-                    h(
-                        "button",
-                        {
-                            type: "button",
-                            onClick: () => window.dispatchEvent(new Event("novatech:open-search")),
-                            className: "nova-dock-item"
-                        },
-                        h("i", { className: "fa-solid fa-magnifying-glass" }),
-                        h("span", null, "Search")
-                    ),
-                    h(
-                        "button",
-                        {
-                            type: "button",
-                            onClick: () => window.dispatchEvent(new Event("novatech:open-cart")),
-                            className: "nova-dock-item relative"
-                        },
-                        h("i", { className: "fa-solid fa-bag-shopping" }),
-                        cartCount > 0 &&
-                            h(
-                                "span",
+                        "div",
+                        { className: "grid grid-cols-4 gap-2" },
+                        slides.map((sl, i) => {
+                            const active = i === idx;
+                            return h(
+                                "button",
                                 {
-                                    className: "absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center",
-                                    style: { backgroundColor: "var(--nova-accent)", color: "#080D18" }
+                                    key: sl.product.id || i,
+                                    type: "button",
+                                    onClick: () => goSlide(i),
+                                    className: "relative overflow-hidden rounded-xl border p-0.5 cursor-pointer transition-all duration-200",
+                                    style: {
+                                        height: "48px",
+                                        backgroundColor: "#0B1324",
+                                        borderColor: active ? "var(--nova-accent)" : "rgba(255, 255, 255, 0.14)",
+                                        opacity: active ? 1 : 0.62,
+                                        transform: active ? "translateY(-2px)" : "none"
+                                    }
                                 },
-                                cartCount
-                            ),
-                        h("span", null, "Cart")
-                    ),
-                    h(
-                        "button",
-                        {
-                            type: "button",
-                            onClick: () => setSheetOpen((v) => !v),
-                            className: `nova-dock-item ${sheetOpen ? "active" : ""}`
-                        },
-                        h("i", { className: "fa-solid fa-palette" }),
-                        h("span", null, "Themes")
+                                h("img", {
+                                    src: resolve(sl.product.image),
+                                    alt: sl.product.name,
+                                    className: "w-full h-full object-cover rounded-[9px]"
+                                }),
+                                h("span", {
+                                    className: "absolute bottom-0.5 right-1 text-[9px] font-black px-1 rounded",
+                                    style: { backgroundColor: "rgba(8,13,24,0.8)", color: active ? "var(--nova-accent)" : "#CBD5E1" }
+                                }, `0${i + 1}`)
+                            );
+                        })
                     )
                 )
             );
         }
 
-        // Mount 1: Theme Picker in Navbar Actions
+        // Mount Theme Switcher in Top Navbar (Desktop & Mobile)
         const mountThemeNav = () => {
             const navActions = document.querySelector(".nav-actions");
             if (navActions && !navActions.querySelector(".nova-theme-nav-host")) {
@@ -761,38 +644,29 @@
             }
         };
 
-        // Mount 2: Mobile App Bottom Shell across every page
-        if (!document.querySelector(".nova-mobile-shell-host")) {
-            const shellHost = document.createElement("div");
-            shellHost.className = "nova-mobile-shell-host";
-            document.body.appendChild(shellHost);
-            window.ReactDOM.createRoot(shellHost).render(h(MobileAppShell));
-        }
-
-        // Mount 3: Animated Hero Particle Canvas + React Spotlight Showcase
+        // Mount Particle Canvas + Cinematic Video Slider on Home Hero
         const heroArea = document.querySelector(".hero-area");
         const heroImage = document.querySelector(".hero-image");
         if (heroArea) initHeroCanvas(heroArea);
 
-        const mountHeroShowcase = (products) => {
-            if (!heroImage || heroImage.querySelector(".nova-hero-react")) return;
+        const mountHeroSlider = (products) => {
+            if (!heroImage || heroImage.querySelector(".nova-video-slider")) return;
             heroImage.innerHTML = "";
             const mount = document.createElement("div");
             mount.style.width = "100%";
             mount.style.display = "flex";
             mount.style.justifyContent = "center";
             heroImage.appendChild(mount);
-            window.ReactDOM.createRoot(mount).render(h(HeroShowcaseApp, { products }));
+            window.ReactDOM.createRoot(mount).render(h(HeroVideoSlider, { products }));
         };
 
-        // Wait briefly for nav-actions (injected by script.js) and products
         setTimeout(mountThemeNav, 0);
         window.addEventListener("novatech:products-ready", (e) => {
             mountThemeNav();
-            if (e.detail?.products) mountHeroShowcase(e.detail.products);
+            if (e.detail?.products) mountHeroSlider(e.detail.products);
         });
         if (Array.isArray(window.__NOVATECH_PRODUCTS__)) {
-            mountHeroShowcase(window.__NOVATECH_PRODUCTS__);
+            mountHeroSlider(window.__NOVATECH_PRODUCTS__);
         }
     }
 
