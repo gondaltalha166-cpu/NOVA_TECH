@@ -152,6 +152,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     initHeroTyping();
 
     const products = await loadProducts();
+    window.__NOVATECH_PRODUCTS__ = products;
+    window.dispatchEvent(new CustomEvent("novatech:products-ready", { detail: { products } }));
     initGlobalSearch(products);
     initOrdersModal();
     initHomeInteractions(products);
@@ -2053,6 +2055,7 @@ function initContactCards() {
 function initBackToTop() {
     const btn = document.createElement("button");
     btn.type = "button";
+    btn.className = "nova-back-top-btn";
     btn.textContent = "↑";
     btn.title = "Back to top";
     btn.setAttribute("aria-label", "Back to top");
@@ -3376,6 +3379,7 @@ function initCompareSystem(products) {
 
     const cmpBtn = document.createElement("button");
     cmpBtn.type = "button";
+    cmpBtn.className = "nova-compare-fab";
     Object.assign(cmpBtn.style, {
         position: "fixed", bottom: "88px", right: "20px", zIndex: "9990",
         backgroundColor: "#142238", color: "#00D9FF", border: "1px solid #00D9FF",

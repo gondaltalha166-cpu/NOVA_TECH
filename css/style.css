@@ -3598,5 +3598,439 @@ img {
     }
 }
 
+/* ==========================================
+   Theme Variables, Shop Glitch Fixes & Mobile App Shell
+   ========================================== */
+:root {
+    --nova-bg: #080D18;
+    --nova-bg-alt: #080F20;
+    --nova-surface: #101827;
+    --nova-card: #142238;
+    --nova-card-hover: #1B2B43;
+    --nova-border: #263B52;
+    --nova-accent: #00D9FF;
+    --nova-accent-2: #00B1D0;
+    --nova-accent-rgb: 0, 217, 255;
+    --nova-text: #FFFFFF;
+    --nova-text-muted: #94A3B8;
+    --nova-nav-bg: rgba(11, 19, 36, 0.92);
+}
+
+html,
+body {
+    background-color: var(--nova-bg);
+    color: var(--nova-text);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.navbar {
+    background: var(--nova-nav-bg);
+    border-bottom-color: rgba(var(--nova-accent-rgb), 0.32);
+}
+
+.navbar.scrolled {
+    background: var(--nova-nav-bg);
+    border-bottom-color: rgba(var(--nova-accent-rgb), 0.55);
+}
+
+.nav-logo h1::before,
+.nav-logo span,
+.navlinks a:hover,
+.navlinks a.active,
+.nav-icon-btn:hover,
+.categories h2,
+.F-text h3,
+.categories-text h3,
+.hero-text h3 {
+    color: var(--nova-accent);
+}
+
+.navlinks a::after {
+    background-color: var(--nova-accent);
+}
+
+.nav-cart-btn,
+.hero-text .btn1 {
+    background: linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2));
+    box-shadow: 0 6px 20px rgba(var(--nova-accent-rgb), 0.32);
+}
+
+.nav-cart-count {
+    color: var(--nova-accent);
+}
+
+.hero-area {
+    background:
+        radial-gradient(circle at 80% 42%, rgba(var(--nova-accent-rgb), 0.17), transparent 52%),
+        radial-gradient(circle at 18% 78%, rgba(var(--nova-accent-rgb), 0.12), transparent 48%),
+        var(--nova-bg);
+}
+
+.hero-area::before {
+    background: rgba(var(--nova-accent-rgb), 0.22);
+}
+
+.hero-area::after {
+    background: rgba(var(--nova-accent-rgb), 0.15);
+}
+
+.hero-particles-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes heroSwapZoom {
+    from {
+        opacity: 0.35;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.nova-hero-img-swap {
+    animation: heroSwapZoom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-categories,
+.Featured-Product,
+.choose,
+.updated {
+    background-color: var(--nova-bg-alt);
+}
+
+.shop,
+.shop-area,
+.about-section,
+.reviews-section,
+.contact-section {
+    background-color: var(--nova-bg);
+}
+
+.footer {
+    background-color: var(--nova-bg);
+    border-color: var(--nova-accent);
+    box-shadow: 0 -2px 14px rgba(var(--nova-accent-rgb), 0.32);
+}
+
+/* Fix Shop Layout Glitches Completely */
+.shop-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 16px clamp(14px, 3vw, 36px) 44px;
+    max-width: 1480px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.shop-filteration {
+    background-color: var(--nova-surface);
+    border: 1px solid var(--nova-border);
+    width: 280px;
+    min-width: 250px;
+    flex-shrink: 0;
+    height: auto !important;
+    min-height: 0;
+    padding: 10px 6px 22px;
+    margin: 10px 0 0 0;
+    position: sticky;
+    top: 84px;
+    border-radius: 14px;
+}
+
+.categories label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--nova-text-muted);
+    padding: 4px 0;
+    margin-left: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.categories br {
+    display: block;
+    content: "";
+    margin-top: 2px;
+}
+
+.categories input[type="checkbox"] {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border-radius: 4px;
+    border: 1.5px solid var(--nova-accent);
+    background-color: var(--nova-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.categories input[type="checkbox"]:checked {
+    background-color: var(--nova-accent);
+}
+
+.categories input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: #080D18;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.shop-img {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)) !important;
+    gap: 20px !important;
+    margin-top: 10px;
+    align-items: stretch;
+}
+
+.shop-img > div[class^="shop-p-img"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 430px;
+    margin: 0 !important;
+    background-color: var(--nova-card);
+    border: 1px solid var(--nova-border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 16px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.shop-img > div[class^="shop-p-img"]:hover {
+    background-color: var(--nova-card-hover);
+    border-color: var(--nova-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(var(--nova-accent-rgb), 0.16);
+}
+
+.shop-img > div[class^="shop-p-img"] img {
+    width: calc(100% - 24px) !important;
+    height: 200px !important;
+    object-fit: cover;
+    margin: 12px auto 0 !important;
+    border-radius: 10px;
+}
+
+.shop-img h5 {
+    color: var(--nova-text);
+    margin: 6px 18px 0;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.shop-img p {
+    color: var(--nova-accent);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 10px 18px 0;
+}
+
+.shop-img .pcard-top-badges,
+.shop-img .pcard-rating,
+.shop-img .pcard-specs-row {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.shop-img .pcard-actions-bar {
+    margin: auto 16px 0;
+    padding-top: 12px;
+}
+
+.shop-img .pcard-actions-bar .pcard-main-btn {
+    background: linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2));
+    color: #080D18;
+}
+
+.shop-img .pcard-actions-bar .pcard-main-btn:disabled {
+    background: var(--nova-border) !important;
+    color: var(--nova-text-muted) !important;
+}
+
+.nova-filter-pill.active,
+.shop-img .shop-quick-bar .nova-filter-pill.active {
+    background: linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2)) !important;
+    border-color: var(--nova-accent) !important;
+    color: #080D18 !important;
+}
+
+.nova-chat-fab {
+    background: linear-gradient(135deg, var(--nova-accent), var(--nova-accent-2));
+}
+
+.nova-chat-window {
+    border-color: var(--nova-accent);
+}
+
+@media (max-width: 992px) {
+    .shop-main {
+        flex-direction: column;
+        padding: 12px 16px 28px;
+    }
+
+    .shop-filteration {
+        position: static;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .shop-img {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Native Mobile App Bottom Navigation Dock */
+.nova-bottom-dock {
+    display: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.nova-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    color: var(--nova-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 2px;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.nova-dock-item i {
+    font-size: 17px;
+}
+
+.nova-dock-item.active,
+.nova-dock-item:active {
+    color: var(--nova-accent);
+    transform: scale(0.95);
+}
+
+@keyframes sheetSlideUp {
+    from { transform: translateY(100%); opacity: 0.4; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.nova-sheet-slide {
+    animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nova-bottom-dock {
+        display: grid;
+    }
+
+    .nova-chat-fab {
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        right: 14px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .nova-compare-fab {
+        bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+    }
+
+    .nova-back-top-btn {
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 14px !important;
+    }
+
+    .nova-chat-window {
+        bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+        height: 400px;
+    }
+}
+
+/* Arctic Light Theme Readability Overrides */
+html.nova-theme-light .hero-text h2,
+html.nova-theme-light .categories-text h2,
+html.nova-theme-light .F-text h2,
+html.nova-theme-light .shop-text h2,
+html.nova-theme-light .shop-text h3,
+html.nova-theme-light .shop-area1 h2,
+html.nova-theme-light .choose h2,
+html.nova-theme-light .updated h2,
+html.nova-theme-light .nav-logo h1,
+html.nova-theme-light .footer-text h2,
+html.nova-theme-light .Quicklinks h2,
+html.nova-theme-light .featured-grid-js h3,
+html.nova-theme-light .shop-img h5 {
+    color: #0F172A !important;
+}
+
+html.nova-theme-light .hero-text h4,
+html.nova-theme-light .navlinks a,
+html.nova-theme-light .categories-text p,
+html.nova-theme-light .F-text p,
+html.nova-theme-light .footer-text p,
+html.nova-theme-light .Quicklinks a {
+    color: #334155;
+}
+
+html.nova-theme-light .navlinks {
+    background: rgba(241, 245, 249, 0.9);
+    border-color: #CBD5E1;
+}
+
+html.nova-theme-light .featured-grid-js > div,
+html.nova-theme-light .c-img1,
+html.nova-theme-light .c-img2,
+html.nova-theme-light .c-img3,
+html.nova-theme-light .c-img4 {
+    background-color: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html.nova-theme-light .hero-trust-strip span {
+    background: #FFFFFF;
+    color: #0F172A;
+    border-color: #CBD5E1;
+}
+
+html.nova-theme-light .pcard-spec-chip {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+}
+
+
 
 

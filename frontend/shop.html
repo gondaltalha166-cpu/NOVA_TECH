@@ -3,7 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080D18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="../manifest.webmanifest">
     <meta name="description" content="Browse RTX gaming laptops, business laptops, desktop PCs, 4K monitors, mechanical keyboards, mice & SSDs at best prices in Pakistan on NOVATECH.">
     <meta name="keywords" content="buy laptop online Pakistan, RTX gaming laptop price Pakistan, gaming PC Karachi, ASUS HP Dell Lenovo laptops, RGB mechanical keyboard, gaming mouse, 4K monitor Pakistan, NVMe SSD">
     <meta name="robots" content="index, follow">
@@ -19,6 +23,8 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D18' stroke='%2300D9FF' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300D9FF' font-family='Arial,sans-serif' font-weight='bold' font-size='36'%3EN%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>tailwind = { config: { corePlugins: { preflight: false } } };</script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -129,46 +135,7 @@
             </div>
         </aside>
         <div class="shop-img">
-
-            <div class="shop-p-img1">
-                <img src="../images/f-img 1.jpg" alt="Gaming Laptop">
-                <h5>Gaming Laptop</h5>
-                <p>Rs. 185,000</p>
-                <button>Add to Cart</button>
-            </div>
-            <div class="shop-p-img2">
-                <img src="../images/f-img-2.jpg" alt="Wireless Headphones">
-                <h5>Wireless Headphones</h5>
-                <p>Rs. 12,500</p>
-                <button>Add to Cart</button>
-            </div>
-            <div class="shop-p-img3">
-                <img src="../images/f-img-3.jpg" alt="RGB Keyboard">
-                <h5>RGB Keyboard</h5>
-                <p>Rs. 8,500</p>
-                <button>Add to Cart</button>
-            </div>
-            <div class="shop-p-img4">
-                <img src="../images/f-speaker.jpg" alt="F Speaker">
-                <h5>F Speaker</h5>
-                <p>Rs. 9,500</p>
-                <button>Add to Cart</button>
-            </div>
-            <div class="shop-p-img5">
-                <img src="../images/monitor.jpg" alt="Monitor">
-                <h5>Monitor</h5>
-                <p>Rs. 9,900</p>
-                <button>Add to Cart</button>
-            </div>
-            <div class="shop-p-img6">
-                <img src="../images/ssd.jpg" alt="Fast SSD">
-                <h5>Fast SSD</h5>
-                <p>Rs. 10,000</p>
-                <button>Add to Cart</button>
-            </div>
-
-
-
+            <!-- Dynamic catalog cards rendered cleanly by script.js -->
         </div>
 
 
@@ -255,7 +222,10 @@
             </ul>
         </div>
     </div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="../js/script.js"></script>
+    <script src="../js/react-app.js"></script>
 </body>
 
 </html>

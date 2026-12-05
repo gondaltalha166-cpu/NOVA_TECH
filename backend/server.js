@@ -38,6 +38,8 @@ app.use(express.static(FRONTEND_DIR));
 
 app.get("/sitemap.xml", (req, res) => res.sendFile(path.join(ROOT_DIR, "sitemap.xml")));
 app.get("/robots.txt", (req, res) => res.sendFile(path.join(ROOT_DIR, "robots.txt")));
+app.get("/manifest.webmanifest", (req, res) => res.sendFile(path.join(ROOT_DIR, "manifest.webmanifest")));
+app.get("/sw.js", (req, res) => res.sendFile(path.join(ROOT_DIR, "sw.js")));
 
 function isValidEmail(email) {
     return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
