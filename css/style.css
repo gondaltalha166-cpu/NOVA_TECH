@@ -1432,46 +1432,52 @@ img {
         gap: 20px;
     }
 }
+
 /* <Custumer> */
-.r-text h2{
+.r-text h2 {
     text-align: center;
     color: #01CBF0;
     font-size: 32px;
     margin-top: 10px;
 }
 
-.r-text h3{
+.r-text h3 {
     text-align: center;
     color: #FFFFFF;
     font-size: 34px;
     margin-top: 10px;
 }
-.r-text p{
+
+.r-text p {
     text-align: center;
     color: #FFFFFF;
     font-size: 20px;
     margin-top: 10px;
 }
-.r-text h6{
+
+.r-text h6 {
     text-align: center;
     color: #01CBF0;
     font-size: 25px;
     margin-top: 10px;
 }
-.r-text hr{
+
+.r-text hr {
     margin-top: 10px;
     border: none;
     background-color: #26364B;
     height: 1px;
 }
-.c-r-text h2{
-  text-align: center;
+
+.c-r-text h2 {
+    text-align: center;
     color: #FFFFFF;
     font-size: 34px;
     margin-top: 14px;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
-.cfeedback-box{
+
+.cfeedback-box {
     background-color: #142238;
     border: 1px solid #263B52;
     width: calc(100% - 40px);
@@ -1482,34 +1488,40 @@ img {
     border-radius: 15px;
     transition: 0.3s ease;
 }
-.cfeedback-box:hover{
+
+.cfeedback-box:hover {
     transform: translateY(-8px);
     border-color: #00D9FF;
 }
-.cfeedback-box h5{
+
+.cfeedback-box h5 {
     text-align: center;
     font-size: 38px;
     color: #00D6FC;
 }
-.cfeedback-box h6{
+
+.cfeedback-box h6 {
     text-align: center;
     font-size: 28px;
     color: goldenrod;
     margin-top: 9px;
 }
-.cfeedback-box h4{
+
+.cfeedback-box h4 {
     text-align: center;
     font-size: 25px;
-    color:#FFFFFF;
+    color: #FFFFFF;
     margin-top: 9px;
 }
-.cfeedback-box p{
+
+.cfeedback-box p {
     text-align: center;
     font-size: 18px;
     color: #FFFFFF;
     margin-top: 18px;
 }
-.p-boxe{
+
+.p-boxe {
     display: flex;
     justify-content: space-between;
     background-color: #142238;
@@ -1523,7 +1535,8 @@ img {
     transition: 0.3s ease all;
     cursor: pointer;
 }
-.p-text h2{
+
+.p-text h2 {
     color: #00D7FC;
     font-size: 35px;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
@@ -1531,28 +1544,31 @@ img {
     margin: 16px auto 4px;
     padding: 0 20px;
 }
-.p-box1 h2{
+
+.p-box1 h2 {
     color: #EDEDED;
     font-size: 28px;
 }
-.p-box1 h4{
+
+.p-box1 h4 {
     color: #04B0D3;
     font-size: 16px;
     margin-top: 8px;
 }
 
-.p-box1 p{
-    color:#8C98A8;
+.p-box1 p {
+    color: #8C98A8;
     font-size: 16px;
     margin-top: 10px;
 }
-.p-box-1-i h3{
-    color:#FFB800 ;
+
+.p-box-1-i h3 {
+    color: #FFB800;
     white-space: nowrap;
 }
 
 
-.p-boxe2{
+.p-boxe2 {
     display: flex;
     justify-content: space-between;
     background-color: #142238;
@@ -1566,27 +1582,30 @@ img {
     transition: 0.3s ease all;
     cursor: pointer;
 }
-.p-box2 h2{
+
+.p-box2 h2 {
     color: #EDEDED;
     font-size: 28px;
 }
-.p-box2 h4{
+
+.p-box2 h4 {
     color: #04B0D3;
     font-size: 16px;
     margin-top: 8px;
 }
 
-.p-box2 p{
-    color:#8C98A8;
+.p-box2 p {
+    color: #8C98A8;
     font-size: 16px;
     margin-top: 10px;
 }
-.p-box-2-i h3{
-    color:#FFB800 ;
+
+.p-box-2-i h3 {
+    color: #FFB800;
     white-space: nowrap;
 }
 
-.p-boxe3{
+.p-boxe3 {
     display: flex;
     justify-content: space-between;
     background-color: #142238;
@@ -1600,27 +1619,30 @@ img {
     transition: 0.3s ease all;
     cursor: pointer;
 }
-.p-box3 h2{
+
+.p-box3 h2 {
     color: #EDEDED;
     font-size: 28px;
 }
-.p-box3 h4{
+
+.p-box3 h4 {
     color: #04B0D3;
     font-size: 16px;
     margin-top: 8px;
 }
 
-.p-box3 p{
-    color:#8C98A8;
+.p-box3 p {
+    color: #8C98A8;
     font-size: 16px;
     margin-top: 10px;
 }
-.p-box-3-i h3{
-    color:#FFB800 ;
+
+.p-box-3-i h3 {
+    color: #FFB800;
     white-space: nowrap;
 }
 
-.p-boxe4{
+.p-boxe4 {
     display: flex;
     justify-content: space-between;
     background-color: #142238;
@@ -1634,29 +1656,33 @@ img {
     transition: 0.3s ease all;
     cursor: pointer;
 }
-.p-box4 h2{
+
+.p-box4 h2 {
     color: #EDEDED;
     font-size: 28px;
 }
-.p-box4 h4{
+
+.p-box4 h4 {
     color: #04B0D3;
     font-size: 16px;
     margin-top: 8px;
 }
 
-.p-box4 p{
-    color:#8C98A8;
+.p-box4 p {
+    color: #8C98A8;
     font-size: 16px;
     margin-top: 10px;
 }
-.p-box-4-i h3{
-    color:#FFB800 ;
+
+.p-box-4-i h3 {
+    color: #FFB800;
     white-space: nowrap;
 }
+
 .p-boxe:hover,
 .p-boxe2:hover,
 .p-boxe3:hover,
-.p-boxe4:hover{
+.p-boxe4:hover {
     transform: translateY(-6px);
     border-color: #00D9FF;
 }
@@ -1727,6 +1753,7 @@ img {
 }
 
 @media (max-width: 600px) {
+
     .r-text h2,
     .r-text h3,
     .c-r-text h2,
@@ -1993,20 +2020,20 @@ img {
     color: #080D18;
 }
 
-.icons > div {
+.icons>div {
     transition: background-color 0.25s ease;
     border-radius: 10px;
 }
 
-.icons > div:hover {
+.icons>div:hover {
     background-color: rgba(0, 217, 255, 0.06);
 }
 
-.v-symbol > div {
+.v-symbol>div {
     transition: transform 0.3s ease;
 }
 
-.v-symbol > div:hover {
+.v-symbol>div:hover {
     transform: translateY(-6px);
 }
 
@@ -2047,6 +2074,7 @@ img {
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -2068,6 +2096,7 @@ img {
         opacity: 0;
         transform: translateY(24px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -2079,10 +2108,14 @@ img {
 }
 
 @keyframes blinkCursor {
-    0%, 49% {
+
+    0%,
+    49% {
         opacity: 1;
     }
-    50%, 100% {
+
+    50%,
+    100% {
         opacity: 0;
     }
 }
@@ -2164,6 +2197,7 @@ img {
         opacity: 0;
         transform: scale(0.92) translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: scale(1) translateY(0);
@@ -2178,9 +2212,11 @@ img {
     0% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.3);
     }
+
     100% {
         transform: scale(1);
     }
@@ -2337,6 +2373,7 @@ img {
     from {
         transform: translateX(100%);
     }
+
     to {
         transform: translateX(0);
     }
@@ -2362,6 +2399,7 @@ img {
         opacity: 0;
         transform: translateY(-14px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -2373,9 +2411,12 @@ img {
 }
 
 @keyframes brandGlow {
-    0%, 100% {
+
+    0%,
+    100% {
         text-shadow: 0 0 12px rgba(0, 217, 255, 0.45);
     }
+
     50% {
         text-shadow: 0 0 22px rgba(0, 217, 255, 0.85);
     }
@@ -2393,9 +2434,11 @@ img {
     0% {
         transform: scale(1);
     }
+
     40% {
         transform: scale(1.14);
     }
+
     100% {
         transform: scale(1);
     }
@@ -2676,9 +2719,11 @@ img {
     0% {
         box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.55);
     }
+
     70% {
         box-shadow: 0 0 0 14px rgba(0, 217, 255, 0);
     }
+
     100% {
         box-shadow: 0 0 0 0 rgba(0, 217, 255, 0);
     }
@@ -2981,10 +3026,14 @@ img {
 }
 
 @keyframes typingBounce {
-    0%, 80%, 100% {
+
+    0%,
+    80%,
+    100% {
         transform: translateY(0);
         opacity: 0.4;
     }
+
     40% {
         transform: translateY(-4px);
         opacity: 1;
@@ -3028,9 +3077,9 @@ img {
    ========================================== */
 .navbar {
     transition: padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.36s ease,
-                box-shadow 0.36s ease,
-                border-color 0.36s ease;
+        background 0.36s ease,
+        box-shadow 0.36s ease,
+        border-color 0.36s ease;
     will-change: padding, background, box-shadow;
 }
 
@@ -3052,8 +3101,8 @@ img {
 .navlinks a {
     z-index: 1;
     transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.3s ease;
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease;
 }
 
 .nav-pill-indicator {
@@ -3069,8 +3118,8 @@ img {
     pointer-events: none;
     opacity: 0;
     transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.25s ease;
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
     z-index: 0;
 }
 
@@ -3091,10 +3140,10 @@ img {
         transform: translateY(-8px);
         pointer-events: none;
         transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.3s ease,
-                    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.3s ease,
-                    margin 0.3s ease;
+            opacity 0.3s ease,
+            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+            padding 0.3s ease,
+            margin 0.3s ease;
     }
 
     .navlinks.open {
@@ -3163,32 +3212,57 @@ img {
 }
 
 @keyframes heroOrbFloatA {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-36px, 42px) scale(1.16); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-36px, 42px) scale(1.16);
+    }
 }
 
 @keyframes heroOrbFloatB {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, -30px) scale(1.18); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, -30px) scale(1.18);
+    }
 }
 
 @keyframes heroGridShift {
-    0% { background-position: 0 0, 0 0; }
-    100% { background-position: 46px 46px, 46px 46px; }
+    0% {
+        background-position: 0 0, 0 0;
+    }
+
+    100% {
+        background-position: 46px 46px, 46px 46px;
+    }
 }
 
 @keyframes heroImageGlow {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 18px 48px rgba(0, 217, 255, 0.22), 0 0 0 1px rgba(0, 217, 255, 0.28);
     }
+
     50% {
         box-shadow: 0 28px 64px rgba(0, 217, 255, 0.36), 0 0 0 2px rgba(0, 217, 255, 0.5);
     }
 }
 
 @keyframes heroBadgeBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .hero-text,
@@ -3375,7 +3449,7 @@ img {
     box-shadow: 0 4px 14px rgba(0, 217, 255, 0.3);
 }
 
-.shop-img > div[class^="shop-p-img"] {
+.shop-img>div[class^="shop-p-img"] {
     height: auto !important;
     min-height: 460px;
     display: flex;
@@ -3584,6 +3658,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .hero-area::before,
     .hero-area::after,
     .hero-grid-bg,
@@ -3591,6 +3666,7 @@ img {
     .hero-image img {
         animation: none !important;
     }
+
     .nav-pill-indicator,
     .navbar,
     .navlinks {
@@ -3689,6 +3765,7 @@ body {
         opacity: 0.35;
         transform: scale(1.04);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -3802,7 +3879,7 @@ body {
     align-items: stretch;
 }
 
-.shop-img > div[class^="shop-p-img"] {
+.shop-img>div[class^="shop-p-img"] {
     width: 100% !important;
     height: auto !important;
     min-height: 430px;
@@ -3817,14 +3894,14 @@ body {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.shop-img > div[class^="shop-p-img"]:hover {
+.shop-img>div[class^="shop-p-img"]:hover {
     background-color: var(--nova-card-hover);
     border-color: var(--nova-accent);
     transform: translateY(-4px);
     box-shadow: 0 14px 30px rgba(var(--nova-accent-rgb), 0.16);
 }
 
-.shop-img > div[class^="shop-p-img"] img {
+.shop-img>div[class^="shop-p-img"] img {
     width: calc(100% - 24px) !important;
     height: 200px !important;
     object-fit: cover;
@@ -3904,23 +3981,47 @@ body {
 
 /* Cinematic Hero Video-Reel Slider Animations & Website Polish */
 @keyframes reelKenBurnsA {
-    0% { transform: scale(1.02) translate(0, 0); }
-    100% { transform: scale(1.14) translate(-2%, -2%); }
+    0% {
+        transform: scale(1.02) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.14) translate(-2%, -2%);
+    }
 }
 
 @keyframes reelKenBurnsB {
-    0% { transform: scale(1.12) translate(-2%, 1%); }
-    100% { transform: scale(1.03) translate(2%, -1%); }
+    0% {
+        transform: scale(1.12) translate(-2%, 1%);
+    }
+
+    100% {
+        transform: scale(1.03) translate(2%, -1%);
+    }
 }
 
 @keyframes reelScanSweep {
-    0% { transform: translateX(-120%) skewX(-18deg); }
-    100% { transform: translateX(220%) skewX(-18deg); }
+    0% {
+        transform: translateX(-120%) skewX(-18deg);
+    }
+
+    100% {
+        transform: translateX(220%) skewX(-18deg);
+    }
 }
 
 @keyframes eqPulse {
-    0%, 100% { height: 5px; opacity: 0.6; }
-    50% { height: 16px; opacity: 1; }
+
+    0%,
+    100% {
+        height: 5px;
+        opacity: 0.6;
+    }
+
+    50% {
+        height: 16px;
+        opacity: 1;
+    }
 }
 
 .nova-reel-pan-a {
@@ -3968,9 +4069,17 @@ body {
     animation: eqPulse 0.9s ease-in-out infinite;
 }
 
-.nova-reel-eq.playing span:nth-child(2) { animation-delay: 0.2s; }
-.nova-reel-eq.playing span:nth-child(3) { animation-delay: 0.4s; }
-.nova-reel-eq.playing span:nth-child(4) { animation-delay: 0.15s; }
+.nova-reel-eq.playing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.nova-reel-eq.playing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.nova-reel-eq.playing span:nth-child(4) {
+    animation-delay: 0.15s;
+}
 
 /* Overall Website Polish (Categories, Featured, Cards & Footer) */
 .c-img1,
@@ -4015,12 +4124,12 @@ body {
     color: var(--nova-accent) !important;
 }
 
-.featured-grid-js > div {
+.featured-grid-js>div {
     background-color: var(--nova-card) !important;
     border-color: var(--nova-border) !important;
 }
 
-.featured-grid-js > div:hover {
+.featured-grid-js>div:hover {
     border-color: var(--nova-accent) !important;
     box-shadow: 0 14px 30px rgba(var(--nova-accent-rgb), 0.18);
 }
@@ -4051,6 +4160,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .nova-reel-pan-a,
     .nova-reel-pan-b,
     .nova-reel-scanline,
@@ -4090,7 +4200,7 @@ html.nova-theme-light .navlinks {
     border-color: #CBD5E1;
 }
 
-html.nova-theme-light .featured-grid-js > div,
+html.nova-theme-light .featured-grid-js>div,
 html.nova-theme-light .c-img1,
 html.nova-theme-light .c-img2,
 html.nova-theme-light .c-img3,
@@ -4111,6 +4221,420 @@ html.nova-theme-light .pcard-spec-chip {
     color: #0F172A;
     border-color: #CBD5E1;
 }
+
+/* ==========================================
+   Extra Smooth Animations, Marquee, Spotlight & AI UI Polish
+   ========================================== */
+@keyframes novaPageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+/* ==========================================
+   Extra Smooth Animations, Marquee, Spotlight & AI UI Polish
+   ========================================== */
+@keyframes novaPageFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+body {
+    animation: novaPageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    animation: novaPageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-item {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+.reveal-item.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.reveal-item.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Animated Tech Marquee Strip */
+.nova-marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--nova-bg), var(--nova-surface), var(--nova-bg));
+    border-top: 1px solid rgba(var(--nova-accent-rgb), 0.24);
+    border-bottom: 1px solid rgba(var(--nova-accent-rgb), 0.24);
+    padding: 11px 0;
+    position: relative;
+}
+
+.nova-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 36px;
+    animation: novaMarqueeScroll 26s linear infinite;
+}
+
+.nova-marquee-wrap:hover .nova-marquee-track {
+    animation-play-state: paused;
+}
+
+.nova-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--nova-text);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.nova-marquee-item i {
+    color: var(--nova-accent);
+}
+
+@keyframes novaMarqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Interactive 60fps Cursor Spotlight on Cards */
+.featured-grid-js>div,
+.shop-img>div[class^="shop-p-img"] {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.35s ease,
+        background-color 0.3s ease;
+}
+
+.featured-grid-js>div::before,
+.shop-img>div[class^="shop-p-img"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--nova-accent-rgb), 0.14), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.featured-grid-js>div:hover::before,
+.shop-img>div[class^="shop-p-img"]:hover::before {
+    opacity: 1;
+}
+
+/* Price MRP & Save Badge */
+.pcard-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.shop-img .pcard-price-row {
+    margin: 10px 18px 0;
+}
+
+.pcard-price-main {
+    color: var(--nova-accent);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.pcard-mrp {
+    font-size: 12.5px;
+    color: var(--nova-text-muted);
+    text-decoration: line-through;
+}
+
+.pcard-save-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34D399;
+    border: 1px solid rgba(52, 211, 153, 0.38);
+}
+
+/* Chatbot Enhanced Smooth Animations & Controls */
+@keyframes novaMsgPop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nova-msg-fade {
+    animation: novaMsgPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-chat-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+    background: rgba(8, 13, 24, 0.55);
+    border: 1px solid rgba(var(--nova-accent-rgb), 0.3);
+    color: var(--nova-text-muted);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nova-chat-copy:hover {
+    color: var(--nova-accent);
+    border-color: var(--nova-accent);
+}
+
+.nova-chat-mic {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--nova-border);
+    background: var(--nova-surface);
+    color: var(--nova-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nova-chat-mic:hover {
+    border-color: var(--nova-accent);
+    transform: scale(1.06);
+}
+
+.nova-chat-mic.listening {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #EF4444;
+    color: #EF4444;
+    animation: eqPulse 0.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .nova-marquee-track,
+    .nova-msg-fade,
+    .reveal-item {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+/* Animated Tech Marquee Strip */
+.nova-marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--nova-bg), var(--nova-surface), var(--nova-bg));
+    border-top: 1px solid rgba(var(--nova-accent-rgb), 0.24);
+    border-bottom: 1px solid rgba(var(--nova-accent-rgb), 0.24);
+    padding: 11px 0;
+    position: relative;
+}
+
+.nova-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 36px;
+    animation: novaMarqueeScroll 26s linear infinite;
+}
+
+.nova-marquee-wrap:hover .nova-marquee-track {
+    animation-play-state: paused;
+}
+
+.nova-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--nova-text);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.nova-marquee-item i {
+    color: var(--nova-accent);
+}
+
+@keyframes novaMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Interactive 60fps Cursor Spotlight on Cards */
+.featured-grid-js > div,
+.shop-img > div[class^="shop-p-img"] {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease,
+                background-color 0.3s ease;
+}
+
+.featured-grid-js > div::before,
+.shop-img > div[class^="shop-p-img"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--nova-accent-rgb), 0.14), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.featured-grid-js > div:hover::before,
+.shop-img > div[class^="shop-p-img"]:hover::before {
+    opacity: 1;
+}
+
+/* Price MRP & Save Badge */
+.pcard-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.shop-img .pcard-price-row {
+    margin: 10px 18px 0;
+}
+
+.pcard-price-main {
+    color: var(--nova-accent);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.pcard-mrp {
+    font-size: 12.5px;
+    color: var(--nova-text-muted);
+    text-decoration: line-through;
+}
+
+.pcard-save-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34D399;
+    border: 1px solid rgba(52, 211, 153, 0.38);
+}
+
+/* Chatbot Enhanced Smooth Animations & Controls */
+@keyframes novaMsgPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nova-msg-fade {
+    animation: novaMsgPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-chat-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+    background: rgba(8, 13, 24, 0.55);
+    border: 1px solid rgba(var(--nova-accent-rgb), 0.3);
+    color: var(--nova-text-muted);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nova-chat-copy:hover {
+    color: var(--nova-accent);
+    border-color: var(--nova-accent);
+}
+
+.nova-chat-mic {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--nova-border);
+    background: var(--nova-surface);
+    color: var(--nova-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nova-chat-mic:hover {
+    border-color: var(--nova-accent);
+    transform: scale(1.06);
+}
+
+.nova-chat-mic.listening {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #EF4444;
+    color: #EF4444;
+    animation: eqPulse 0.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .nova-marquee-track,
+    .nova-msg-fade,
+    .reveal-item {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 
 
 

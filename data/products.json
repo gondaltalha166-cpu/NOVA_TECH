@@ -1,464 +1,777 @@
-    [
-        {
+[
+    {
         "id": "nt-101",
+        "sku": "NV-LPT-101",
         "name": "RTX Gaming Laptop",
         "price": 185000,
+        "originalPrice": 205000,
         "category": "laptop",
         "brand": "asus",
         "inStock": true,
         "featured": true,
+        "badge": "Best Seller",
+        "rating": 4.9,
+        "reviewsCount": 64,
+        "warranty": "2 Years Official ASUS Warranty",
+        "delivery": "Free Express Delivery",
         "image": "/images/rtx-gaming-laptop.jpg",
-            "description": "High-performance gaming and creator laptop engineered with dedicated RTX graphics, ultra-fast NVMe storage, and dual-fan thermal cooling.",
-            "uses": [
-                "AAA Gaming & High-FPS Esports",
-                "4K Video Editing & Motion Graphics",
-                "3D Modeling, Blender & CAD Work",
-                "Heavy Multitasking & Programming"
-            ],
-            "specs": [
-                "16GB DDR5 RAM",
-                "1TB NVMe SSD",
-                "144Hz FHD Display"
-            ]
-        },
-        {
-            "id": "nt-102",
-            "name": "Pro Business Laptop",
-            "price": 142000,
-            "category": "laptop",
-            "brand": "hp",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/laptop.jpg",
-            "description": "Sleek, lightweight business laptop built for all-day battery backup, crisp conference calls, and smooth office workflows.",
-            "uses": [
-                "Office Productivity & Spreadsheets",
-                "Online Classes & Remote Work",
-                "Web Development & Coding",
-                "Daily Travel & Presentations"
-            ],
-            "specs": [
-                "16GB RAM",
-                "512GB SSD",
-                "10-Hour Battery"
-            ]
-        },
-        {
-            "id": "nt-103",
-            "name": "UltraBook Creator Laptop",
-            "price": 165000,
-            "category": "laptop",
-            "brand": "dell",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/hero-image.jpg",
-            "description": "Slim aluminum ultrabook featuring a color-accurate display, rapid USB-C charging, and quiet fan performance.",
-            "uses": [
-                "Graphic Design & UI/UX",
-                "Photo Editing & Content Creation",
-                "University & Research Work",
-                "4K Media Streaming"
-            ],
-            "specs": [
-                "16GB RAM",
-                "512GB NVMe",
-                "100% sRGB Screen"
-            ]
-        },
-        {
-            "id": "nt-104",
-            "name": "Pro Gaming Desktop PC",
-            "price": 215000,
-            "category": "computers",
-            "brand": "asus",
-            "inStock": true,
-            "featured": true,
-            "image": "/images/gaming-desktop-pc.jpg",
-            "description": "Custom-tuned desktop computer built for maximum cooling airflow, easy future upgrades, and lag-free gaming performance.",
-            "uses": [
-                "Competitive Gaming & Live Streaming",
-                "Game Development (Unity / Unreal)",
-                "Video Rendering & Color Grading",
-                "Multi-Monitor Productivity Setup"
-            ],
-            "specs": [
-                "32GB RAM",
-                "1TB NVMe + 1TB HDD",
-                "650W 80+ Bronze"
-            ]
-        },
-        {
-            "id": "nt-105",
-            "name": "Creator Workstation PC",
-            "price": 195000,
-            "category": "computers",
-            "brand": "lenovo",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/about img.jpg",
-            "description": "Reliable desktop computer system designed for architecture, data analysis, studio editing, and long-hour professional workloads.",
-            "uses": [
-                "AutoCAD, Revit & 3D Architecture",
-                "Software Engineering & Virtual Machines",
-                "Business Accounting & Data Processing",
-                "Home Office & Studio Setup"
-            ],
-            "specs": [
-                "32GB DDR4 RAM",
-                "1TB Gen4 SSD",
-                "Silent Airflow Case"
-            ]
-        },
-        {
-            "id": "nt-106",
-            "name": "Wireless Headphones",
-            "price": 12500,
-            "category": "headphones",
-            "brand": "lenovo",
-            "inStock": true,
-            "featured": true,
-            "image": "/images/f-img-2.jpg",
-            "description": "Premium wireless over-ear headphones delivering punchy bass, balanced vocals, and comfortable memory-foam earcups.",
-            "uses": [
-                "Music Listening & Movies",
-                "Zoom / Teams Calls & Podcasts",
-                "Gaming & Voice Chat",
-                "Focus Work in Noisy Rooms"
-            ],
-            "specs": [
-                "Bluetooth 5.3",
-                "30h Battery",
-                "Built-in Mic"
-            ]
-        },
-        {
-            "id": "nt-107",
-            "name": "Studio Pro Headset",
-            "price": 15800,
-            "category": "headphones",
-            "brand": "asus",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/Headphone c.jpg",
-            "description": "Low-latency studio headset with crisp spatial audio and noise-canceling boom microphone for clear team communication.",
-            "uses": [
-                "Esports & Footstep Tracking",
-                "Voiceovers & Streaming",
-                "Audio Mixing & Video Editing",
-                "Long Gaming Marathons"
-            ],
-            "specs": [
-                "50mm Drivers",
-                "Noise-Cancel Mic",
-                "USB + 3.5mm"
-            ]
-        },
-        {
-            "id": "nt-108",
-            "name": "RGB Mechanical Keyboard",
-            "price": 8500,
-            "category": "keyboards",
-            "brand": "hp",
-            "inStock": true,
-            "featured": true,
-            "image": "/images/f-img-3.jpg",
-            "description": "Tactile RGB backlit keyboard built with durable keycaps, anti-ghosting keys, and vibrant customizable lighting modes.",
-            "uses": [
-                "Fast Coding & Daily Typing",
-                "Competitive Gaming",
-                "Nighttime Desk Work with Backlight",
-                "Custom RGB Desk Setups"
-            ],
-            "specs": [
-                "Anti-Ghosting",
-                "12 RGB Modes",
-                "Braided USB Cable"
-            ]
-        },
-        {
-            "id": "nt-109",
-            "name": "Compact Wireless Keyboard",
-            "price": 7200,
-            "category": "keyboards",
-            "brand": "lenovo",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/Keyboard-c.jpg",
-            "description": "Minimalist wireless keyboard with quiet low-profile keys and multi-device pairing for clean, clutter-free desks.",
-            "uses": [
-                "Clean Minimalist Office Setup",
-                "Laptop, Tablet & Smart TV Typing",
-                "Quiet Late-Night Writing",
-                "Portable Travel Workspace"
-            ],
-            "specs": [
-                "2.4GHz + Bluetooth",
-                "Rechargeable",
-                "Ultra-Slim"
-            ]
-        },
-        {
-            "id": "nt-110",
-            "name": "Mechanical Pro Keyboard",
-            "price": 11200,
-            "category": "keyboards",
-            "brand": "dell",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/f-keyboard.jpg",
-            "description": "Heavy-duty mechanical keyboard featuring hot-swappable switches, aluminum top plate, and crisp key feedback.",
-            "uses": [
-                "Full-Time Software Development",
-                "Esports & Fast Key Combos",
-                "Content Writing & Data Entry",
-                "Long-Term Heavy Typing"
-            ],
-            "specs": [
-                "Hot-Swap Switches",
-                "Aluminum Frame",
-                "Detachable USB-C"
-            ]
-        },
-        {
-            "id": "nt-111",
-            "name": "RGB Gaming Mouse",
-            "price": 4500,
-            "category": "mouse",
-            "brand": "asus",
-            "inStock": true,
-            "featured": true,
-            "image": "/images/f-img-4.jpg",
-            "description": "Ergonomic high-precision RGB gaming mouse with instant DPI switching and textured side grips for total control.",
-            "uses": [
-                "FPS & MOBA Gaming",
-                "Precision Photo & Vector Editing",
-                "Fast Multi-Screen Navigation",
-                "RGB Gaming Desk Setups"
-            ],
-            "specs": [
-                "12,000 DPI Sensor",
-                "7 Programmable Buttons",
-                "RGB Strip"
-            ]
-        },
-        {
-            "id": "nt-112",
-            "name": "Pro Esports Mouse",
-            "price": 5600,
-            "category": "mouse",
-            "brand": "hp",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/mouse-c.jpg",
-            "description": "Ultra-lightweight esports mouse engineered for zero-lag flick shots and effortless wrist comfort.",
-            "uses": [
-                "Competitive Shooter Games",
-                "Graphic Design & CAD Control",
-                "High-Speed Cursor Precision",
-                "Daily Gaming & Work"
-            ],
-            "specs": [
-                "68g Lightweight",
-                "PTFE Skates",
-                "1000Hz Polling"
-            ]
-        },
-        {
-            "id": "nt-113",
-            "name": "Wireless Ergonomic Mouse",
-            "price": 3800,
-            "category": "mouse",
-            "brand": "lenovo",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/f-mouse.jpg",
-            "description": "Sculpted wireless mouse with whisper-quiet clicks and long battery life for comfortable everyday productivity.",
-            "uses": [
-                "All-Day Office & Study Work",
-                "Laptop Travel & Meetings",
-                "Quiet Library or Shared Spaces",
-                "Browsing & Document Editing"
-            ],
-            "specs": [
-                "Silent Clicks",
-                "2.4GHz Wireless",
-                "12-Month Battery"
-            ]
-        },
-        {
-            "id": "nt-114",
-            "name": "4K HDR Gaming Monitor",
-            "price": 64000,
-            "category": "accessories",
-            "brand": "dell",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/f-img-5.jpg",
-            "description": "Ultra-sharp 4K HDR gaming monitor with vivid contrast, ultra-thin bezels, and smooth motion clarity.",
-            "uses": [
-                "4K Console & PC Gaming",
-                "Color-Accurate Video Editing",
-                "Split-Screen Coding & Design",
-                "4K HDR Movies & Entertainment"
-            ],
-            "specs": [
-                "27-inch 4K IPS",
-                "144Hz Refresh",
-                "HDMI 2.1 + DP"
-            ]
-        },
-        {
-            "id": "nt-115",
-            "name": "Full HD Office Monitor",
-            "price": 29900,
-            "category": "accessories",
-            "brand": "hp",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/monitor.jpg",
-            "description": "Crisp 24-inch Full HD IPS monitor with low-blue-light eye protection for comfortable multi-hour work.",
-            "uses": [
-                "Programming & Dual-Window Coding",
-                "Office Spreadsheets & Dashboards",
-                "Online Learning & Trading",
-                "Everyday Home Computer Display"
-            ],
-            "specs": [
-                "24-inch FHD IPS",
-                "75Hz Anti-Glare",
-                "Eye-Care Mode"
-            ]
-        },
-        {
-            "id": "nt-116",
-            "name": "F Speaker Stereo",
-            "price": 9500,
-            "category": "accessories",
-            "brand": "dell",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/f-speaker.jpg",
-            "description": "Compact 2.0 stereo desktop speaker delivering rich room-filling audio with convenient front volume control.",
-            "uses": [
-                "Desktop Movies & Music",
-                "Casual Gaming Without Headsets",
-                "Online Video Lectures",
-                "Clean Studio Desk Audio"
-            ],
-            "specs": [
-                "Dual 10W Drivers",
-                "USB Powered",
-                "3.5mm Aux"
-            ]
-        },
-        {
-            "id": "nt-117",
-            "name": "Fast NVMe SSD 1TB",
-            "price": 14500,
-            "category": "accessories",
-            "brand": "hp",
-            "inStock": false,
-            "featured": false,
-            "image": "/images/ssd.jpg",
-            "description": "High-speed PCIe NVMe solid state drive for instant OS boot times, faster game loading, and rapid file transfers.",
-            "uses": [
-                "Upgrading Slow Laptops & PCs",
-                "Fast Windows & App Booting",
-                "4K Video Project Scratch Disk",
-                "Large Game Library Storage"
-            ],
-            "specs": [
-                "1TB Capacity",
-                "3500 MB/s Read",
-                "M.2 2280 NVMe"
-            ]
-        },
-        {
-            "id": "nt-118",
-            "name": "Aero Esports 240Hz Laptop",
-            "price": 210000,
-            "category": "laptop",
-            "brand": "asus",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/esports-laptop.jpg",
-            "description": "Tournament-grade dark matte gaming laptop equipped with a blazing 240Hz display, vapor chamber cooling, and cyan front lightbar.",
-            "uses": [
-                "Competitive FPS & Valorant Esports",
-                "High-Framerate Streaming",
-                "Unreal Engine & 3D Rendering",
-                "Pro Coding & Heavy Workloads"
-            ],
-            "specs": [
-                "240Hz QHD Display",
-                "RTX 4070 GPU",
-                "32GB DDR5 RAM"
-            ]
-        },
-        {
-            "id": "nt-119",
-            "name": "Studio OLED Ultrabook 14\"",
-            "price": 172000,
-            "category": "laptop",
-            "brand": "dell",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/oled-ultrabook-laptop.jpg",
-            "description": "Featherlight CNC-aluminum ultrabook featuring an edge-to-edge 2.8K OLED panel, Thunderbolt 4 ports, and whisper-quiet cooling.",
-            "uses": [
-                "UI/UX & Brand Design",
-                "Video Grading & Photo Editing",
-                "Executive Business Travel",
-                "Full-Stack Software Engineering"
-            ],
-            "specs": [
-                "2.8K OLED Display",
-                "16GB LPDDR5",
-                "1TB NVMe Gen4"
-            ]
-        },
-        {
-            "id": "nt-120",
-            "name": "Shadow Red Gaming Laptop",
-            "price": 158000,
-            "category": "laptop",
-            "brand": "hp",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/f-img 1.jpg",
-            "description": "Value-packed performance laptop with crimson backlit keyboard, dual-fan thermal exhaust, and fast SSD storage for gaming and university projects.",
-            "uses": [
-                "1080p High-Settings Gaming",
-                "Engineering & CAD Assignments",
-                "Coding & Multitasking",
-                "Movies & Entertainment"
-            ],
-            "specs": [
-                "16GB RAM",
-                "512GB NVMe SSD",
-                "144Hz Anti-Glare"
-            ]
-        },
-        {
-            "id": "nt-121",
-            "name": "Pro Wireless Gaming Controller",
-            "price": 9800,
-            "category": "accessories",
-            "brand": "lenovo",
-            "inStock": true,
-            "featured": false,
-            "image": "/images/wireless-controller.jpg",
-            "description": "Precision multi-platform wireless controller with Hall-effect thumbsticks, textured non-slip grips, and low-latency 2.4GHz + Bluetooth connectivity.",
-            "uses": [
-                "PC & Laptop Console-Style Gaming",
-                "FIFA, Racing & Story Titles",
-                "Android & Tablet Gaming",
-                "Couch Big-Screen Setups"
-            ],
-            "specs": [
-                "Hall-Effect Sticks",
-                "2.4GHz + Bluetooth",
-                "40h Battery"
-            ]
-        }
-    ]
+        "description": "High-performance gaming and creator laptop engineered with dedicated RTX graphics, ultra-fast NVMe storage, and dual-fan thermal cooling.",
+        "uses": [
+            "AAA Gaming & High-FPS Esports",
+            "4K Video Editing & Motion Graphics",
+            "3D Modeling, Blender & CAD Work",
+            "Heavy Multitasking & Programming"
+        ],
+        "specs": [
+            "16GB DDR5 RAM",
+            "1TB NVMe SSD",
+            "144Hz FHD Display",
+            "RTX Graphics GPU"
+        ],
+        "tags": ["gaming", "rtx", "esports", "editing", "3d", "coding", "asus"]
+    },
+    {
+        "id": "nt-102",
+        "sku": "NV-LPT-102",
+        "name": "Pro Business Laptop",
+        "price": 142000,
+        "originalPrice": 158000,
+        "category": "laptop",
+        "brand": "hp",
+        "inStock": true,
+        "featured": false,
+        "badge": "Office Choice",
+        "rating": 4.8,
+        "reviewsCount": 42,
+        "warranty": "1 Year Official HP Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/laptop.jpg",
+        "description": "Sleek, lightweight business laptop built for all-day battery backup, crisp conference calls, and smooth office workflows.",
+        "uses": [
+            "Office Productivity & Spreadsheets",
+            "Online Classes & Remote Work",
+            "Web Development & Coding",
+            "Daily Travel & Presentations"
+        ],
+        "specs": [
+            "16GB DDR4 RAM",
+            "512GB NVMe SSD",
+            "10-Hour Battery",
+            "FHD IPS Anti-Glare"
+        ],
+        "tags": ["business", "office", "student", "coding", "battery", "hp"]
+    },
+    {
+        "id": "nt-103",
+        "sku": "NV-LPT-103",
+        "name": "UltraBook Creator Laptop",
+        "price": 165000,
+        "originalPrice": 182000,
+        "category": "laptop",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "Creator Pick",
+        "rating": 4.8,
+        "reviewsCount": 39,
+        "warranty": "1 Year Official Dell Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/hero-image.jpg",
+        "description": "Slim aluminum ultrabook featuring a color-accurate display, rapid USB-C charging, and quiet fan performance.",
+        "uses": [
+            "Graphic Design & UI/UX",
+            "Photo Editing & Content Creation",
+            "University & Research Work",
+            "4K Media Streaming"
+        ],
+        "specs": [
+            "16GB RAM",
+            "512GB NVMe",
+            "100% sRGB Screen",
+            "USB-C Fast Charge"
+        ],
+        "tags": ["ultrabook", "design", "photoshop", "creator", "dell", "lightweight"]
+    },
+    {
+        "id": "nt-104",
+        "sku": "NV-PC-104",
+        "name": "Pro Gaming Desktop PC",
+        "price": 215000,
+        "originalPrice": 240000,
+        "category": "computers",
+        "brand": "asus",
+        "inStock": true,
+        "featured": true,
+        "badge": "Flagship Rig",
+        "rating": 4.9,
+        "reviewsCount": 51,
+        "warranty": "2 Years Parts & Build Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/gaming-desktop-pc.jpg",
+        "description": "Custom-tuned desktop computer built for maximum cooling airflow, easy future upgrades, and lag-free gaming performance.",
+        "uses": [
+            "Competitive Gaming & Live Streaming",
+            "Game Development (Unity / Unreal)",
+            "Video Rendering & Color Grading",
+            "Multi-Monitor Productivity Setup"
+        ],
+        "specs": [
+            "32GB DDR5 RAM",
+            "1TB NVMe + 1TB HDD",
+            "650W 80+ Bronze",
+            "Tempered Glass RGB"
+        ],
+        "tags": ["desktop", "pc", "gaming", "streaming", "unreal", "asus", "custom build"]
+    },
+    {
+        "id": "nt-105",
+        "sku": "NV-PC-105",
+        "name": "Creator Workstation PC",
+        "price": 195000,
+        "originalPrice": 215000,
+        "category": "computers",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": false,
+        "badge": "Studio Pro",
+        "rating": 4.8,
+        "reviewsCount": 29,
+        "warranty": "2 Years Studio Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/about img.jpg",
+        "description": "Reliable desktop computer system designed for architecture, data analysis, studio editing, and long-hour professional workloads.",
+        "uses": [
+            "AutoCAD, Revit & 3D Architecture",
+            "Software Engineering & Virtual Machines",
+            "Business Accounting & Data Processing",
+            "Home Office & Studio Setup"
+        ],
+        "specs": [
+            "32GB DDR4 RAM",
+            "1TB Gen4 SSD",
+            "Silent Airflow Case",
+            "Multi-Display Ready"
+        ],
+        "tags": ["workstation", "autocad", "blender", "coding", "lenovo", "office"]
+    },
+    {
+        "id": "nt-106",
+        "sku": "NV-AUD-106",
+        "name": "Wireless Headphones",
+        "price": 12500,
+        "originalPrice": 14900,
+        "category": "headphones",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": true,
+        "badge": "16% OFF",
+        "rating": 4.8,
+        "reviewsCount": 78,
+        "warranty": "1 Year Replacement Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-img-2.jpg",
+        "description": "Premium wireless over-ear headphones delivering punchy bass, balanced vocals, and comfortable memory-foam earcups.",
+        "uses": [
+            "Music Listening & Movies",
+            "Zoom / Teams Calls & Podcasts",
+            "Gaming & Voice Chat",
+            "Focus Work in Noisy Rooms"
+        ],
+        "specs": [
+            "Bluetooth 5.3",
+            "30h Battery",
+            "Built-in Mic",
+            "Memory Foam Cups"
+        ],
+        "tags": ["headphones", "wireless", "bluetooth", "music", "calls", "lenovo"]
+    },
+    {
+        "id": "nt-107",
+        "sku": "NV-AUD-107",
+        "name": "Studio Pro Headset",
+        "price": 15800,
+        "originalPrice": 18500,
+        "category": "headphones",
+        "brand": "asus",
+        "inStock": true,
+        "featured": false,
+        "badge": "Esports Audio",
+        "rating": 4.9,
+        "reviewsCount": 47,
+        "warranty": "1 Year Official ASUS Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/Headphone c.jpg",
+        "description": "Low-latency studio headset with crisp spatial audio and noise-canceling boom microphone for clear team communication.",
+        "uses": [
+            "Esports & Footstep Tracking",
+            "Voiceovers & Streaming",
+            "Audio Mixing & Video Editing",
+            "Long Gaming Marathons"
+        ],
+        "specs": [
+            "50mm Drivers",
+            "Noise-Cancel Mic",
+            "USB + 3.5mm",
+            "7.1 Virtual Surround"
+        ],
+        "tags": ["headset", "gaming", "streaming", "mic", "audio", "asus"]
+    },
+    {
+        "id": "nt-108",
+        "sku": "NV-KBD-108",
+        "name": "RGB Mechanical Keyboard",
+        "price": 8500,
+        "originalPrice": 10200,
+        "category": "keyboards",
+        "brand": "hp",
+        "inStock": true,
+        "featured": true,
+        "badge": "Top Rated",
+        "rating": 4.7,
+        "reviewsCount": 91,
+        "warranty": "1 Year Official HP Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-img-3.jpg",
+        "description": "Tactile RGB backlit keyboard built with durable keycaps, anti-ghosting keys, and vibrant customizable lighting modes.",
+        "uses": [
+            "Fast Coding & Daily Typing",
+            "Competitive Gaming",
+            "Nighttime Desk Work with Backlight",
+            "Custom RGB Desk Setups"
+        ],
+        "specs": [
+            "Anti-Ghosting",
+            "12 RGB Modes",
+            "Braided USB Cable",
+            "Tactile Switches"
+        ],
+        "tags": ["keyboard", "rgb", "mechanical", "gaming", "coding", "hp"]
+    },
+    {
+        "id": "nt-109",
+        "sku": "NV-KBD-109",
+        "name": "Compact Wireless Keyboard",
+        "price": 7200,
+        "originalPrice": 8500,
+        "category": "keyboards",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": false,
+        "badge": "Top Value",
+        "rating": 4.7,
+        "reviewsCount": 36,
+        "warranty": "1 Year Brand Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/Keyboard-c.jpg",
+        "description": "Minimalist wireless keyboard with quiet low-profile keys and multi-device pairing for clean, clutter-free desks.",
+        "uses": [
+            "Clean Minimalist Office Setup",
+            "Laptop, Tablet & Smart TV Typing",
+            "Quiet Late-Night Writing",
+            "Portable Travel Workspace"
+        ],
+        "specs": [
+            "2.4GHz + Bluetooth",
+            "Rechargeable",
+            "Ultra-Slim",
+            "Multi-Device Pair"
+        ],
+        "tags": ["keyboard", "wireless", "slim", "office", "portable", "lenovo"]
+    },
+    {
+        "id": "nt-110",
+        "sku": "NV-KBD-110",
+        "name": "Mechanical Pro Keyboard",
+        "price": 11200,
+        "originalPrice": 13000,
+        "category": "keyboards",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "Hot-Swap",
+        "rating": 4.9,
+        "reviewsCount": 54,
+        "warranty": "1 Year Dell Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-keyboard.jpg",
+        "description": "Heavy-duty mechanical keyboard featuring hot-swappable switches, aluminum top plate, and crisp key feedback.",
+        "uses": [
+            "Full-Time Software Development",
+            "Esports & Fast Key Combos",
+            "Content Writing & Data Entry",
+            "Long-Term Heavy Typing"
+        ],
+        "specs": [
+            "Hot-Swap Switches",
+            "Aluminum Frame",
+            "Detachable USB-C",
+            "PBT Keycaps"
+        ],
+        "tags": ["mechanical", "keyboard", "developer", "hot-swap", "dell"]
+    },
+    {
+        "id": "nt-111",
+        "sku": "NV-MSE-111",
+        "name": "RGB Gaming Mouse",
+        "price": 4500,
+        "originalPrice": 5500,
+        "category": "mouse",
+        "brand": "asus",
+        "inStock": true,
+        "featured": true,
+        "badge": "18% OFF",
+        "rating": 4.8,
+        "reviewsCount": 112,
+        "warranty": "1 Year Replacement Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-img-4.jpg",
+        "description": "Ergonomic high-precision RGB gaming mouse with instant DPI switching and textured side grips for total control.",
+        "uses": [
+            "FPS & MOBA Gaming",
+            "Precision Photo & Vector Editing",
+            "Fast Multi-Screen Navigation",
+            "RGB Gaming Desk Setups"
+        ],
+        "specs": [
+            "12,000 DPI Sensor",
+            "7 Programmable Buttons",
+            "RGB Strip",
+            "Braided Flex Cable"
+        ],
+        "tags": ["mouse", "gaming", "rgb", "dpi", "fps", "asus"]
+    },
+    {
+        "id": "nt-112",
+        "sku": "NV-MSE-112",
+        "name": "Pro Esports Mouse",
+        "price": 5600,
+        "originalPrice": 6800,
+        "category": "mouse",
+        "brand": "hp",
+        "inStock": true,
+        "featured": false,
+        "badge": "68g Ultra-Light",
+        "rating": 4.8,
+        "reviewsCount": 49,
+        "warranty": "1 Year HP Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/mouse-c.jpg",
+        "description": "Ultra-lightweight esports mouse engineered for zero-lag flick shots and effortless wrist comfort.",
+        "uses": [
+            "Competitive Shooter Games",
+            "Graphic Design & CAD Control",
+            "High-Speed Cursor Precision",
+            "Daily Gaming & Work"
+        ],
+        "specs": [
+            "68g Lightweight",
+            "PTFE Skates",
+            "1000Hz Polling",
+            "Optical Switches"
+        ],
+        "tags": ["mouse", "esports", "lightweight", "gaming", "hp"]
+    },
+    {
+        "id": "nt-113",
+        "sku": "NV-MSE-113",
+        "name": "Wireless Ergonomic Mouse",
+        "price": 3800,
+        "originalPrice": 4600,
+        "category": "mouse",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": false,
+        "badge": "Budget King",
+        "rating": 4.6,
+        "reviewsCount": 68,
+        "warranty": "6 Months Brand Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-mouse.jpg",
+        "description": "Sculpted wireless mouse with whisper-quiet clicks and long battery life for comfortable everyday productivity.",
+        "uses": [
+            "All-Day Office & Study Work",
+            "Laptop Travel & Meetings",
+            "Quiet Library or Shared Spaces",
+            "Browsing & Document Editing"
+        ],
+        "specs": [
+            "Silent Clicks",
+            "2.4GHz Wireless",
+            "12-Month Battery",
+            "Ergonomic Grip"
+        ],
+        "tags": ["mouse", "wireless", "silent", "office", "budget", "lenovo"]
+    },
+    {
+        "id": "nt-114",
+        "sku": "NV-ACC-114",
+        "name": "4K HDR Gaming Monitor",
+        "price": 64000,
+        "originalPrice": 72000,
+        "category": "accessories",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "4K 144Hz",
+        "rating": 4.9,
+        "reviewsCount": 38,
+        "warranty": "2 Years Dell Display Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/f-img-5.jpg",
+        "description": "Ultra-sharp 4K HDR gaming monitor with vivid contrast, ultra-thin bezels, and smooth motion clarity.",
+        "uses": [
+            "4K Console & PC Gaming",
+            "Color-Accurate Video Editing",
+            "Split-Screen Coding & Design",
+            "4K HDR Movies & Entertainment"
+        ],
+        "specs": [
+            "27-inch 4K IPS",
+            "144Hz Refresh",
+            "HDMI 2.1 + DP",
+            "1ms GtG Response"
+        ],
+        "tags": ["monitor", "4k", "144hz", "ips", "gaming", "dell"]
+    },
+    {
+        "id": "nt-115",
+        "sku": "NV-ACC-115",
+        "name": "Full HD Office Monitor",
+        "price": 29900,
+        "originalPrice": 34500,
+        "category": "accessories",
+        "brand": "hp",
+        "inStock": true,
+        "featured": false,
+        "badge": "Eye-Care IPS",
+        "rating": 4.7,
+        "reviewsCount": 45,
+        "warranty": "1 Year HP Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/monitor.jpg",
+        "description": "Crisp 24-inch Full HD IPS monitor with low-blue-light eye protection for comfortable multi-hour work.",
+        "uses": [
+            "Programming & Dual-Window Coding",
+            "Office Spreadsheets & Dashboards",
+            "Online Learning & Trading",
+            "Everyday Home Computer Display"
+        ],
+        "specs": [
+            "24-inch FHD IPS",
+            "75Hz Anti-Glare",
+            "Eye-Care Mode",
+            "HDMI + VGA"
+        ],
+        "tags": ["monitor", "office", "coding", "ips", "hp"]
+    },
+    {
+        "id": "nt-116",
+        "sku": "NV-ACC-116",
+        "name": "F Speaker Stereo",
+        "price": 9500,
+        "originalPrice": 11000,
+        "category": "accessories",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "Studio Sound",
+        "rating": 4.6,
+        "reviewsCount": 31,
+        "warranty": "1 Year Brand Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-speaker.jpg",
+        "description": "Compact 2.0 stereo desktop speaker delivering rich room-filling audio with convenient front volume control.",
+        "uses": [
+            "Desktop Movies & Music",
+            "Casual Gaming Without Headsets",
+            "Online Video Lectures",
+            "Clean Studio Desk Audio"
+        ],
+        "specs": [
+            "Dual 10W Drivers",
+            "USB Powered",
+            "3.5mm Aux",
+            "Front Volume Dial"
+        ],
+        "tags": ["speaker", "audio", "desktop", "music", "dell"]
+    },
+    {
+        "id": "nt-117",
+        "sku": "NV-ACC-117",
+        "name": "Fast NVMe SSD 1TB",
+        "price": 14500,
+        "originalPrice": 17000,
+        "category": "accessories",
+        "brand": "hp",
+        "inStock": false,
+        "featured": false,
+        "badge": "Restocking Soon",
+        "rating": 4.9,
+        "reviewsCount": 57,
+        "warranty": "3 Years Storage Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/ssd.jpg",
+        "description": "High-speed PCIe NVMe solid state drive for instant OS boot times, faster game loading, and rapid file transfers.",
+        "uses": [
+            "Upgrading Slow Laptops & PCs",
+            "Fast Windows & App Booting",
+            "4K Video Project Scratch Disk",
+            "Large Game Library Storage"
+        ],
+        "specs": [
+            "1TB Capacity",
+            "3500 MB/s Read",
+            "M.2 2280 NVMe",
+            "PCIe Gen3 x4"
+        ],
+        "tags": ["ssd", "nvme", "storage", "upgrade", "hp"]
+    },
+    {
+        "id": "nt-118",
+        "sku": "NV-LPT-118",
+        "name": "Aero Esports 240Hz Laptop",
+        "price": 210000,
+        "originalPrice": 235000,
+        "category": "laptop",
+        "brand": "asus",
+        "inStock": true,
+        "featured": false,
+        "badge": "240Hz Pro",
+        "rating": 4.9,
+        "reviewsCount": 33,
+        "warranty": "2 Years Official ASUS Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/esports-laptop.jpg",
+        "description": "Tournament-grade dark matte gaming laptop equipped with a blazing 240Hz display, vapor chamber cooling, and cyan front lightbar.",
+        "uses": [
+            "Competitive FPS & Valorant Esports",
+            "High-Framerate Streaming",
+            "Unreal Engine & 3D Rendering",
+            "Pro Coding & Heavy Workloads"
+        ],
+        "specs": [
+            "240Hz QHD Display",
+            "RTX 4070 GPU",
+            "32GB DDR5 RAM",
+            "1TB Gen4 NVMe"
+        ],
+        "tags": ["laptop", "240hz", "rtx 4070", "esports", "asus", "gaming"]
+    },
+    {
+        "id": "nt-119",
+        "sku": "NV-LPT-119",
+        "name": "Studio OLED Ultrabook 14\"",
+        "price": 172000,
+        "originalPrice": 192000,
+        "category": "laptop",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "2.8K OLED",
+        "rating": 4.9,
+        "reviewsCount": 27,
+        "warranty": "1 Year Official Dell Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/oled-ultrabook-laptop.jpg",
+        "description": "Featherlight CNC-aluminum ultrabook featuring an edge-to-edge 2.8K OLED panel, Thunderbolt 4 ports, and whisper-quiet cooling.",
+        "uses": [
+            "UI/UX & Brand Design",
+            "Video Grading & Photo Editing",
+            "Executive Business Travel",
+            "Full-Stack Software Engineering"
+        ],
+        "specs": [
+            "2.8K OLED Display",
+            "16GB LPDDR5",
+            "1TB NVMe Gen4",
+            "1.28kg Metal Body"
+        ],
+        "tags": ["oled", "ultrabook", "laptop", "creator", "dell", "coding"]
+    },
+    {
+        "id": "nt-120",
+        "sku": "NV-LPT-120",
+        "name": "Shadow Red Gaming Laptop",
+        "price": 158000,
+        "originalPrice": 175000,
+        "category": "laptop",
+        "brand": "hp",
+        "inStock": true,
+        "featured": false,
+        "badge": "Student Deal",
+        "rating": 4.7,
+        "reviewsCount": 48,
+        "warranty": "1 Year Official HP Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/f-img 1.jpg",
+        "description": "Value-packed performance laptop with crimson backlit keyboard, dual-fan thermal exhaust, and fast SSD storage for gaming and university projects.",
+        "uses": [
+            "1080p High-Settings Gaming",
+            "Engineering & CAD Assignments",
+            "Coding & Multitasking",
+            "Movies & Entertainment"
+        ],
+        "specs": [
+            "16GB RAM",
+            "512GB NVMe SSD",
+            "144Hz Anti-Glare",
+            "Dual-Fan Cooling"
+        ],
+        "tags": ["laptop", "gaming", "student", "budget gaming", "hp"]
+    },
+    {
+        "id": "nt-121",
+        "sku": "NV-ACC-121",
+        "name": "Pro Wireless Gaming Controller",
+        "price": 9800,
+        "originalPrice": 11500,
+        "category": "accessories",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": false,
+        "badge": "Hall-Effect",
+        "rating": 4.8,
+        "reviewsCount": 63,
+        "warranty": "1 Year Replacement Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/wireless-controller.jpg",
+        "description": "Precision multi-platform wireless controller with Hall-effect thumbsticks, textured non-slip grips, and low-latency 2.4GHz + Bluetooth connectivity.",
+        "uses": [
+            "PC & Laptop Console-Style Gaming",
+            "FIFA, Racing & Story Titles",
+            "Android & Tablet Gaming",
+            "Couch Big-Screen Setups"
+        ],
+        "specs": [
+            "Hall-Effect Sticks",
+            "2.4GHz + Bluetooth",
+            "40h Battery",
+            "Dual Vibration"
+        ],
+        "tags": ["controller", "gamepad", "fifa", "wireless", "gaming", "lenovo"]
+    },
+    {
+        "id": "nt-122",
+        "sku": "NV-LPT-122",
+        "name": "ThinkPro Carbon Work Laptop",
+        "price": 154000,
+        "originalPrice": 169000,
+        "category": "laptop",
+        "brand": "lenovo",
+        "inStock": true,
+        "featured": false,
+        "badge": "Carbon Light",
+        "rating": 4.8,
+        "reviewsCount": 34,
+        "warranty": "2 Years Lenovo Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/laptop.jpg",
+        "description": "Carbon-fiber enterprise laptop engineered for software developers, founders, and university researchers with spill-resistant backlit keys.",
+        "uses": [
+            "Full-Stack Coding & Docker",
+            "Remote Engineering Teams",
+            "Research & Data Analytics",
+            "Business Presentations"
+        ],
+        "specs": [
+            "16GB LPDDR5",
+            "512GB Gen4 NVMe",
+            "12h Battery Life",
+            "Fingerprint Unlock"
+        ],
+        "tags": ["lenovo", "thinkpad", "coding", "business", "laptop", "ultralight"]
+    },
+    {
+        "id": "nt-123",
+        "sku": "NV-PC-123",
+        "name": "Streaming Arena RGB PC",
+        "price": 178000,
+        "originalPrice": 198000,
+        "category": "computers",
+        "brand": "hp",
+        "inStock": true,
+        "featured": false,
+        "badge": "Stream Ready",
+        "rating": 4.8,
+        "reviewsCount": 22,
+        "warranty": "2 Years Parts Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/gaming-desktop-pc.jpg",
+        "description": "Balanced mid-to-high tier RGB gaming PC tuned for OBS streaming, 144Hz esports titles, and smooth Adobe Premiere timelines.",
+        "uses": [
+            "YouTube & Twitch Streaming",
+            "Valorant, GTA V & Warzone",
+            "1080p/4K Video Editing",
+            "Dual-Screen Coding Setup"
+        ],
+        "specs": [
+            "16GB DDR5 RAM",
+            "1TB NVMe SSD",
+            "AIO Liquid Cooler",
+            "Wi-Fi 6 + Bluetooth"
+        ],
+        "tags": ["pc", "desktop", "streaming", "gaming", "hp", "liquid cooling"]
+    },
+    {
+        "id": "nt-124",
+        "sku": "NV-ACC-124",
+        "name": "NVMe Pro 2TB Creator SSD",
+        "price": 25500,
+        "originalPrice": 29000,
+        "category": "accessories",
+        "brand": "dell",
+        "inStock": true,
+        "featured": false,
+        "badge": "Gen4 Speed",
+        "rating": 4.9,
+        "reviewsCount": 41,
+        "warranty": "3 Years Storage Warranty",
+        "delivery": "Free Express Delivery",
+        "image": "/images/ssd.jpg",
+        "description": "Massive 2TB PCIe Gen4 NVMe SSD built for 4K/8K raw footage, huge Steam libraries, and zero-bottleneck workstation storage.",
+        "uses": [
+            "4K Premiere & DaVinci Scratch Disk",
+            "Large AAA Game Libraries",
+            "Virtual Machines & Databases",
+            "Laptop & Desktop Storage Boost"
+        ],
+        "specs": [
+            "2TB Capacity",
+            "7000 MB/s Read",
+            "Heatsink Included",
+            "M.2 2280 Gen4"
+        ],
+        "tags": ["ssd", "2tb", "gen4", "nvme", "creator", "dell"]
+    },
+    {
+        "id": "nt-125",
+        "sku": "NV-KBD-125",
+        "name": "Cyber TKL Esports Keyboard",
+        "price": 9900,
+        "originalPrice": 11800,
+        "category": "keyboards",
+        "brand": "asus",
+        "inStock": true,
+        "featured": false,
+        "badge": "16% OFF",
+        "rating": 4.8,
+        "reviewsCount": 52,
+        "warranty": "1 Year ASUS Warranty",
+        "delivery": "Standard Rs. 250",
+        "image": "/images/f-keyboard.jpg",
+        "description": "Tenkeyless (87-key) compact esports mechanical keyboard leaving extra mouse flick space with per-key RGB and linear red switches.",
+        "uses": [
+            "Competitive FPS Tournaments",
+            "Clean Compact Desk Setups",
+            "Fast Programming Shortcuts",
+            "Custom Keycap Builds"
+        ],
+        "specs": [
+            "TKL 87-Key Layout",
+            "Linear Red Switches",
+            "Per-Key RGB Sync",
+            "USB-C Braided"
+        ],
+        "tags": ["keyboard", "tkl", "esports", "asus", "mechanical", "rgb"]
+    }
+]

@@ -371,18 +371,29 @@ app.post("/api/chat", async (req, res) => {
 
     const products = readJson("products.json", []);
     const catalogSummary = products
-        .map((p) => `- [${p.id}] ${p.name} (${p.brand.toUpperCase()} ${p.category}, Rs. ${p.price}, ${p.inStock === false ? "Out of stock" : "In stock"}): ${(p.specs || []).join(", ")}`)
+        .map((p) => {
+            const mrp = p.originalPrice ? ` (MRP Rs. ${p.originalPrice})` : "";
+            const badge = p.badge ? ` [${p.badge}]` : "";
+            const war = p.warranty ? ` | ${p.warranty}` : "";
+            return `- [${p.id}] ${p.name}${badge} (${p.brand.toUpperCase()} ${p.category}, Rs. ${p.price}${mrp}, ${p.inStock === false ? "Out of stock" : "In stock"}, Rating ${p.rating || 4.8}/5${war}): ${(p.specs || []).join(", ")} | Best for: ${(p.uses || []).slice(0, 2).join(", ")}`;
+        })
         .join("\n");
 
     const systemPrompt = [
-        "You are NOVA Assistant, the helpful, friendly AI assistant on the NOVATECH website (Pakistani tech hardware store in Karachi; phone +92339847237; email hasnainaqadir629@gmail.com; promo code NOVA10 for 10% off; free delivery Rs. 20,000+ else Rs. 250; COD, Easypaisa/JazzCash, Bank Transfer).",
-        "Answer ANY question the user asks — store products, buying advice, coding, math, science, general knowledge, or everyday questions — concisely (usually 2 to 6 clear sentences, no messy markdown tables). Match English or Roman Urdu based on how the user writes.",
-        "When recommending store items, use the exact product names from the catalog below:\n" + catalogSummary
+        "You are NOVA Assistant, an intelligent, warm, concise AI tech advisor for NOVATECH (Pakistani tech hardware store in Karachi; phone +92339847237; email hasnainaqadir629@gmail.com; promo code NOVA10 for 10% off; free delivery Rs. 20,000+ else Rs. 250; COD, Easypaisa/JazzCash, Bank Transfer).",
+        "Answer ANY question — laptops/PCs, custom setup builds, side-by-side comparisons, coding, math, science, or general knowledge — clearly and accurately in 2 to 6 crisp lines (plain text, NO markdown **bold** or tables). Match Roman Urdu or English naturally.",
+        "When recommending store items, mention exact product names from the catalog below, explain why they fit the user's use-case, include exact PKR prices + NOVA10 (10% off) price when helpful, and note warranty:\n" + catalogSummary
     ].join("\n\n");
 
     const findMentionedProducts = (replyText) => {
         const low = replyText.toLowerCase();
         return products.filter((p) => low.includes(p.id.toLowerCase()) || low.includes(p.name.toLowerCase())).slice(0, 3);
+    };
+
+    const buildSuggestions = (replyProducts) => {
+        if (replyProducts.length >= 2) return ["Compare these two", "Calculate NOVA10 total", "Delivery & warranty"];
+        if (replyProducts.length === 1) return [`${replyProducts[0].name} warranty & specs`, "Apply NOVA10 discount", "Show similar items"];
+        return ["Best laptops", "Build gaming PC setup", "Promo code NOVA10"];
     };
 
     try {
@@ -418,7 +429,8 @@ app.post("/api/chat", async (req, res) => {
                     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
                     if (text) {
                         const cleanText = text.replace(/\*\*/g, "");
-                        return res.json({ ok: true, model, reply: cleanText, products: findMentionedProducts(cleanText) });
+                        const mentioned = findMentionedProducts(cleanText);
+                        return res.json({ ok: true, model, reply: cleanText, products: mentioned, suggestions: buildSuggestions(mentioned) });
                     }
                 } catch {
                     // Try next model
@@ -444,8 +456,9 @@ app.post("/api/chat", async (req, res) => {
                 const data = await apiRes.json();
                 const text = data?.choices?.[0]?.message?.content?.trim();
                 if (text) {
-                    const cleanText = text.replace(/\*\*(.*?)\*\*/g, "$1");
-                    return res.json({ ok: true, reply: cleanText, products: findMentionedProducts(cleanText) });
+                    const cleanText = text.replace(/\*\*/g, "");
+                    const mentioned = findMentionedProducts(cleanText);
+                    return res.json({ ok: true, reply: cleanText, products: mentioned, suggestions: buildSuggestions(mentioned) });
                 }
             }
         }

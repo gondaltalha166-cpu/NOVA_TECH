@@ -4,10 +4,11 @@
 
 const FALLBACK_PRODUCTS = [
     {
-        id: "nt-101", name: "RTX Gaming Laptop", price: 185000, category: "laptop", brand: "asus", inStock: true, featured: true, image: "/images/rtx-gaming-laptop.jpg",
+        id: "nt-101", sku: "NV-LPT-101", name: "RTX Gaming Laptop", price: 185000, originalPrice: 205000, category: "laptop", brand: "asus", inStock: true, featured: true, badge: "Best Seller", rating: 4.9, reviewsCount: 64, warranty: "2 Years Official ASUS Warranty", image: "/images/rtx-gaming-laptop.jpg",
         description: "High-performance gaming and creator laptop engineered with dedicated RTX graphics, ultra-fast NVMe storage, and dual-fan thermal cooling.",
         uses: ["AAA Gaming & High-FPS Esports", "4K Video Editing & Motion Graphics", "3D Modeling, Blender & CAD Work", "Heavy Multitasking & Programming"],
-        specs: ["16GB DDR5 RAM", "1TB NVMe SSD", "144Hz FHD Display"]
+        specs: ["16GB DDR5 RAM", "1TB NVMe SSD", "144Hz FHD Display", "RTX Graphics GPU"],
+        tags: ["gaming", "rtx", "esports", "editing", "3d", "coding", "asus"]
     },
     {
         id: "nt-102", name: "Pro Business Laptop", price: 142000, category: "laptop", brand: "hp", inStock: true, featured: false, image: "/images/laptop.jpg",
@@ -124,10 +125,39 @@ const FALLBACK_PRODUCTS = [
         specs: ["16GB RAM", "512GB NVMe SSD", "144Hz Anti-Glare"]
     },
     {
-        id: "nt-121", name: "Pro Wireless Gaming Controller", price: 9800, category: "accessories", brand: "lenovo", inStock: true, featured: false, image: "/images/wireless-controller.jpg",
+        id: "nt-121", sku: "NV-ACC-121", name: "Pro Wireless Gaming Controller", price: 9800, originalPrice: 11500, category: "accessories", brand: "lenovo", inStock: true, featured: false, badge: "Hall-Effect", rating: 4.8, reviewsCount: 63, warranty: "1 Year Replacement Warranty", image: "/images/wireless-controller.jpg",
         description: "Precision multi-platform wireless controller with Hall-effect thumbsticks, textured non-slip grips, and low-latency 2.4GHz + Bluetooth connectivity.",
         uses: ["PC & Laptop Console-Style Gaming", "FIFA, Racing & Story Titles", "Android & Tablet Gaming", "Couch Big-Screen Setups"],
-        specs: ["Hall-Effect Sticks", "2.4GHz + Bluetooth", "40h Battery"]
+        specs: ["Hall-Effect Sticks", "2.4GHz + Bluetooth", "40h Battery", "Dual Vibration"],
+        tags: ["controller", "gamepad", "fifa", "wireless", "gaming", "lenovo"]
+    },
+    {
+        id: "nt-122", sku: "NV-LPT-122", name: "ThinkPro Carbon Work Laptop", price: 154000, originalPrice: 169000, category: "laptop", brand: "lenovo", inStock: true, featured: false, badge: "Carbon Light", rating: 4.8, reviewsCount: 34, warranty: "2 Years Lenovo Warranty", image: "/images/laptop.jpg",
+        description: "Carbon-fiber enterprise laptop engineered for software developers, founders, and university researchers with spill-resistant backlit keys.",
+        uses: ["Full-Stack Coding & Docker", "Remote Engineering Teams", "Research & Data Analytics", "Business Presentations"],
+        specs: ["16GB LPDDR5", "512GB Gen4 NVMe", "12h Battery Life", "Fingerprint Unlock"],
+        tags: ["lenovo", "thinkpad", "coding", "business", "laptop", "ultralight"]
+    },
+    {
+        id: "nt-123", sku: "NV-PC-123", name: "Streaming Arena RGB PC", price: 178000, originalPrice: 198000, category: "computers", brand: "hp", inStock: true, featured: false, badge: "Stream Ready", rating: 4.8, reviewsCount: 22, warranty: "2 Years Parts Warranty", image: "/images/gaming-desktop-pc.jpg",
+        description: "Balanced mid-to-high tier RGB gaming PC tuned for OBS streaming, 144Hz esports titles, and smooth Adobe Premiere timelines.",
+        uses: ["YouTube & Twitch Streaming", "Valorant, GTA V & Warzone", "1080p/4K Video Editing", "Dual-Screen Coding Setup"],
+        specs: ["16GB DDR5 RAM", "1TB NVMe SSD", "AIO Liquid Cooler", "Wi-Fi 6 + Bluetooth"],
+        tags: ["pc", "desktop", "streaming", "gaming", "hp", "liquid cooling"]
+    },
+    {
+        id: "nt-124", sku: "NV-ACC-124", name: "NVMe Pro 2TB Creator SSD", price: 25500, originalPrice: 29000, category: "accessories", brand: "dell", inStock: true, featured: false, badge: "Gen4 Speed", rating: 4.9, reviewsCount: 41, warranty: "3 Years Storage Warranty", image: "/images/ssd.jpg",
+        description: "Massive 2TB PCIe Gen4 NVMe SSD built for 4K/8K raw footage, huge Steam libraries, and zero-bottleneck workstation storage.",
+        uses: ["4K Premiere & DaVinci Scratch Disk", "Large AAA Game Libraries", "Virtual Machines & Databases", "Laptop & Desktop Storage Boost"],
+        specs: ["2TB Capacity", "7000 MB/s Read", "Heatsink Included", "M.2 2280 Gen4"],
+        tags: ["ssd", "2tb", "gen4", "nvme", "creator", "dell"]
+    },
+    {
+        id: "nt-125", sku: "NV-KBD-125", name: "Cyber TKL Esports Keyboard", price: 9900, originalPrice: 11800, category: "keyboards", brand: "asus", inStock: true, featured: false, badge: "16% OFF", rating: 4.8, reviewsCount: 52, warranty: "1 Year ASUS Warranty", image: "/images/f-keyboard.jpg",
+        description: "Tenkeyless (87-key) compact esports mechanical keyboard leaving extra mouse flick space with per-key RGB and linear red switches.",
+        uses: ["Competitive FPS Tournaments", "Clean Compact Desk Setups", "Fast Programming Shortcuts", "Custom Keycap Builds"],
+        specs: ["TKL 87-Key Layout", "Linear Red Switches", "Per-Key RGB Sync", "USB-C Braided"],
+        tags: ["keyboard", "tkl", "esports", "asus", "mechanical", "rgb"]
     }
 ];
 
@@ -550,6 +580,43 @@ function initHeroTyping() {
     tick();
 }
 
+function attachCardSpotlight(card) {
+    if (!card || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+    }, { passive: true });
+}
+
+function createPriceRow(product, outLabel = false) {
+    const wrap = document.createElement("div");
+    wrap.className = "pcard-price-row";
+
+    const priceEl = document.createElement("p");
+    priceEl.className = "pcard-price-main";
+    priceEl.textContent = outLabel && product.inStock === false
+        ? `Rs. ${Number(product.price).toLocaleString()} (Out of Stock)`
+        : `Rs. ${Number(product.price).toLocaleString()}`;
+    wrap.appendChild(priceEl);
+
+    if (product.originalPrice && Number(product.originalPrice) > Number(product.price)) {
+        const mrp = document.createElement("span");
+        mrp.className = "pcard-mrp";
+        mrp.textContent = `Rs. ${Number(product.originalPrice).toLocaleString()}`;
+        wrap.appendChild(mrp);
+
+        const pct = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+        if (pct > 0) {
+            const save = document.createElement("span");
+            save.className = "pcard-save-tag";
+            save.textContent = `-${pct}%`;
+            wrap.appendChild(save);
+        }
+    }
+    return wrap;
+}
+
 function createProductRichExtras(product) {
     const badges = document.createElement("div");
     badges.className = "pcard-top-badges";
@@ -560,7 +627,12 @@ function createProductRichExtras(product) {
     stockBadge.textContent = inStock ? "● In Stock" : "Out of Stock";
     badges.appendChild(stockBadge);
 
-    if (product.featured) {
+    if (product.badge) {
+        const customBadge = document.createElement("span");
+        customBadge.className = "pcard-badge hot";
+        customBadge.textContent = `✦ ${product.badge}`;
+        badges.appendChild(customBadge);
+    } else if (product.featured) {
         const hotBadge = document.createElement("span");
         hotBadge.className = "pcard-badge hot";
         hotBadge.textContent = "⚡ Featured";
@@ -572,10 +644,9 @@ function createProductRichExtras(product) {
         badges.appendChild(valBadge);
     }
 
-    // Deterministic product rating derived from catalog ID
     const seed = String(product.id || product.name).split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-    const starsVal = (4.6 + (seed % 4) * 0.1).toFixed(1);
-    const reviewsCount = 14 + (seed % 31);
+    const starsVal = product.rating ? Number(product.rating).toFixed(1) : (4.6 + (seed % 4) * 0.1).toFixed(1);
+    const reviewsCount = product.reviewsCount || (14 + (seed % 31));
     const ratingRow = document.createElement("div");
     ratingRow.className = "pcard-rating";
     ratingRow.innerHTML = `★★★★★ <span>${starsVal} (${reviewsCount} reviews)</span>`;
@@ -598,6 +669,22 @@ function initHomeInteractions(products) {
         const gridBg = document.createElement("div");
         gridBg.className = "hero-grid-bg";
         heroArea.prepend(gridBg);
+    }
+
+    // Animated Tech Marquee Strip right under Hero
+    if (heroArea && !document.querySelector(".nova-marquee-wrap")) {
+        const marquee = document.createElement("div");
+        marquee.className = "nova-marquee-wrap";
+        const itemsHtml = [
+            `<span><i class="fa-solid fa-bolt"></i> RTX Gaming Laptops & 240Hz Esports Gear</span>`,
+            `<span><i class="fa-solid fa-microchip"></i> Custom Liquid-Cooled RGB Desktop Builds</span>`,
+            `<span><i class="fa-solid fa-tag"></i> Flat 10% OFF Promo Code: NOVA10</span>`,
+            `<span><i class="fa-solid fa-truck-fast"></i> Free Express Delivery Over Rs. 20,000</span>`,
+            `<span><i class="fa-solid fa-shield-halved"></i> Official Brand Warranty Across Pakistan</span>`,
+            `<span><i class="fa-solid fa-robot"></i> 24/7 NOVA AI Tech Assistant Ready</span>`
+        ].map((html) => `<div class="nova-marquee-item">${html}</div>`).join("");
+        marquee.innerHTML = `<div class="nova-marquee-track">${itemsHtml}${itemsHtml}</div>`;
+        heroArea.after(marquee);
     }
 
     const heroText = document.querySelector(".hero-text");
@@ -686,7 +773,7 @@ function initHomeInteractions(products) {
             if (!featuredIds.has(p.id)) { featuredIds.add(p.id); showcaseItems.push(p); }
         });
         products.forEach((p) => {
-            if (showcaseItems.length < 8 && !featuredIds.has(p.id)) {
+            if (showcaseItems.length < 14 && !featuredIds.has(p.id)) {
                 featuredIds.add(p.id);
                 showcaseItems.push(p);
             }
@@ -764,14 +851,8 @@ function initHomeInteractions(products) {
                 marginTop: "6px"
             });
 
-            const price = document.createElement("p");
-            price.textContent = `Rs. ${item.price.toLocaleString()}`;
-            Object.assign(price.style, {
-                color: "#00D9FF",
-                fontSize: "18px",
-                fontWeight: "700",
-                marginTop: "8px"
-            });
+            const priceRow = createPriceRow(item, false);
+            attachCardSpotlight(card);
 
             const actionsBar = document.createElement("div");
             actionsBar.className = "pcard-actions-bar";
@@ -809,7 +890,7 @@ function initHomeInteractions(products) {
             });
 
             actionsBar.append(addBtn, cmpMini);
-            card.append(img, badges, tag, title, ratingRow, specsRow, price, actionsBar);
+            card.append(img, badges, tag, title, ratingRow, specsRow, priceRow, actionsBar);
             grid.appendChild(card);
             return { card, item };
         });
@@ -881,10 +962,8 @@ function initShopInteractions(products) {
 
             ratingRow.style.marginLeft = "20px";
 
-            const priceP = document.createElement("p");
-            priceP.textContent = product.inStock
-                ? `Rs. ${product.price.toLocaleString()}`
-                : `Rs. ${product.price.toLocaleString()} (Out of Stock)`;
+            const priceRow = createPriceRow(product, true);
+            attachCardSpotlight(card);
 
             const actionsBar = document.createElement("div");
             actionsBar.className = "pcard-actions-bar";
@@ -911,7 +990,7 @@ function initShopInteractions(products) {
             });
 
             actionsBar.append(btn, cmpMini);
-            card.append(img, badges, metaLine, title, ratingRow, specsRow, priceP, actionsBar);
+            card.append(img, badges, metaLine, title, ratingRow, specsRow, priceRow, actionsBar);
             shopGrid.appendChild(card);
         });
     }
@@ -2185,6 +2264,9 @@ function initQuickView(products) {
         const category = (item.category || meta.category || "Tech").toUpperCase();
         const brand = (item.brand || meta.brand || "NOVATECH").toUpperCase();
         const inStock = item.inStock !== undefined ? item.inStock : (meta.inStock !== false);
+        const warranty = item.warranty || meta.warranty || "1 Year Official Brand Warranty";
+        const origPrice = item.originalPrice || meta.originalPrice;
+        const ratingVal = item.rating || meta.rating;
         const desc = item.description || meta.description || "Genuine high-quality tech gear backed by NOVATECH warranty and fast delivery.";
         const uses = item.uses || meta.uses || ["Daily Productivity", "Gaming & Entertainment", "Home & Office Setup"];
         const specs = item.specs || meta.specs || ["1 Year Warranty", "Genuine Product", "Fast Delivery"];
@@ -2270,14 +2352,17 @@ function initQuickView(products) {
         Object.assign(titleEl.style, { fontSize: "26px", color: "#FFFFFF", lineHeight: "1.2" });
 
         const priceEl = document.createElement("p");
-        priceEl.textContent = `Rs. ${item.price.toLocaleString()}`;
+        priceEl.innerHTML = origPrice && origPrice > item.price
+            ? `Rs. ${item.price.toLocaleString()} <span style="font-size:14px;color:#94A3B8;text-decoration:line-through;font-weight:500;margin-left:6px;">Rs. ${Number(origPrice).toLocaleString()}</span>`
+            : `Rs. ${item.price.toLocaleString()}`;
         Object.assign(priceEl.style, { fontSize: "22px", fontWeight: "800", color: "#00D9FF", marginTop: "8px" });
 
         const dealEl = document.createElement("p");
         const nova10Price = Math.round(Number(item.price) * 0.9);
         const freeShip = Number(item.price) >= 20000;
-        dealEl.textContent = `Code NOVA10 (10% OFF): Rs. ${nova10Price.toLocaleString()} · ${freeShip ? "FREE Delivery" : "Delivery Rs. 250 (Free 20K+)"}`;
-        Object.assign(dealEl.style, { fontSize: "12.5px", color: "#34D399", marginTop: "4px", fontWeight: "600" });
+        const ratingNote = ratingVal ? ` · ★ ${ratingVal}` : "";
+        dealEl.textContent = `Code NOVA10 (10% OFF): Rs. ${nova10Price.toLocaleString()} · ${freeShip ? "FREE Delivery" : "Delivery Rs. 250"} · ${warranty}${ratingNote}`;
+        Object.assign(dealEl.style, { fontSize: "12.5px", color: "#34D399", marginTop: "4px", fontWeight: "600", lineHeight: "1.45" });
 
         const descHeading = document.createElement("h4");
         descHeading.textContent = "Description";
@@ -3571,31 +3656,62 @@ function initChatbot(products) {
 
     const chipsBar = document.createElement("div");
     chipsBar.className = "nova-chat-chips";
-    [
+    const DEFAULT_CHIPS = [
         { label: "💻 Best Laptops", query: "best laptops" },
-        { label: "🖥️ Gaming PCs", query: "gaming pc" },
-        { label: "🎁 Promo Code", query: "promo discount" },
+        { label: "🖥️ Gaming Setup", query: "build gaming pc setup" },
+        { label: "🎁 Promo NOVA10", query: "promo discount" },
         { label: "💡 SSD vs HDD", query: "SSD vs HDD" },
         { label: "🧮 10% of 185000", query: "10% of 185000" },
         { label: "📦 Track Order", query: "track my order" }
-    ].forEach((chip) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = chip.label;
-        b.addEventListener("click", () => handleUserQuery(chip.query));
-        chipsBar.appendChild(b);
-    });
+    ];
+    function setChips(items) {
+        chipsBar.innerHTML = "";
+        items.forEach((chip) => {
+            const c = typeof chip === "string" ? { label: chip, query: chip } : chip;
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = c.label;
+            b.addEventListener("click", () => handleUserQuery(c.query));
+            chipsBar.appendChild(b);
+        });
+    }
+    setChips(DEFAULT_CHIPS);
 
     const form = document.createElement("form");
     form.className = "nova-chat-form";
     const input = document.createElement("input");
     input.type = "text";
-    input.placeholder = "Ask anything — tech, products, math, GK...";
+    input.placeholder = "Ask anything — laptops, setup, math, GK...";
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let micBtn = null;
+    if (SpeechRec) {
+        micBtn = document.createElement("button");
+        micBtn.type = "button";
+        micBtn.className = "nova-chat-mic";
+        micBtn.title = "Voice Search";
+        micBtn.setAttribute("aria-label", "Speak question");
+        micBtn.innerHTML = `<i class="fa-solid fa-microphone"></i>`;
+        micBtn.addEventListener("click", () => {
+            if (micBtn.classList.contains("listening")) return;
+            const rec = new SpeechRec();
+            rec.lang = "en-US";
+            rec.interimResults = false;
+            micBtn.classList.add("listening");
+            rec.onresult = (ev) => {
+                const spoken = ev.results?.[0]?.[0]?.transcript || "";
+                if (spoken) handleUserQuery(spoken);
+            };
+            rec.onerror = () => { micBtn.classList.remove("listening"); };
+            rec.onend = () => { micBtn.classList.remove("listening"); };
+            rec.start();
+        });
+    }
     const sendBtn = document.createElement("button");
     sendBtn.type = "submit";
     sendBtn.setAttribute("aria-label", "Send message");
     sendBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
-    form.append(input, sendBtn);
+    if (micBtn) form.append(input, micBtn, sendBtn);
+    else form.append(input, sendBtn);
 
     win.append(head, msgList, chipsBar, form);
     document.body.append(fab, win);
@@ -3611,8 +3727,10 @@ function initChatbot(products) {
 
     function renderBubble(entry, persist = true) {
         const div = document.createElement("div");
-        div.className = `nova-msg ${entry.role}`;
-        div.textContent = entry.text;
+        div.className = `nova-msg ${entry.role} nova-msg-fade`;
+        const textNode = document.createElement("div");
+        textNode.textContent = entry.text;
+        div.appendChild(textNode);
 
         if (Array.isArray(entry.products) && entry.products.length > 0) {
             const cardsWrap = document.createElement("div");
@@ -3657,6 +3775,20 @@ function initChatbot(products) {
                 cardsWrap.appendChild(card);
             });
             div.appendChild(cardsWrap);
+        }
+
+        if (entry.role === "bot" && entry.text && entry.text.length > 25) {
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "nova-chat-copy";
+            copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`;
+            copyBtn.addEventListener("click", () => {
+                navigator.clipboard?.writeText(entry.text).then(() => {
+                    copyBtn.textContent = "Copied ✓";
+                    setTimeout(() => { copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`; }, 1200);
+                }).catch(() => {});
+            });
+            div.appendChild(copyBtn);
         }
 
         msgList.appendChild(div);
@@ -3855,7 +3987,7 @@ function initChatbot(products) {
             const nameLow = p.name.toLowerCase();
             const catLow = p.category.toLowerCase();
             const brandLow = p.brand.toLowerCase();
-            const hay = [nameLow, catLow, brandLow, p.description || "", ...(p.uses || []), ...(p.specs || [])].join(" ").toLowerCase();
+            const hay = [nameLow, catLow, brandLow, p.sku || "", p.badge || "", p.warranty || "", p.description || "", ...(p.tags || []), ...(p.uses || []), ...(p.specs || [])].join(" ").toLowerCase();
             let score = 0;
             searchTerms.forEach((t) => {
                 if (nameLow.includes(t)) score += 4;
@@ -3988,7 +4120,8 @@ function initChatbot(products) {
             if (data && data.ok && data.reply) {
                 return {
                     text: data.reply,
-                    products: Array.isArray(data.products) && data.products.length > 0 ? data.products : undefined
+                    products: Array.isArray(data.products) && data.products.length > 0 ? data.products : undefined,
+                    suggestions: Array.isArray(data.suggestions) ? data.suggestions : undefined
                 };
             }
         } catch {
@@ -4034,30 +4167,32 @@ function initChatbot(products) {
             }
         } catch { /* continue */ }
 
-        // 3. Wikipedia Search + Summary API (CORS origin=*)
+        // 3. Wikipedia Search + Summary API (en + simple fallback with CORS origin=*)
         const wikiCandidates = [topic];
         const topicWords = topic.split(/\s+/).filter((w) => w.length >= 3);
         if (topicWords.length > 2) wikiCandidates.push(topicWords.slice(0, 2).join(" "));
 
-        for (const candidate of wikiCandidates) {
-            try {
-                const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(candidate)}&srlimit=3&format=json&origin=*`;
-                const sRes = await fetch(searchUrl, { signal: AbortSignal.timeout(5000) });
-                if (sRes.ok) {
-                    const sData = await sRes.json();
-                    const hits = sData?.query?.search || [];
-                    for (const hit of hits.slice(0, 2)) {
-                        const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`;
-                        const sumRes = await fetch(sumUrl, { signal: AbortSignal.timeout(4500) });
-                        if (sumRes.ok) {
-                            const sum = await sumRes.json();
-                            if (sum.type !== "disambiguation" && sum.extract) {
-                                return { text: `${shortenText(sum.extract)}\n\n📚 Wikipedia: ${sum.title}` };
+        for (const lang of ["en", "simple"]) {
+            for (const candidate of wikiCandidates) {
+                try {
+                    const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(candidate)}&srlimit=3&format=json&origin=*`;
+                    const sRes = await fetch(searchUrl, { signal: AbortSignal.timeout(5000) });
+                    if (sRes.ok) {
+                        const sData = await sRes.json();
+                        const hits = sData?.query?.search || [];
+                        for (const hit of hits.slice(0, 2)) {
+                            const sumUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`;
+                            const sumRes = await fetch(sumUrl, { signal: AbortSignal.timeout(4500) });
+                            if (sumRes.ok) {
+                                const sum = await sumRes.json();
+                                if (sum.type !== "disambiguation" && sum.extract) {
+                                    return { text: `${shortenText(sum.extract)}\n\n📚 Wikipedia: ${sum.title}` };
+                                }
                             }
                         }
                     }
-                }
-            } catch { /* ignore */ }
+                } catch { /* ignore */ }
+            }
         }
 
         return null;
@@ -4187,6 +4322,22 @@ function initChatbot(products) {
             }
         }
 
+        // 7b. Custom PC Setup / Gaming Bundle Planner
+        if (q.includes("build") || q.includes("setup") || q.includes("bundle")) {
+            const pc = catalog.find((p) => p.category === "computers" && p.inStock !== false) || catalog[3];
+            const mon = catalog.find((p) => p.id === "nt-114") || catalog.find((p) => p.name.toLowerCase().includes("monitor"));
+            const kbd = catalog.find((p) => p.category === "keyboards" && p.inStock !== false);
+            const mouse = catalog.find((p) => p.category === "mouse" && p.inStock !== false);
+            const bundle = [pc, mon, kbd].filter(Boolean);
+            const fullTotal = [pc, mon, kbd, mouse].filter(Boolean).reduce((s, p) => s + Number(p.price), 0);
+            const afterPromo = Math.round(fullTotal * 0.9);
+            return {
+                text: `Recommended NOVATECH Gaming/Creator Setup Bundle:\n• ${pc?.name} (Rs. ${pc?.price.toLocaleString()})\n• ${mon?.name} (Rs. ${mon?.price.toLocaleString()})\n• ${kbd?.name} + ${mouse?.name}\nTotal: Rs. ${fullTotal.toLocaleString()} -> Code NOVA10 se Rs. ${afterPromo.toLocaleString()} (FREE Delivery!)`,
+                products: bundle,
+                suggestions: ["Apply NOVA10 discount", "Compare top 2 laptops", "Warranty info"]
+            };
+        }
+
         // 8. Budget / Cheapest / Expensive queries (supports "50k" or "150000")
         const budgetMatch = q.match(/\b(\d{1,3}k|\d{4,6})\b/);
         if (budgetMatch && (q.includes("under") || q.includes("below") || q.includes("kam") || q.includes("budget") || q.includes("within") || q.includes("tak") || q.includes("andar"))) {
@@ -4284,6 +4435,11 @@ function initChatbot(products) {
             const [reply] = await Promise.all([generateReply(clean), minDelay]);
             typing.remove();
             renderBubble({ role: "bot", text: reply.text, products: reply.products });
+            if (Array.isArray(reply.suggestions) && reply.suggestions.length > 0) {
+                setChips(reply.suggestions);
+            } else if (Array.isArray(reply.products) && reply.products.length > 0) {
+                setChips(["Compare these items", "Code NOVA10 discount", "Build gaming setup", "Delivery & warranty"]);
+            }
         } catch {
             typing.remove();
             renderBubble({ role: "bot", text: "Connection issue ki wajah se abhi jawab load nahi ho saka. Dobara try karein!" });
@@ -4314,6 +4470,7 @@ function initChatbot(products) {
 
     head.querySelector("#nova-chat-clear").addEventListener("click", () => {
         sessionStorage.removeItem(CHAT_HISTORY_KEY);
+        setChips(DEFAULT_CHIPS);
         loadInitialMessages();
     });
 
