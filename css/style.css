@@ -4230,32 +4230,15 @@ html.nova-theme-light .pcard-spec-chip {
         opacity: 0;
         transform: translateY(6px);
     }
-/* ==========================================
-   Extra Smooth Animations, Marquee, Spotlight & AI UI Polish
-   ========================================== */
-@keyframes novaPageFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-body {
-    animation: novaPageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
 
 body {
     animation: novaPageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal-item {
-    opacity: 0;
-    transform: translateY(22px) scale(0.985);
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
 }
 
 .reveal-item {
@@ -4264,10 +4247,6 @@ body {
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
         transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
-}
-.reveal-item.revealed {
-    opacity: 1;
-    transform: translateY(0) scale(1);
 }
 
 .reveal-item.revealed {
@@ -4451,179 +4430,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
 
-    body,
-    .nova-marquee-track,
-    .nova-msg-fade,
-    .reveal-item {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-}
-/* Animated Tech Marquee Strip */
-.nova-marquee-wrap {
-    width: 100%;
-    overflow: hidden;
-    background: linear-gradient(90deg, var(--nova-bg), var(--nova-surface), var(--nova-bg));
-    border-top: 1px solid rgba(var(--nova-accent-rgb), 0.24);
-    border-bottom: 1px solid rgba(var(--nova-accent-rgb), 0.24);
-    padding: 11px 0;
-    position: relative;
-}
-
-.nova-marquee-track {
-    display: flex;
-    width: max-content;
-    gap: 36px;
-    animation: novaMarqueeScroll 26s linear infinite;
-}
-
-.nova-marquee-wrap:hover .nova-marquee-track {
-    animation-play-state: paused;
-}
-
-.nova-marquee-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--nova-text);
-    white-space: nowrap;
-    letter-spacing: 0.3px;
-}
-
-.nova-marquee-item i {
-    color: var(--nova-accent);
-}
-
-@keyframes novaMarqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-/* Interactive 60fps Cursor Spotlight on Cards */
-.featured-grid-js > div,
-.shop-img > div[class^="shop-p-img"] {
-    position: relative;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s ease,
-                box-shadow 0.35s ease,
-                background-color 0.3s ease;
-}
-
-.featured-grid-js > div::before,
-.shop-img > div[class^="shop-p-img"]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--nova-accent-rgb), 0.14), transparent 55%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 2;
-}
-
-.featured-grid-js > div:hover::before,
-.shop-img > div[class^="shop-p-img"]:hover::before {
-    opacity: 1;
-}
-
-/* Price MRP & Save Badge */
-.pcard-price-row {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-}
-
-.shop-img .pcard-price-row {
-    margin: 10px 18px 0;
-}
-
-.pcard-price-main {
-    color: var(--nova-accent);
-    font-size: 18px;
-    font-weight: 800;
-}
-
-.pcard-mrp {
-    font-size: 12.5px;
-    color: var(--nova-text-muted);
-    text-decoration: line-through;
-}
-
-.pcard-save-tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.15);
-    color: #34D399;
-    border: 1px solid rgba(52, 211, 153, 0.38);
-}
-
-/* Chatbot Enhanced Smooth Animations & Controls */
-@keyframes novaMsgPop {
-    from { opacity: 0; transform: translateY(10px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.nova-msg-fade {
-    animation: novaMsgPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.nova-chat-copy {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 7px;
-    background: rgba(8, 13, 24, 0.55);
-    border: 1px solid rgba(var(--nova-accent-rgb), 0.3);
-    color: var(--nova-text-muted);
-    border-radius: 999px;
-    padding: 2px 9px;
-    font-size: 10.5px;
-    cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.nova-chat-copy:hover {
-    color: var(--nova-accent);
-    border-color: var(--nova-accent);
-}
-
-.nova-chat-mic {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--nova-border);
-    background: var(--nova-surface);
-    color: var(--nova-accent);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.nova-chat-mic:hover {
-    border-color: var(--nova-accent);
-    transform: scale(1.06);
-}
-
-.nova-chat-mic.listening {
-    background: rgba(239, 68, 68, 0.22);
-    border-color: #EF4444;
-    color: #EF4444;
-    animation: eqPulse 0.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
     body,
     .nova-marquee-track,
     .nova-msg-fade,
